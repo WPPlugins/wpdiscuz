@@ -1,12 +1,14 @@
 <?php
 
-/*
-  Plugin Name: wpDiscuz - Wordpress Comments
-  Description: Better comment system. Wordpress post comments and discussion plugin. Allows your visitors discuss, vote for comments and share.
-  Version: 2.2.9
-  Author: gVectors Team (A. Chakhoyan, G. Zakaryan, H. Martirosyan)
-  Author URI: http://www.gvectors.com/
-  Plugin URI: http://www.gvectors.com/wpdiscuz/
+/**
+ * Plugin Name: wpDiscuz - Wordpress Comments
+ * Plugin URI: http://www.gvectors.com/wpdiscuz/
+ * Description: Better comment system. Wordpress post comments and discussion plugin. Allows your visitors discuss, vote for comments and share.
+ * Author: gVectors Team (A. Chakhoyan, G. Zakaryan, H. Martirosyan)
+ * Author URI: http://www.gvectors.com/
+ * Version: 2.2.10
+ * Text Domain: wpdiscuz
+ * Domain Path: /languages/
  */
 
 include_once 'options/wc-options.php';
@@ -30,7 +32,6 @@ class WC_Core {
     public $commetns_count = 0;
     public $comment_count_text;
     public static $PLUGIN_DIRECTORY;
-    public static $TEXT_DOMAIN = 'wpdiscuz';
     public $post_type;
     public $wc_version_slug = 'wc_plugin_version';
     public $wc_user_agent = '';
@@ -322,7 +323,7 @@ class WC_Core {
             if ($this->wc_options_serialized->wc_is_name_field_required) {
                 $name = filter_input(INPUT_POST, 'name');
             } else {
-                $name = !(filter_input(INPUT_POST, 'name')) ? __('Anonymous', WC_Core::$TEXT_DOMAIN) : filter_input(INPUT_POST, 'name');
+                $name = !(filter_input(INPUT_POST, 'name')) ? __('Anonymous', 'wpdiscuz') : filter_input(INPUT_POST, 'name');
             }
             if ($this->wc_options_serialized->wc_is_email_field_required) {
                 $email = filter_input(INPUT_POST, 'email');
@@ -385,7 +386,7 @@ class WC_Core {
                 }
             } else if ($notification_type == 'all_comment' && !$this->wc_db_helper->wc_has_all_comments_notification($comment_post_ID, $email)) {
                 $wc_notification_inserted_id = $this->wc_db_helper->wc_add_email_notification($comment_post_ID, $comment_post_ID, $email, 2);
-            } else if ($notification_type == 'reply' && !$this->wc_db_helper->wc_has_comment_notification($comment_post_ID, $new_comment_id, $email)) {
+            } else if ($notification_type == 'comment' && !$this->wc_db_helper->wc_has_comment_notification($comment_post_ID, $new_comment_id, $email)) {
                 $wc_notification_inserted_id = $this->wc_db_helper->wc_add_email_notification($new_comment_id, $comment_post_ID, $email, 3);
             }
 
@@ -931,8 +932,8 @@ class WC_Core {
      */
     public function wc_notify_on_new_reply($parent_comment_id, $new_comment_id, $email) {
         $emails_array = $this->wc_db_helper->wc_get_post_new_reply_notification($parent_comment_id, $email);
-        $subject = ($this->wc_options_serialized->wc_phrases['wc_new_reply_email_subject']) ? $this->wc_options_serialized->wc_phrases['wc_new_reply_email_subject'] : __('New Reply',WC_Core::$TEXT_DOMAIN);
-        $message = ($this->wc_options_serialized->wc_phrases['wc_new_reply_email_message']) ? $this->wc_options_serialized->wc_phrases['wc_new_reply_email_message'] : __('New reply on the discussion section you\'ve been interested in',WC_Core::$TEXT_DOMAIN);
+        $subject = ($this->wc_options_serialized->wc_phrases['wc_new_reply_email_subject']) ? $this->wc_options_serialized->wc_phrases['wc_new_reply_email_subject'] : __('New Reply','wpdiscuz');
+        $message = ($this->wc_options_serialized->wc_phrases['wc_new_reply_email_message']) ? $this->wc_options_serialized->wc_phrases['wc_new_reply_email_message'] : __('New reply on the discussion section you\'ve been interested in','wpdiscuz');
         foreach ($emails_array as $e_row) {
             $this->wc_email_sender($e_row, $new_comment_id, $subject, $message);
         }
@@ -942,10 +943,10 @@ class WC_Core {
         $curr_post = get_post($post_id);
         $curr_post_author = get_userdata($curr_post->post_author);
 
-        $subject = isset($this->wc_options_serialized->wc_phrases['wc_confirm_email_subject']) ? $this->wc_options_serialized->wc_phrases['wc_confirm_email_subject'] : __('Subscribe Confirmation', WC_Core::$TEXT_DOMAIN);
-        $message = isset($this->wc_options_serialized->wc_phrases['wc_confirm_email_message']) ? $this->wc_options_serialized->wc_phrases['wc_confirm_email_message'] : __('Hi, <br/> You just subscribed for new comments on our website. This means you will receive an email when new comments are posted according to subscription option you\'ve chosen. <br/> To activate, click confirm below. If you believe this is an error, ignore this message and we\'ll never bother you again.', WC_Core::$TEXT_DOMAIN);
+        $subject = isset($this->wc_options_serialized->wc_phrases['wc_confirm_email_subject']) ? $this->wc_options_serialized->wc_phrases['wc_confirm_email_subject'] : __('Subscribe Confirmation', 'wpdiscuz');
+        $message = isset($this->wc_options_serialized->wc_phrases['wc_confirm_email_message']) ? $this->wc_options_serialized->wc_phrases['wc_confirm_email_message'] : __('Hi, <br/> You just subscribed for new comments on our website. This means you will receive an email when new comments are posted according to subscription option you\'ve chosen. <br/> To activate, click confirm below. If you believe this is an error, ignore this message and we\'ll never bother you again.', 'wpdiscuz');
 
-        if ($subscribtion_type == 'post' || $subscribtion_type = '') {
+        if ($subscribtion_type == 'post' || $subscribtion_type == 'all_comment') {
             $comment_or_post_subscrib_id = $post_id;
         } else {
             $comment_or_post_subscrib_id = $new_comment_id;
@@ -968,6 +969,7 @@ class WC_Core {
      * send email
      */
     public function wc_email_sender($email_data, $wc_new_comment_id, $subject, $message) {
+        global $wp_rewrite;
         $comment = get_comment($wc_new_comment_id);
         $curr_post = get_post($comment->comment_post_ID);
         $curr_post_author = get_userdata($curr_post->post_author);
@@ -982,7 +984,8 @@ class WC_Core {
 
         $wc_new_comment_content = $comment->comment_content;
         $permalink = get_comment_link($wc_new_comment_id);
-        $unsubscribe_url = get_permalink($comment->comment_post_ID) . "?wpdiscuzSubscribeID=" . $email_data['id'] . "&key=" . $email_data['activation_key'] . '&#wc_unsubscribe_message';
+        $unsubscribe_url = !$wp_rewrite->using_permalinks() ?  get_permalink($comment->comment_post_ID) . "&" : get_permalink($comment->comment_post_ID) . "?" ;
+        $unsubscribe_url .= "wpdiscuzSubscribeID=" . $email_data['id'] . "&key=" . $email_data['activation_key'] . '&#wc_unsubscribe_message';
         $message .= "<br/><br/><a href='$permalink'>$permalink</a>";
         $message .= "<br/><br/>$wc_new_comment_content";
         $message .= "<br/><br/><a href='$unsubscribe_url'>" . $this->wc_options_serialized->wc_phrases['wc_unsubscribe'] . "</a>";
@@ -1019,9 +1022,9 @@ class WC_Core {
 
 // Add settings link on plugin page
     public function wc_add_plugin_settings_link($links) {
-        $settings_link = '<a href="' . admin_url() . 'admin.php?page=wpdiscuz_options_page">' . __('Settings', WC_Core::$TEXT_DOMAIN) . '</a>';
+        $settings_link = '<a href="' . admin_url() . 'admin.php?page=wpdiscuz_options_page">' . __('Settings', 'wpdiscuz') . '</a>';
         if (!$this->wc_options_serialized->wc_is_use_po_mo) {
-            $settings_link .= ' | <a href="' . admin_url() . 'admin.php?page=wpdiscuz_phrases_page">' . __('Phrases', WC_Core::$TEXT_DOMAIN) . '</a>';
+            $settings_link .= ' | <a href="' . admin_url() . 'admin.php?page=wpdiscuz_phrases_page">' . __('Phrases', 'wpdiscuz') . '</a>';
         }
         array_unshift($links, $settings_link);
         return $links;

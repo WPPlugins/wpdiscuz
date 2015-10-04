@@ -248,7 +248,7 @@ $wc_validate_comment_text_length = (intval($wc_core->wc_options_serialized->wc_c
                                                type="checkbox"
                                                name="wc_comment_reply_notification-<?php echo $unique_id; ?>"/> <label
                                             class="wc-label-comment-notify"
-                                            for="wc_notification_new_comment-<?php echo $unique_id; ?>"><?php _e('Participate in this discussion via email', WC_Core::$TEXT_DOMAIN); ?></label>
+                                            for="wc_notification_new_comment-<?php echo $unique_id; ?>"><?php _e('Participate in this discussion via email', 'wpdiscuz'); ?></label>
                                     <?php
                                     } else {
                                         if ($current_user->ID && $wc_core->wc_db_helper->wc_has_post_notification($post->ID, $current_user->user_email)) {

@@ -260,7 +260,7 @@ class WC_Comment_Template_Builder {
             }
 
             if (class_exists('Prompt_Comment_Form_Handling') && $this->wc_options_serialized->wc_use_postmatic_for_comment_notification) {
-                $output_form .= '<input id="wc_notification_new_comment-' . $unique_id . '" class="wc_notification_new_comment" value="wc_notification_new_comment" ' . $post_sub_status . 'type="checkbox" name="wc_comment_reply_notification-' . $unique_id . '"/> <label class="wc-label-comment-notify" for="wc_notification_new_comment-' . $unique_id . '">' . __('Participate in this discussion via email',  WC_Core::$TEXT_DOMAIN) . '</label>';
+                $output_form .= '<input id="wc_notification_new_comment-' . $unique_id . '" class="wc_notification_new_comment" value="wc_notification_new_comment" ' . $post_sub_status . 'type="checkbox" name="wc_comment_reply_notification-' . $unique_id . '"/> <label class="wc-label-comment-notify" for="wc_notification_new_comment-' . $unique_id . '">' . __('Participate in this discussion via email',  'wpdiscuz') . '</label>';
             } else {
                 if ($current_user->ID && $this->wc_db_helper->wc_has_post_notification($comment->comment_post_ID, $current_user->user_email)) {
                     $wc_confirmation_phrase = ($wc_is_user_subscription_confirmed == 1) ? $this->wc_options_serialized->wc_phrases['wc_subscribed_on_post'] : $this->wc_options_serialized->wc_phrases['wc_confirm_email'];
@@ -385,7 +385,7 @@ class WC_Comment_Template_Builder {
             $author_name = get_the_author_meta( 'display_name', $comment->user_id );
             $author_name = $author_name ? $author_name : get_the_author_meta('user_login',$comment->user_id );
         } else {
-            $author_name = $comment->comment_author ? $comment->comment_author : __('Anonymous', WC_Core::$TEXT_DOMAIN);
+            $author_name = $comment->comment_author ? $comment->comment_author : __('Anonymous', 'wpdiscuz');
         }
         return $author_name;
     }

@@ -18,42 +18,42 @@ if (function_exists('wsl_render_auth_widget_in_comment_form')) {
     $plugins_directory = ABSPATH . 'wp-content/plugins/';
     // wordpress social login
     if (file_exists($plugins_directory . 'wordpress-social-login/')) {
-        $wc_wordpress_social_login_text = __('Activate', WC_Core::$TEXT_DOMAIN);
+        $wc_wordpress_social_login_text = __('Activate', 'wpdiscuz');
         $wc_wordpress_social_login_link = 'admin.php?page=wpdiscuz_options_page&wc_social_action=wordpress-social-login';
         $wc_wordpress_social_login_thickbox = '';
     } else {
-        $wc_wordpress_social_login_text = __('View details/Install', WC_Core::$TEXT_DOMAIN);
+        $wc_wordpress_social_login_text = __('View details/Install', 'wpdiscuz');
         $wc_wordpress_social_login_link = 'plugin-install.php?tab=plugin-information&plugin=wordpress-social-login&TB_iframe=true&width=772&height=342';
         $wc_wordpress_social_login_thickbox = 'thickbox';
     }
     // super socializer
     if (file_exists($plugins_directory . 'super-socializer/')) {
-        $wc_super_socializer_text = __('Activate', WC_Core::$TEXT_DOMAIN);
+        $wc_super_socializer_text = __('Activate', 'wpdiscuz');
         $wc_super_socializer_link = 'admin.php?page=wpdiscuz_options_page&wc_social_action=super-socializer';
         $wc_super_socializer_thickbox = '';
     } else {
-        $wc_super_socializer_text = __('View details/Install', WC_Core::$TEXT_DOMAIN);
+        $wc_super_socializer_text = __('View details/Install', 'wpdiscuz');
         $wc_super_socializer_link = 'plugin-install.php?tab=plugin-information&plugin=super-socializer&TB_iframe=true&width=772&height=342';
         $wc_super_socializer_thickbox = 'thickbox';
     }
     // social connect
     if (file_exists($plugins_directory . 'social-connect/')) {
-        $wc_social_connect_text = __('Activate', WC_Core::$TEXT_DOMAIN);
+        $wc_social_connect_text = __('Activate', 'wpdiscuz');
         $wc_social_connect_link = 'admin.php?page=wpdiscuz_options_page&wc_social_action=social-connect';
         $wc_social_connect_thickbox = '';
     } else {
-        $wc_social_connect_text = __('View details/Install', WC_Core::$TEXT_DOMAIN);
+        $wc_social_connect_text = __('View details/Install', 'wpdiscuz');
         $wc_social_connect_link = 'plugin-install.php?tab=plugin-information&plugin=social-connect&TB_iframe=true&width=772&height=342';
         $wc_social_connect_thickbox = 'thickbox';
     }
 
     // social login
     if (file_exists($plugins_directory . 'oa-social-login/')) {
-        $wc_oa_social_login_text = __('Activate', WC_Core::$TEXT_DOMAIN);
+        $wc_oa_social_login_text = __('Activate', 'wpdiscuz');
         $wc_oa_social_login_link = 'admin.php?page=wpdiscuz_options_page&wc_social_action=oa-social-login';
         $wc_oa_social_login_thickbox = '';
     } else {
-        $wc_oa_social_login_text = __('View details/Install', WC_Core::$TEXT_DOMAIN);
+        $wc_oa_social_login_text = __('View details/Install', 'wpdiscuz');
         $wc_oa_social_login_link = 'plugin-install.php?tab=plugin-information&plugin=oa-social-login&TB_iframe=true&width=772&height=342';
         $wc_oa_social_login_thickbox = 'thickbox';
     }
@@ -86,8 +86,8 @@ if (isset($_GET['wc_social_action'])) {
 }
 ?>
 <div>
-    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Social Login', WC_Core::$TEXT_DOMAIN); ?> </h2>
-    <p style="padding-bottom:10px; padding-left:10px;"><?php _e('You can use one of these most popular Social Login Plugins to allow your visitors login and comment with Facebook, Twitter, Google+, Wordpress, VK, OK and lots of other social network service accounts. All social login buttons will be fully integrated with wpDiscuz comment forms.', WC_Core::$TEXT_DOMAIN); ?> </p>
+    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Social Login', 'wpdiscuz'); ?> </h2>
+    <p style="padding-bottom:10px; padding-left:10px;"><?php _e('You can use one of these most popular Social Login Plugins to allow your visitors login and comment with Facebook, Twitter, Google+, Wordpress, VK, OK and lots of other social network service accounts. All social login buttons will be fully integrated with wpDiscuz comment forms.', 'wpdiscuz'); ?> </p>
     <table class="wp-list-table widefat plugins" style="margin-top:10px; border:none;">
         <tbody>
             <?php echo $wc_social_plugin; ?>

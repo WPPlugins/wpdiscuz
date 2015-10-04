@@ -25,7 +25,7 @@ class WC_Options {
         if (isset($_POST['wc_submit_options'])) {
 
             if (function_exists('current_user_can') && !current_user_can('manage_options')) {
-                die(_e('Hacker?', WC_Core::$TEXT_DOMAIN));
+                die(_e('Hacker?', 'wpdiscuz'));
             }
 
             if (function_exists('check_admin_referer')) {
@@ -85,7 +85,7 @@ class WC_Options {
             <div style="float:left; width:50px; height:55px; margin:10px 10px 20px 0px;">
                 <img src="<?php echo plugins_url(WC_Core::$PLUGIN_DIRECTORY . '/files/img/plugin-icon/plugin-icon-48.png'); ?>"/>
             </div>
-            <h2 style="padding-bottom:20px; padding-top:15px;"><?php _e('wpDiscuz General Settings', WC_Core::$TEXT_DOMAIN); ?></h2>
+            <h2 style="padding-bottom:20px; padding-top:15px;"><?php _e('wpDiscuz General Settings', 'wpdiscuz'); ?></h2>
             <br style="clear:both" />
 
 
@@ -177,12 +177,12 @@ class WC_Options {
 
                 <div id="parentHorizontalTab">
                     <ul class="resp-tabs-list hor_1">
-                        <li><?php _e('General settings', WC_Core::$TEXT_DOMAIN); ?></li>
-                        <li><?php _e('Live Update', WC_Core::$TEXT_DOMAIN); ?></li>
-                        <li><?php _e('Show/Hide Components', WC_Core::$TEXT_DOMAIN); ?></li>
-                        <li><?php _e('Email Subscription', WC_Core::$TEXT_DOMAIN); ?> <?php if (class_exists('Prompt_Comment_Form_Handling')): ?> <?php _e('and Postmatic', WC_Core::$TEXT_DOMAIN); ?> <?php endif; ?></li>
-                        <li><?php _e('Background and Colors', WC_Core::$TEXT_DOMAIN); ?></li>
-                        <li><?php _e('Social Login', WC_Core::$TEXT_DOMAIN); ?></li>
+                        <li><?php _e('General settings', 'wpdiscuz'); ?></li>
+                        <li><?php _e('Live Update', 'wpdiscuz'); ?></li>
+                        <li><?php _e('Show/Hide Components', 'wpdiscuz'); ?></li>
+                        <li><?php _e('Email Subscription', 'wpdiscuz'); ?> <?php if (class_exists('Prompt_Comment_Form_Handling')): ?> <?php _e('and Postmatic', 'wpdiscuz'); ?> <?php endif; ?></li>
+                        <li><?php _e('Background and Colors', 'wpdiscuz'); ?></li>
+                        <li><?php _e('Social Login', 'wpdiscuz'); ?></li>
                     </ul>
                     <div class="resp-tabs-container hor_1">                            
                         <?php
@@ -211,8 +211,8 @@ class WC_Options {
                         <tr valign="top">
                             <td colspan="4">
                                 <p class="submit">
-                                    <input type="submit" class="button button-primary" name="wc_submit_options" value="<?php _e('Save Changes', WC_Core::$TEXT_DOMAIN); ?>" />
-                                    <a style="float: right;" class="button button-secondary" href="<?php echo admin_url(); ?>admin.php?page=wpdiscuz_options_page&wpdiscuz_reset_options=1"><?php _e('Reset Options', WC_Core::$TEXT_DOMAIN); ?></a>
+                                    <input type="submit" class="button button-primary" name="wc_submit_options" value="<?php _e('Save Changes', 'wpdiscuz'); ?>" />
+                                    <a style="float: right;" class="button button-secondary" href="<?php echo admin_url(); ?>admin.php?page=wpdiscuz_options_page&wpdiscuz_reset_options=1"><?php _e('Reset Options', 'wpdiscuz'); ?></a>
                                 </p>
                             </td>
                         </tr>
@@ -230,7 +230,7 @@ class WC_Options {
         if (isset($_POST['wc_submit_phrases'])) {
 
             if (function_exists('current_user_can') && !current_user_can('manage_options')) {
-                die(_e('Hacker?', WC_Core::$TEXT_DOMAIN));
+                die(_e('Hacker?', 'wpdiscuz'));
             }
 
             if (function_exists('check_admin_referer')) {
@@ -339,7 +339,7 @@ class WC_Options {
             <div style="float:left; width:50px; height:55px; margin:10px 10px 20px 0px;">
                 <img src="<?php echo plugins_url(WC_Core::$PLUGIN_DIRECTORY . '/files/img/plugin-icon/plugin-icon-48.png'); ?>" style="height:43px;"/>
             </div>
-            <h2 style="padding-bottom:20px; padding-top:15px;"><?php _e('WpDiscuz Front-end Phrases', WC_Core::$TEXT_DOMAIN); ?></h2>
+            <h2 style="padding-bottom:20px; padding-top:15px;"><?php _e('WpDiscuz Front-end Phrases', 'wpdiscuz'); ?></h2>
             <br style="clear:both" />
             <form action="<?php echo admin_url(); ?>admin.php?page=wpdiscuz_phrases_page&updated=true" method="post" name="wpdiscuz_phrases_page" class="wc-phrases-settings-form wc-form">
                 <?php
@@ -349,12 +349,12 @@ class WC_Options {
                 ?>
                 <div id="parentHorizontalTab1">
                     <ul class="resp-tabs-list hor_2">
-                        <li><?php _e('General', WC_Core::$TEXT_DOMAIN); ?></li>
-                        <li><?php _e('Form', WC_Core::$TEXT_DOMAIN); ?></li>
-                        <li><?php _e('Comment', WC_Core::$TEXT_DOMAIN); ?></li>
-                        <li><?php _e('Date/Time', WC_Core::$TEXT_DOMAIN); ?></li>
-                        <li><?php _e('Email', WC_Core::$TEXT_DOMAIN); ?></li>
-                        <li><?php _e('Notification', WC_Core::$TEXT_DOMAIN); ?></li>
+                        <li><?php _e('General', 'wpdiscuz'); ?></li>
+                        <li><?php _e('Form', 'wpdiscuz'); ?></li>
+                        <li><?php _e('Comment', 'wpdiscuz'); ?></li>
+                        <li><?php _e('Date/Time', 'wpdiscuz'); ?></li>
+                        <li><?php _e('Email', 'wpdiscuz'); ?></li>
+                        <li><?php _e('Notification', 'wpdiscuz'); ?></li>
                     </ul>
                     <div class="resp-tabs-container hor_2">  
                         <?php include 'phrases-layout/phrases-general.php'; ?>
@@ -381,7 +381,7 @@ class WC_Options {
                         <tr valign="top">
                             <td colspan="4">
                                 <p class="submit">
-                                    <input type="submit" class="button button-primary" name="wc_submit_phrases" value="<?php _e('Save Changes', WC_Core::$TEXT_DOMAIN); ?>" />                                    
+                                    <input type="submit" class="button button-primary" name="wc_submit_phrases" value="<?php _e('Save Changes', 'wpdiscuz'); ?>" />                                    
                                 </p>
                             </td>
                         </tr>

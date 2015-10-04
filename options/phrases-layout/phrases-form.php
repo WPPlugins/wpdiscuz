@@ -1,10 +1,10 @@
 <div>
-    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Form Template Phrases', WC_Core::$TEXT_DOMAIN); ?></h2>
+    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Form Template Phrases', 'wpdiscuz'); ?></h2>
     <table class="wp-list-table widefat plugins"  style="margin-top:10px; border:none;">
         <tbody>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Comment Field Start', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Comment Field Start', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_comment_start_text">
@@ -14,7 +14,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Comment Field Join', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Comment Field Join', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_comment_join_text">
@@ -24,7 +24,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Email Field', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Email Field', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_email_text">
@@ -34,7 +34,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Name Field', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Name Field', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_name_text">
@@ -44,7 +44,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('WebSite URL Field', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('WebSite URL Field', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_website_text">
@@ -54,7 +54,7 @@
             </tr>            
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('CAPTCHA Field', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('CAPTCHA Field', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_captcha_text">
@@ -64,7 +64,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Submit Button', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Submit Button', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_submit_text">
@@ -74,59 +74,59 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Manage Subscriptions', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Manage Subscriptions', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_manage_subscribtions">
-                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_manage_subscribtions']) ? $this->wc_options_serialized->wc_phrases['wc_manage_subscribtions'] : __('Manage Subscriptions', WC_Core::$TEXT_DOMAIN); ?>" name="wc_manage_subscribtions" id="wc_manage_subscribtions" />
+                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_manage_subscribtions']) ? $this->wc_options_serialized->wc_phrases['wc_manage_subscribtions'] : __('Manage Subscriptions', 'wpdiscuz'); ?>" name="wc_manage_subscribtions" id="wc_manage_subscribtions" />
                     </label>
                 </td>
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Notify "None"', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Notify "None"', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_notify_none">
-                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_notify_none']) ? $this->wc_options_serialized->wc_phrases['wc_notify_none'] : __('None', WC_Core::$TEXT_DOMAIN); ?>" name="wc_notify_none" id="wc_notify_none" />
+                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_notify_none']) ? $this->wc_options_serialized->wc_phrases['wc_notify_none'] : __('None', 'wpdiscuz'); ?>" name="wc_notify_none" id="wc_notify_none" />
                     </label>
                 </td>
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Notify on new comments (checkbox)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Notify on new comments (checkbox)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_notify_on_new_comment">
-                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_notify_on_new_comment']) ? $this->wc_options_serialized->wc_phrases['wc_notify_on_new_comment'] : __('Notify of all new follow-up comments', WC_Core::$TEXT_DOMAIN); ?>" name="wc_notify_on_new_comment" id="wc_notify_on_new_comment" />
+                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_notify_on_new_comment']) ? $this->wc_options_serialized->wc_phrases['wc_notify_on_new_comment'] : __('Notify of all new follow-up comments', 'wpdiscuz'); ?>" name="wc_notify_on_new_comment" id="wc_notify_on_new_comment" />
                     </label>
                 </td>
             </tr>
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Notify on all new replies (checkbox)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Notify on all new replies (checkbox)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_notify_on_all_new_reply">
-                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_notify_on_all_new_reply']) ? $this->wc_options_serialized->wc_phrases['wc_notify_on_all_new_reply'] : __('Notify of new replies to all my comments', WC_Core::$TEXT_DOMAIN); ?>" name="wc_notify_on_all_new_reply" id="wc_notify_on_all_new_reply" />
+                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_notify_on_all_new_reply']) ? $this->wc_options_serialized->wc_phrases['wc_notify_on_all_new_reply'] : __('Notify of new replies to all my comments', 'wpdiscuz'); ?>" name="wc_notify_on_all_new_reply" id="wc_notify_on_all_new_reply" />
                     </label>
                 </td>
             </tr>
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Notify on new replies (checkbox)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Notify on new replies (checkbox)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_notify_on_new_reply">
-                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_notify_on_new_reply']) ? $this->wc_options_serialized->wc_phrases['wc_notify_on_new_reply'] : __('Notify of new replies to this comment', WC_Core::$TEXT_DOMAIN); ?>" name="wc_notify_on_new_reply" id="wc_notify_on_new_reply" />
+                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_notify_on_new_reply']) ? $this->wc_options_serialized->wc_phrases['wc_notify_on_new_reply'] : __('Notify of new replies to this comment', 'wpdiscuz'); ?>" name="wc_notify_on_new_reply" id="wc_notify_on_new_reply" />
                     </label>
                 </td>
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Subscribed on this comment replies', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Subscribed on this comment replies', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_subscribed_on_comment">
@@ -136,7 +136,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Subscribed on all your comments replies', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Subscribed on all your comments replies', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_subscribed_on_all_comment">
@@ -146,7 +146,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Subscribed on this post', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Subscribed on this post', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_subscribed_on_post">

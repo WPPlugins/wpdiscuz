@@ -1,10 +1,10 @@
 <div>
-    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Date/Time Phrases', WC_Core::$TEXT_DOMAIN); ?></h2>
+    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Date/Time Phrases', 'wpdiscuz'); ?></h2>
     <table class="wp-list-table widefat plugins"  style="margin-top:10px; border:none;">
         <tbody>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Year', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Year', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_year_text">
@@ -15,18 +15,18 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Years (Plural Form)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Years (Plural Form)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_year_text_plural">
-                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_year_text_plural']['datetime'][0]) ? $this->wc_options_serialized->wc_phrases['wc_year_text_plural']['datetime'][0] : __('Years', WC_Core::$TEXT_DOMAIN); ?>" name="wc_year_text_plural" id="wc_year_text_plural" />
+                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_year_text_plural']['datetime'][0]) ? $this->wc_options_serialized->wc_phrases['wc_year_text_plural']['datetime'][0] : __('Years', 'wpdiscuz'); ?>" name="wc_year_text_plural" id="wc_year_text_plural" />
                     </label>
                 </td>
             </tr>
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Month', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Month', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_month_text">
@@ -37,7 +37,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Months (Plural Form)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Months (Plural Form)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_month_text_plural">
@@ -48,7 +48,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Day', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Day', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_day_text">
@@ -59,7 +59,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Days (Plural Form)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Days (Plural Form)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_day_text_plural">
@@ -70,7 +70,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hour', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hour', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_hour_text">
@@ -81,7 +81,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hours (Plural Form)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hours (Plural Form)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_hour_text_plural">
@@ -92,7 +92,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Minute', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Minute', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_minute_text">
@@ -103,7 +103,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Minutes (Plural Form)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Minutes (Plural Form)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_minute_text_plural">
@@ -114,7 +114,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Second', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Second', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_second_text">
@@ -125,7 +125,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Seconds (Plural Form)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Seconds (Plural Form)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_second_text_plural">
@@ -135,7 +135,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Commented "right now" text', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Commented "right now" text', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_right_now_text">
@@ -146,7 +146,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Ago text', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Ago text', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_ago_text">
@@ -157,11 +157,11 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('"Today" text', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('"Today" text', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_posted_today_text">
-                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_posted_today_text']) ? $this->wc_options_serialized->wc_phrases['wc_posted_today_text'] : __('Today', WC_Core::$TEXT_DOMAIN); ?>" name="wc_posted_today_text" id="wc_posted_today_text" placeholder="<?php _e('Today', WC_Core::$TEXT_DOMAIN); ?> 9:26 PM"/>
+                        <input type="text" value="<?php echo isset($this->wc_options_serialized->wc_phrases['wc_posted_today_text']) ? $this->wc_options_serialized->wc_phrases['wc_posted_today_text'] : __('Today', 'wpdiscuz'); ?>" name="wc_posted_today_text" id="wc_posted_today_text" placeholder="<?php _e('Today', 'wpdiscuz'); ?> 9:26 PM"/>
                     </label>
                 </td>
             </tr>

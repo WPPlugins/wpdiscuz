@@ -1,10 +1,10 @@
 <div>
-    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Notification Phrases', WC_Core::$TEXT_DOMAIN); ?></h2>
+    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Notification Phrases', 'wpdiscuz'); ?></h2>
     <table class="wp-list-table widefat plugins"  style="margin-top:10px; border:none;">
         <tbody>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('You\'ve successfully unsubscribed.', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('You\'ve successfully unsubscribed.', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_unsubscribe_message">
@@ -15,7 +15,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Error message for empty field', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Error message for empty field', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_error_empty_text">
@@ -25,7 +25,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Error message for invalid email field', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Error message for invalid email field', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_error_email_text">
@@ -35,7 +35,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Error message for invalid website url field', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Error message for invalid website url field', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_error_url_text">
@@ -45,7 +45,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('You must be', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('You must be', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_you_must_be_text">
@@ -55,7 +55,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Logged in as', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Logged in as', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_logged_in_as">
@@ -65,7 +65,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Log out', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Log out', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_log_out">
@@ -75,7 +75,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Logged In', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Logged In', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_logged_in_text">
@@ -85,7 +85,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('To post a comment', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('To post a comment', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_to_post_comment_text">
@@ -95,7 +95,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Vote Counted', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Vote Counted', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_vote_counted">
@@ -105,7 +105,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('You can vote only 1 time', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('You can vote only 1 time', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_vote_only_one_time">
@@ -115,7 +115,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Voting Error', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Voting Error', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_voting_error">
@@ -125,7 +125,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Login To Vote', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Login To Vote', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_login_to_vote">
@@ -135,7 +135,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('You Cannot Vote On Your Comment', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('You Cannot Vote On Your Comment', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_self_vote">
@@ -145,7 +145,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('You are not allowed to vote for this comment (Voting from same IP)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('You are not allowed to vote for this comment (Voting from same IP)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_deny_voting_from_same_ip">
@@ -155,7 +155,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Invalid Captcha Code', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Invalid Captcha Code', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_invalid_captcha">
@@ -165,7 +165,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Some of field value is invalid', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Some of field value is invalid', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_invalid_field">
@@ -175,7 +175,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Comment waiting moderation', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Comment waiting moderation', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_held_for_moderate">
@@ -185,7 +185,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Message if comment content length is too long', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Message if comment content length is too long', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_msg_comment_text_max_length">
@@ -195,7 +195,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Message if comment was not updated', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Message if comment was not updated', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_comment_not_updated">
@@ -205,7 +205,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Message if comment no longer possible to edit', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Message if comment no longer possible to edit', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_comment_edit_not_possible">
@@ -216,7 +216,7 @@
 
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Message if comment text not changed', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Message if comment text not changed', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_comment_not_edited">

@@ -1,10 +1,10 @@
 <div>
-    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Show/Hide Components', WC_Core::$TEXT_DOMAIN); ?></h2>
+    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Show/Hide Components', 'wpdiscuz'); ?></h2>
     <table class="wp-list-table widefat plugins" style="margin-top:10px; border:none;">
         <tbody>
             <tr valign="top">
                 <th scope="row" style="width:55%">
-                    <?php _e('Show logged-in user name and logout link on top of main form', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Show logged-in user name and logout link on top of main form', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_show_hide_loggedin_username">
@@ -14,7 +14,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hide Reply button for Guests', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hide Reply button for Guests', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_reply_button_guests_show_hide">
@@ -24,7 +24,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hide Reply button for Members', WC_Core::$TEXT_DOMAIN); ?> 
+                    <?php _e('Hide Reply button for Members', 'wpdiscuz'); ?> 
                 </th>
                 <td>                                
                     <label for="wc_reply_button_members_show_hide">
@@ -34,7 +34,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hide Author Titles', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hide Author Titles', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_author_titles_show_hide">
@@ -44,7 +44,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hide Voting buttons', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hide Voting buttons', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_voting_buttons_show_hide">
@@ -54,7 +54,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hide Share Buttons', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hide Share Buttons', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_share_buttons_show_hide">
@@ -64,7 +64,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hide the  CAPTCHA field', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hide the  CAPTCHA field', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_captcha_show_hide">
@@ -74,7 +74,7 @@
                     </tr>
                     <tr valign="top">
                         <th scope="row">
-                    <?php _e('Hide the Website URL field', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hide the Website URL field', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_weburl_show_hide">
@@ -84,7 +84,7 @@
             </tr>
                     <tr valign="top">
                         <th scope="row">
-                    <?php _e('Hide header text', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hide header text', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_header_text_show_hide">
@@ -94,7 +94,7 @@
             </tr>
                     <tr valign="top">
                         <th scope="row">
-                    <?php _e('Hide user avatar', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hide user avatar', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_avatar_show_hide">

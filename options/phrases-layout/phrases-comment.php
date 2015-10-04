@@ -1,10 +1,10 @@
 <div>
-    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Comment Template Phrases', WC_Core::$TEXT_DOMAIN); ?></h2>
+    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Comment Template Phrases', 'wpdiscuz'); ?></h2>
     <table class="wp-list-table widefat plugins"  style="margin-top:10px; border:none;">
         <tbody>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Reply', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Reply', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_reply_text">
@@ -14,7 +14,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Share', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Share', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_share_text">
@@ -24,7 +24,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Edit', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Edit', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_edit_text">
@@ -34,7 +34,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Share On Facebook', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Share On Facebook', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_share_facebook">
@@ -44,7 +44,7 @@
             </tr>
             <tr valign="top" >
                 <th scope="row">
-                    <?php _e('Share On Twitter', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Share On Twitter', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_share_twitter">
@@ -54,7 +54,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Share On Google', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Share On Google', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_share_google">
@@ -64,7 +64,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Share On VKontakte', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Share On VKontakte', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_share_vk">
@@ -74,7 +74,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Share On Odnoklassniki', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Share On Odnoklassniki', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_share_ok">
@@ -84,7 +84,7 @@
             </tr>
             <tr valign="top" >
                 <th scope="row">
-                    <?php _e('Hide Replies', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Hide Replies', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_hide_replies_text">
@@ -94,7 +94,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Show Replies', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Show Replies', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_show_replies_text">
@@ -104,7 +104,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Title For Guests', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Title For Guests', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_user_title_guest_text">
@@ -114,7 +114,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Title For Members', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Title For Members', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_user_title_member_text">
@@ -124,7 +124,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Title For Authors', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Title For Authors', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_user_title_author_text">
@@ -134,7 +134,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Title For Admins', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Title For Admins', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_user_title_admin_text">
@@ -144,7 +144,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Vote Up', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Vote Up', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_vote_up">
@@ -154,7 +154,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Vote Down', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Vote Down', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_vote_down">
@@ -164,7 +164,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Save edited comment button text', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Save edited comment button text', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_comment_edit_save_button">
@@ -174,7 +174,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Cancel comment editing button text', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Cancel comment editing button text', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_comment_edit_cancel_button">

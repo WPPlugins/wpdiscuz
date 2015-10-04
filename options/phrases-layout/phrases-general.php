@@ -1,10 +1,10 @@
 <div>
-    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('General Phrases', WC_Core::$TEXT_DOMAIN); ?></h2>
+    <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('General Phrases', 'wpdiscuz'); ?></h2>
     <table class="wp-list-table widefat plugins"  style="margin-top:10px; border:none;">
         <tbody>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Leave a Reply', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Leave a Reply', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_leave_a_reply_text">
@@ -14,7 +14,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Be the first to comment', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Be the first to comment', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_be_the_first_text">
@@ -24,7 +24,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Comment', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Comment', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_header_text">
@@ -34,7 +34,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Comment (Plural Form)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Comment (Plural Form)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_header_text_plural">
@@ -44,7 +44,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('On', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('On', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_header_on_text">
@@ -54,7 +54,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Load More Button', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Load More Button', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_load_more_submit_text">
@@ -64,7 +64,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Load Rest of Comments', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Load Rest of Comments', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_load_rest_comments_submit_text">
@@ -74,7 +74,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Button text if has new comment', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Button text if has new comment', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_new_comment_button_text">
@@ -84,7 +84,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Button text if has new comments (Plural Form)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Button text if has new comments (Plural Form)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_new_comments_button_text">
@@ -94,7 +94,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Button text if has new reply', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Button text if has new reply', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_new_reply_button_text">
@@ -104,7 +104,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Button text if has new replies (Plural Form)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Button text if has new replies (Plural Form)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_new_replies_button_text">
@@ -114,7 +114,7 @@
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Text on load more button if has new comment(s)', WC_Core::$TEXT_DOMAIN); ?>
+                    <?php _e('Text on load more button if has new comment(s)', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                
                     <label for="wc_new_comments_text">

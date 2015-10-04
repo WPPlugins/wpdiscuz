@@ -92,7 +92,7 @@ jQuery(document).ready(function ($) {
         var notification_type = '';
         if (notification_type_radio.length && notification_type_radio != 'wc_notification_none') {
             if (notification_type_radio == 'wc_notification_new_reply') {
-                notification_type = 'reply';
+                notification_type = 'comment';
             }
             if (notification_type_radio == 'wc_notification_all_new_reply') {
                 notification_type = 'all_comment';
