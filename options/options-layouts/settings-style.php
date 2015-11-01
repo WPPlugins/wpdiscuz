@@ -1,208 +1,108 @@
+<?php
+if (!defined('ABSPATH')) {
+    exit();
+}
+?>
 <div>
     <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Background and Colors', 'wpdiscuz'); ?></h2>
     <table class="wp-list-table widefat plugins" style="margin-top:10px; border:none;">
-        <tbody>
+        <tbody>            
             <tr valign="top">
                 <th scope="row" style="width:55%;">
-                    <label for="wc_form_bg_color"><?php _e('Comment Form Background Color', 'wpdiscuz'); ?></label>
-                </th>
-                <td width="1">
-                    <input type="text" class="regular-text" value="<?php echo isset($this->wc_options_serialized->wc_form_bg_color) ? $this->wc_options_serialized->wc_form_bg_color : '#f9f9f9'; ?>" id="wc_form_bg_color" name="wc_form_bg_color" placeholder="<?php _e('Example: #00ff00', 'wpdiscuz'); ?>"/>
-                </td>
-
-                <td class="picker_img_cell">
-                    <a href="#wc_openModal6">
-                        <img class="wc_colorpicker_img6" src="<?php echo plugins_url(WC_Core::$PLUGIN_DIRECTORY . '/files/third-party/colorpicker/img/colorpicker_icon_22.png'); ?>" />
-                    </a>
-                </td>
-                <td class="color_picker">
-                    <div id="wc_openModal6" class="modalDialog">
-                        <div id="wc_box6">
-                            <a href="#close" title="Close" class="close">X</a>
-                            <h2>Color Picker</h2>
-                            <p id="wc_colorpickerHolder6"></p>
-                        </div>
-                    </div>
-                </td>
-            </tr>
-
-            <tr valign="top">
-                <th scope="row">
-                    <label for="wc_comment_bg_color"><?php _e('Comment Background Color', 'wpdiscuz'); ?></label>
-                </th>
-                <td width="1">
-                    <input type="text" class="regular-text" value="<?php echo $this->wc_options_serialized->wc_comment_bg_color; ?>" id="wc_comment_bg_color" name="wc_comment_bg_color" placeholder="<?php _e('Example: #00ff00', 'wpdiscuz'); ?>"/>
-                </td>
-
-                <td class="picker_img_cell">
-                    <a href="#wc_openModal1">
-                        <img class="wc_colorpicker_img1" src="<?php echo plugins_url(WC_Core::$PLUGIN_DIRECTORY . '/files/third-party/colorpicker/img/colorpicker_icon_22.png'); ?>" />
-                    </a>
-                </td>
-                <td class="color_picker">
-                    <div id="wc_openModal1" class="modalDialog">
-                        <div id="wc_box1">
-                            <a href="#close" title="Close" class="close">X</a>
-                            <h2>Color Picker</h2>
-                            <p id="wc_colorpickerHolder1"></p>
-                        </div>
-                    </div>
-                </td>
-            </tr>
-
-            <tr valign="top">
-                <th scope="row">
-                    <label for="wc_reply_bg_color"><?php _e('Reply Background Color', 'wpdiscuz'); ?></label>
+                    <span class="wpdiscuz-option-title"><?php _e('Comment Form Background Color', 'wpdiscuz'); ?></span>
                 </th>
                 <td>
-                    <input type="text" class="regular-text" value="<?php echo $this->wc_options_serialized->wc_reply_bg_color; ?>" id="wc_reply_bg_color" name="wc_reply_bg_color" placeholder="<?php _e('Example: #00ff00', 'wpdiscuz'); ?>"/>
-                </td>
-
-                <td class="picker_img_cell">
-                    <a href="#wc_openModal2">
-                        <img class="wc_colorpicker_img2" src="<?php echo plugins_url(WC_Core::$PLUGIN_DIRECTORY . '/files/third-party/colorpicker/img/colorpicker_icon_22.png'); ?>" />
-                    </a>
-                </td>
-                <td class="color_picker">
-                    <div id="wc_openModal2" class="modalDialog">
-                        <div id="wc_box2">
-                            <a href="#close" title="Close" class="close">X</a>
-                            <h2>Color Picker</h2>
-                            <p id="wc_colorpickerHolder2"></p>
-                        </div>
-                    </div>
-                </td>
+                    <?php $formBGColor = isset($this->optionsSerialized->formBGColor) ? $this->optionsSerialized->formBGColor : '#F9F9F9'; ?>
+                    <input type="text" class="wpdiscuz-color-picker regular-text" value="<?php echo $formBGColor; ?>" id="wc_form_bg_color" name="wc_form_bg_color" placeholder="<?php _e('Example: #00FF00', 'wpdiscuz'); ?>"/>                    
+                </td>                
             </tr>
-
             <tr valign="top">
                 <th scope="row">
-                    <label for="wc_comment_text_color"><?php _e('Comment Text Color', 'wpdiscuz'); ?></label>
+                    <span class="wpdiscuz-option-title"><?php _e('Comment Background Color', 'wpdiscuz'); ?></span>
                 </th>
                 <td>
-                    <input type="text" class="regular-text" value="<?php echo $this->wc_options_serialized->wc_comment_text_color; ?>" id="wc_comment_text_color" name="wc_comment_text_color" placeholder="<?php _e('Example: #00ff00', 'wpdiscuz'); ?>"/>
-                </td>
-
-                <td class="picker_img_cell">
-                    <a href="#wc_openModal3">
-                        <img class="wc_colorpicker_img3" src="<?php echo plugins_url(WC_Core::$PLUGIN_DIRECTORY . '/files/third-party/colorpicker/img/colorpicker_icon_22.png'); ?>" />
-                    </a>
-                </td>
-                <td class="color_picker">
-                    <div id="wc_openModal3" class="modalDialog">
-                        <div id="wc_box3">
-                            <a href="#close" title="Close" class="close">X</a>
-                            <h2>Color Picker</h2>
-                            <p id="wc_colorpickerHolder3"></p>
-                        </div>
-                    </div>
-                </td>
-            </tr>
-
-
-            <tr valign="top">
-                <th scope="row">
-                    <label for="wc_author_title_color"><?php _e('Author title color', 'wpdiscuz'); ?></label>
-                </th>
-                <td>
-                    <input type="text" class="regular-text" value="<?php echo $this->wc_options_serialized->wc_author_title_color; ?>" id="wc_author_title_color" name="wc_author_title_color" placeholder="<?php _e('Example: #00ff00', 'wpdiscuz'); ?>"/>
-                </td>
-
-                <td class="picker_img_cell">
-                    <a href="#wc_openModal4">
-                        <img class="wc_colorpicker_img4" src="<?php echo plugins_url(WC_Core::$PLUGIN_DIRECTORY . '/files/third-party/colorpicker/img/colorpicker_icon_22.png'); ?>" />
-                    </a>
-                </td>
-                <td class="color_picker">
-                    <div id="wc_openModal4" class="modalDialog">
-                        <div id="wc_box4">
-                            <a href="#close" title="Close" class="close">X</a>
-                            <h2>Color Picker</h2>
-                            <p id="wc_colorpickerHolder4"></p>
-                        </div>
-                    </div>
-                </td>
-            </tr>
-
-
-            <tr valign="top">
-                <th scope="row">
-                    <label for="wc_vote_reply_color"><?php _e('Vote, Reply, Share, Edit links text colors', 'wpdiscuz'); ?></label>
-                </th>
-                <td>
-                    <input type="text" class="regular-text" value="<?php echo $this->wc_options_serialized->wc_vote_reply_color; ?>" id="wc_vote_reply_color" name="wc_vote_reply_color" placeholder="<?php _e('Example: #00ff00', 'wpdiscuz'); ?>"/>
-                </td>
-
-                <td class="picker_img_cell">
-                    <a href="#wc_openModal5">
-                        <img class="wc_colorpicker_img5" src="<?php echo plugins_url(WC_Core::$PLUGIN_DIRECTORY . '/files/third-party/colorpicker/img/colorpicker_icon_22.png'); ?>" />
-                    </a>
-                </td>
-                <td class="color_picker">
-                    <div id="wc_openModal5" class="modalDialog">
-                        <div id="wc_box5">
-                            <a href="#close" title="Close" class="close">X</a>
-                            <h2>Color Picker</h2>
-                            <p id="wc_colorpickerHolder5"></p>
-                        </div>
-                    </div>
+                    <?php $commentBGColor = isset($this->optionsSerialized->commentBGColor) ? $this->optionsSerialized->commentBGColor : '#FEFEFE'; ?>
+                    <input type="text" class="wpdiscuz-color-picker regular-text" value="<?php echo $commentBGColor; ?>" id="wc_comment_bg_color" name="wc_comment_bg_color" placeholder="<?php _e('Example: #00FF00', 'wpdiscuz'); ?>"/>
                 </td>
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <label for="wc_input_border_color"><?php _e('Comment form fields border color', 'wpdiscuz'); ?></label>
+                    <span class="wpdiscuz-option-title"><?php _e('Reply Background Color', 'wpdiscuz'); ?></span>
                 </th>
                 <td>
-                    <input type="text" class="regular-text" value="<?php echo isset($this->wc_options_serialized->wc_input_border_color) ? $this->wc_options_serialized->wc_input_border_color : '#d9d9d9'; ?>" id="wc_input_border_color" name="wc_input_border_color" placeholder="<?php _e('Example: #00ff00', 'wpdiscuz'); ?>"/>
-                </td>
-
-                <td class="picker_img_cell">
-                    <a href="#wc_openModal8">
-                        <img class="wc_colorpicker_img8" src="<?php echo plugins_url(WC_Core::$PLUGIN_DIRECTORY . '/files/third-party/colorpicker/img/colorpicker_icon_22.png'); ?>" />
-                    </a>
-                </td>
-                <td class="color_picker">
-                    <div id="wc_openModal8" class="modalDialog">
-                        <div id="wc_box8">
-                            <a href="#close" title="Close" class="close">X</a>
-                            <h2>Color Picker</h2>
-                            <p id="wc_colorpickerHolder8"></p>
-                        </div>
-                    </div>
+                    <?php $replyBGColor = isset($this->optionsSerialized->replyBGColor) ? $this->optionsSerialized->replyBGColor : '#F8F8F8'; ?>
+                    <input type="text" class="wpdiscuz-color-picker regular-text" value="<?php echo $replyBGColor; ?>" id="wc_reply_bg_color" name="wc_reply_bg_color" placeholder="<?php _e('Example: #00FF00', 'wpdiscuz'); ?>"/>
+                </td>                
+            </tr>
+            <tr valign="top">
+                <th scope="row">
+                    <span class="wpdiscuz-option-title"><?php _e('Comment Text Color', 'wpdiscuz'); ?></span>
+                </th>
+                <td>
+                    <?php $commentTextColor = isset($this->optionsSerialized->commentTextColor) ? $this->optionsSerialized->commentTextColor : '#555555'; ?>
+                    <input type="text" class="wpdiscuz-color-picker regular-text" value="<?php echo $commentTextColor; ?>" id="wc_comment_text_color" name="wc_comment_text_color" placeholder="<?php _e('Example: #00FF00', 'wpdiscuz'); ?>"/>
                 </td>
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <label for="wc_new_loaded_comment_bg_color"><?php _e('New loaded comments\' background color', 'wpdiscuz'); ?></label>
+                    <span class="wpdiscuz-option-title"><?php _e('Vote, Reply, Share, Edit links text colors', 'wpdiscuz'); ?></span>
                 </th>
                 <td>
-                    <input type="text" class="regular-text" value="<?php echo isset($this->wc_options_serialized->wc_new_loaded_comment_bg_color) ? $this->wc_options_serialized->wc_new_loaded_comment_bg_color : 'rgb(254,254,254)'; ?>" id="wc_new_loaded_comment_bg_color" name="wc_new_loaded_comment_bg_color" placeholder="<?php _e('Example: #00ff00', 'wpdiscuz'); ?>"/>
-                </td>
-
-                <td class="picker_img_cell">
-                    <a href="#wc_openModal7">
-                        <img class="wc_colorpicker_img7" src="<?php echo plugins_url(WC_Core::$PLUGIN_DIRECTORY . '/files/third-party/colorpicker/img/colorpicker_icon_22.png'); ?>" />
-                    </a>
-                </td>
-                <td class="color_picker">
-                    <div id="wc_openModal7" class="modalDialog">
-                        <div id="wc_box7">
-                            <a href="#close" title="Close" class="close">X</a>
-                            <h2>Color Picker</h2>
-                            <p id="wc_colorpickerHolder7"></p>
-                        </div>
-                    </div>
+                    <?php $voteReplyColor = isset($this->optionsSerialized->voteReplyColor) ? $this->optionsSerialized->voteReplyColor : '#666666'; ?>
+                    <input type="text" class="wpdiscuz-color-picker regular-text" value="<?php echo $voteReplyColor; ?>" id="wc_vote_reply_color" name="wc_vote_reply_color" placeholder="<?php _e('Example: #00FF00', 'wpdiscuz'); ?>"/>
                 </td>
             </tr>
-
             <tr valign="top">
                 <th scope="row">
-                    <label for="wc_custom_css"><?php _e('Custom CSS Code', 'wpdiscuz'); ?></label>
+                    <span class="wpdiscuz-option-title"><?php _e('Comment form fields border color', 'wpdiscuz'); ?></span>
                 </th>
                 <td>
-                    <textarea cols="50" rows="10" class="regular-text" id="wc_custom_css" name="wc_custom_css" placeholder=""><?php echo stripslashes($this->wc_options_serialized->wc_custom_css); ?></textarea>
+                    <?php $inputBorderColor = isset($this->optionsSerialized->inputBorderColor) ? $this->optionsSerialized->inputBorderColor : '#D9D9D9'; ?>
+                    <input type="text" class="wpdiscuz-color-picker regular-text" value="<?php echo $inputBorderColor; ?>" id="wc_input_border_color" name="wc_input_border_color" placeholder="<?php _e('Example: #00FF00', 'wpdiscuz'); ?>"/>
+                </td>
+            </tr>
+            <tr valign="top">
+                <th scope="row">
+                    <span class="wpdiscuz-option-title"><?php _e('New loaded comments\' background color', 'wpdiscuz'); ?></span>
+                </th>
+                <td>
+                    <?php $newLoadedCommentBGColor = isset($this->optionsSerialized->newLoadedCommentBGColor) ? $this->optionsSerialized->newLoadedCommentBGColor : '#FEFEFE'; ?>
+                    <input type="text" class="wpdiscuz-color-picker regular-text" value="<?php echo $newLoadedCommentBGColor; ?>" id="wc_new_loaded_comment_bg_color" name="wc_new_loaded_comment_bg_color" placeholder="<?php _e('Example: #00FF00', 'wpdiscuz'); ?>"/>
+                </td>
+            </tr>
+            <tr valign="top">
+                <th scope="row">
+                    <span class="wpdiscuz-option-title"><?php _e('Primary Color', 'wpdiscuz'); ?></span>
+                </th>
+                <td>
+                    <?php $primaryColor = isset($this->optionsSerialized->primaryColor) ? $this->optionsSerialized->primaryColor : '#00B38F'; ?>
+                    <input type="text" class="wpdiscuz-color-picker regular-text" value="<?php echo $primaryColor; ?>" id="wc_comment_username_color" name="wc_comment_username_color" placeholder="<?php _e('Example: #00FF00', 'wpdiscuz'); ?>"/>
+                </td>
+            </tr>
+            <?php
+            $wpdiscuzRoles = $this->blogRoles;
+            foreach ($wpdiscuzRoles as $roleName => $color) {
+                $blogRoleColor = isset($this->optionsSerialized->blogRoles[$roleName]) ? $this->optionsSerialized->blogRoles[$roleName] : '#00B38F';
+                ?>
+                <tr valign="top">
+                    <th scope="row">
+                        <span class="wpdiscuz-option-title"><?php echo '<span style="font-weight:bold;color:' . $blogRoleColor . ';">' . ucfirst(str_replace('_',' ',$roleName)) . '</span> ' . __('label color', 'wpdiscuz'); ?></span>
+                    </th>
+                    <td>                        
+                        <input type="text" class="wpdiscuz-color-picker regular-text" value="<?php echo $blogRoleColor; ?>" id="wc_blog_roles_<?php echo $roleName; ?>" name="wc_blog_roles[<?php echo $roleName; ?>]" placeholder="<?php _e('Example: #00FF00', 'wpdiscuz'); ?>"/>
+                    </td>
+                </tr>
+                <?php
+            }
+            ?>
+            <tr valign="top">
+                <th scope="row">
+                    <span class="wpdiscuz-option-title"><?php _e('Custom CSS Code', 'wpdiscuz'); ?></span>
+                </th>
+                <td>
+                    <textarea cols="50" rows="10" class="regular-text" id="wc_custom_css" name="wc_custom_css" placeholder=""><?php echo stripslashes($this->optionsSerialized->customCss); ?></textarea>
                 </td>   
-            </tr>
-
+            </tr>           
         </tbody>
     </table>
 </div>

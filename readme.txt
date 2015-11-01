@@ -1,19 +1,20 @@
-=== wpDiscuz - Wordpress Comments ===
+=== wpDiscuz - Supercharged native comments ===
 Contributors: gVectors Team
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UC44WQM5XJFPA
-Tags: wordpress comments, ajax comments, ajax, live update, theme, post comments, comments box, community, discussion, discuss, comment form, reply, comments, discussions, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, social login
-Requires at least: 2.7
-Tested up to: 4.3
-Stable tag: 2.2.10
+Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
+Requires at least: 3.1
+Tested up to: 4.3.1
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-New interactive, AJAX comment system. Responsive comment plugin with Live Update function. Allows your visitors discuss, vote for comments and share. 
+New interactive, AJAX realtime comment system. Designed to supercharge Wordpress native comments. Super fast and responsive with dozens features. 
 
 == Description ==
 
-New interactive, AJAX comment system. Responsive comment plugin with Live Update function. Allows your visitors discuss, vote for comments and share. 
+New interactive, AJAX realtime comment system. Designed to supercharge Wordpress native comments. Super fast and responsive with dozens features. This is the best Disqus alternative, if you want to keep your comments in your database. wpDiscuz also the best alternative to Livefyre, Jatpack and Facebook comments. 
 
+wpDiscuz 3.0 and all future 3.x versions have been named as Supercharged. It's super fast and perfectly optimized. wpDiscuz 3 version is dozens of times faster than 1.x and 2.x versions. The Supercharged version supports millions of comments per post, so the number of comments doesn't matter anymore. You can use wpDiscuz for extremely large and active websites without any worry.
 
 **wpDiscuz Features:**
 
@@ -32,8 +33,9 @@ New interactive, AJAX comment system. Responsive comment plugin with Live Update
 * | Responsive comments form and comment threads design
 * | Clean, simple and easy user interface and user experience
 * | Live update of new comments with notifier buttons
+* | Comment list sorting by newest, oldest and most voted comments
 * | Anonymous comments ( name and email can be set as not required )
-* | Social Network Login - Facebook, Twitter, Google+, Wordpress, VK, OK and others
+* | Full integration with Social Network Login plugins (Facebook, Twitter...)
 * | Multi-level (nested) comment threads, with maximum levels depth setting option
 * | Allows to create a new discussion thread and reply to existing comment
 * | Ajax button "Load More Comments" instead of simple comments pagination
@@ -77,6 +79,8 @@ New interactive, AJAX comment system. Responsive comment plugin with Live Update
 * | Option to manage reply/share/vote link colors
 * | Front-end phrase managing options, you'll be able to translate or change all phrases
 
+wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
+
 This comment system is also available for WooCommerce, Plugin name is WooDiscuz:
 https://wordpress.org/plugins/woodiscuz-woocommerce-comments/
 
@@ -88,6 +92,8 @@ IMPORTANT: If you have a Cache Plugin, please delete all caches after wpDiscuz u
 1. Upload plugin folder to the '/wp-content/plugins/' directory,
 2. Activate the plugin through the 'Plugins' menu in WordPress.
 
+If your're updating from wpDiscuz 1.x or from 2.x you should do one-time data optimization of existing comments. Go to Dashboard > Comments > wpDiscuz Settings > Comments Optimization Tab and click on [Supercharge my comments] button and wait for 100% result. All new comments will be automatically optimized. This process doesn't affect any data, it doesn't re-store comments in different tables, it just collects comments thread hierarchy and relationship information.
+
 == Frequently Asked Questions ==
 
 **IMPORTANT**
@@ -98,6 +104,9 @@ http://www.gvectors.com/questions/wpdiscuz-comment-form-is-missing/
 
 
 = Q&A =
+
+wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
+
 
 	* QUESTION: Does it fully replace the current comment system? That in this case what happens to old comments?
 	* ANSWER: wpDiscuz changes default comment system to a new interactive system and shows all old comments, nothing will be lost.
@@ -118,23 +127,50 @@ http://www.gvectors.com/questions/wpdiscuz-comment-form-is-missing/
 
 == Screenshots ==
 
-1. wpDiscuz ajax comment list for logged in user Screenshot #1
-2. wpDiscuz ajax comment list for guests Screenshot #2
-3. Discussion Threads with Reply Form Screenshot #3
-4. Comment editing #4
-5. Live Update: checks for new comments and shows update buttons #5
-6. wpDiscuz ajax comment form with social login buttons Screenshot #6
-7. Full Front-End View Screenshot #7
-8. wpDiscuz General Settings #8
+1. wpDiscuz comment list for non-logged in user Screenshot #1
+2. wpDiscuz comment list for guests and user role label coloring Screenshot #2
+3. wpDiscuz ajax comment form with social login buttons Screenshot #3
+4. Live Update: checks for new comments and shows update buttons #4
+5. Comment editing #5
+6. Super responsive on all kind of devices, different layouts on smartphones, tabs and desktop, #6
+7. wpDiscuz comment form on tab and smartphone #7
+8. wpDiscuz comment list on tab and smartphone #8
+9. wpDiscuz Settings #9
 
 
 == Changelog ==
 
-= NEXT =
+= 3.0.0 Supercharged Comments =
 
-Updated: Portuguese (pt_PT) translation, thanks again to Celso Azevedo
+IMPORTANT: If your're updating from wpDiscuz 1.x or from 2.x you should do one-time data optimization of existing comments. It doesn't load comments if those are not optimized. Please Go to Dashboard > Comments > wpDiscuz Settings > Comments Optimization Tab and click on [Supercharge my comments] button and wait for 100% result. All new comments will be automatically optimized. This process doesn't affect any data, it doesn't re-store comments in different tables, it just collects comments thread hierarchy and relationship information.
+IMPORTANT: If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
 
-IMPORTANT: If you have a Cache Plugin, please delete all caches after wpDiscuz update.
+* Boosted: Supports dozens of thousands comments per post (tested with 50k/per post)
+* Аccelerated: First page load x10 faster (for >100 comments)
+* Аccelerated: Load more comments (button) x12 faster  (for >100 comments)
+* Аccelerated: Live Update x20 faster (for >100 new comments)
+* Аccelerated: Commenting x2 faster
+* Аccelerated: Voting x2 faster
+* Optimized: SQL queries are x10 less
+* Optimized: Memory usage x6 less
+* Optimized: Better SEO with AJAX crawling technology for Search Engine Bots
+* Added: Fully CDN and cache compatible
+* Added: Super responsive on different screen sizes (intuitive multi-layout design)
+* Added: Comment list sorting buttons (newest, oldest, most voted)
+* Added: Simple pagination [1][2]..[>]
+* Added: Separate subscribe to comments/replies bar
+* Added: Icon to get individual comment URL
+* Added: 100% integrated with WordPress native comments settings
+* Added: Option - Comment text min length 
+* Added: Option - Comment text max length 
+* Added: Option - Comment editing for unlimited time
+* Added: Option - Manage share buttons individually
+* Added: Option - Manage user role label and username colors individually
+* Added: Option - Disable subscription confirmation for registered users
+* Added: Option - Disable live update for guests
+* Fixed: Lots of bugs...
+
+More information here: http://wpdiscuz.com/wpdiscuz-3-0-0/
 
 = 2.2.10 =
 * Fixed Bug : Manage subscriptions issue
@@ -226,7 +262,7 @@ Integrated with WordPress Social Login, Super Socializer and Social Connect plug
 
 = 2.1.5 =
 * Fixed Bug: Problems with email notifications
-* Fixed Bug: Empty name of anonymouse comments
+* Fixed Bug: Empty name of anonymous comments
 * Added: RTL Support (for right to left languages)
 * Added: Option to set form fields border color
 * Added: Additional phrases for plural form

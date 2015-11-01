@@ -1,9 +1,11 @@
-<?php
+<?php 
+if (!defined('ABSPATH')) {
+    exit();
+}
 /* 1. WordPress Social Login
   2. Social Login
   3  Super Socializer
   4. Social Connect
-  5. uLogin
  */
 add_thickbox();
 if (function_exists('wsl_render_auth_widget_in_comment_form')) {
@@ -19,7 +21,7 @@ if (function_exists('wsl_render_auth_widget_in_comment_form')) {
     // wordpress social login
     if (file_exists($plugins_directory . 'wordpress-social-login/')) {
         $wc_wordpress_social_login_text = __('Activate', 'wpdiscuz');
-        $wc_wordpress_social_login_link = 'admin.php?page=wpdiscuz_options_page&wc_social_action=wordpress-social-login';
+        $wc_wordpress_social_login_link = 'edit-comments.php?page=wpdiscuz_options_page&wc_social_action=wordpress-social-login';
         $wc_wordpress_social_login_thickbox = '';
     } else {
         $wc_wordpress_social_login_text = __('View details/Install', 'wpdiscuz');
@@ -29,7 +31,7 @@ if (function_exists('wsl_render_auth_widget_in_comment_form')) {
     // super socializer
     if (file_exists($plugins_directory . 'super-socializer/')) {
         $wc_super_socializer_text = __('Activate', 'wpdiscuz');
-        $wc_super_socializer_link = 'admin.php?page=wpdiscuz_options_page&wc_social_action=super-socializer';
+        $wc_super_socializer_link = 'edit-comments.php?page=wpdiscuz_options_page&wc_social_action=super-socializer';
         $wc_super_socializer_thickbox = '';
     } else {
         $wc_super_socializer_text = __('View details/Install', 'wpdiscuz');
@@ -39,7 +41,7 @@ if (function_exists('wsl_render_auth_widget_in_comment_form')) {
     // social connect
     if (file_exists($plugins_directory . 'social-connect/')) {
         $wc_social_connect_text = __('Activate', 'wpdiscuz');
-        $wc_social_connect_link = 'admin.php?page=wpdiscuz_options_page&wc_social_action=social-connect';
+        $wc_social_connect_link = 'edit-comments.php?page=wpdiscuz_options_page&wc_social_action=social-connect';
         $wc_social_connect_thickbox = '';
     } else {
         $wc_social_connect_text = __('View details/Install', 'wpdiscuz');
@@ -50,7 +52,7 @@ if (function_exists('wsl_render_auth_widget_in_comment_form')) {
     // social login
     if (file_exists($plugins_directory . 'oa-social-login/')) {
         $wc_oa_social_login_text = __('Activate', 'wpdiscuz');
-        $wc_oa_social_login_link = 'admin.php?page=wpdiscuz_options_page&wc_social_action=oa-social-login';
+        $wc_oa_social_login_link = 'edit-comments.php?page=wpdiscuz_options_page&wc_social_action=oa-social-login';
         $wc_oa_social_login_thickbox = '';
     } else {
         $wc_oa_social_login_text = __('View details/Install', 'wpdiscuz');

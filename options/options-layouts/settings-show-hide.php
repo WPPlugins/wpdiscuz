@@ -1,3 +1,8 @@
+<?php
+if (!defined('ABSPATH')) {
+    exit();
+}
+?>
 <div>
     <h2 style="padding:5px 10px 10px 10px; margin:0px;"><?php _e('Show/Hide Components', 'wpdiscuz'); ?></h2>
     <table class="wp-list-table widefat plugins" style="margin-top:10px; border:none;">
@@ -8,7 +13,7 @@
                 </th>
                 <td>                                
                     <label for="wc_show_hide_loggedin_username">
-                        <input type="checkbox" <?php checked($this->wc_options_serialized->wc_show_hide_loggedin_username == 1) ?> value="1" name="wc_show_hide_loggedin_username" id="wc_show_hide_loggedin_username" />
+                        <input type="checkbox" <?php checked($this->optionsSerialized->showHideLoggedInUsername == 1) ?> value="1" name="wc_show_hide_loggedin_username" id="wc_show_hide_loggedin_username" />
                     </label>
                 </td>
             </tr>
@@ -18,27 +23,27 @@
                 </th>
                 <td>                                
                     <label for="wc_reply_button_guests_show_hide">
-                        <input type="checkbox" <?php checked($this->wc_options_serialized->wc_reply_button_guests_show_hide == 1) ?> value="1" name="wc_reply_button_guests_show_hide" id="wc_reply_button_guests_show_hide" />
+                        <input type="checkbox" <?php checked($this->optionsSerialized->replyButtonGuestsShowHide == 1) ?> value="1" name="wc_reply_button_guests_show_hide" id="wc_reply_button_guests_show_hide" />
                     </label>
                 </td>
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hide Reply button for Members', 'wpdiscuz'); ?> 
+                    <?php _e('Hide Reply button for Members', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_reply_button_members_show_hide">
-                        <input type="checkbox" <?php checked($this->wc_options_serialized->wc_reply_button_members_show_hide == 1) ?> value="1" name="wc_reply_button_members_show_hide" id="wc_reply_button_members_show_hide" />
+                        <input type="checkbox" <?php checked($this->optionsSerialized->replyButtonMembersShowHide == 1) ?> value="1" name="wc_reply_button_members_show_hide" id="wc_reply_button_members_show_hide" />
                     </label>
                 </td>
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hide Author Titles', 'wpdiscuz'); ?>
+                    <?php _e('Hide Commenter Labels', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_author_titles_show_hide">
-                        <input type="checkbox" <?php checked($this->wc_options_serialized->wc_author_titles_show_hide == 1 )  ?> value="1" name="wc_author_titles_show_hide" id="wc_author_titles_show_hide" />
+                        <input type="checkbox" <?php checked($this->optionsSerialized->authorTitlesShowHide == 1) ?> value="1" name="wc_author_titles_show_hide" id="wc_author_titles_show_hide" />
                     </label>
                 </td>
             </tr>
@@ -48,57 +53,77 @@
                 </th>
                 <td>                                
                     <label for="wc_voting_buttons_show_hide">
-                        <input type="checkbox" <?php checked($this->wc_options_serialized->wc_voting_buttons_show_hide == 1 ) ?> value="1" name="wc_voting_buttons_show_hide" id="wc_voting_buttons_show_hide" />
+                        <input type="checkbox" <?php checked($this->optionsSerialized->votingButtonsShowHide == 1) ?> value="1" name="wc_voting_buttons_show_hide" id="wc_voting_buttons_show_hide" />
                     </label>
                 </td>
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hide Share Buttons', 'wpdiscuz'); ?>
+                    <?php _e('Show Share Buttons', 'wpdiscuz'); ?>
                 </th>
-                <td>                                
-                    <label for="wc_share_buttons_show_hide">
-                        <input type="checkbox" <?php checked($this->wc_options_serialized->wc_share_buttons_show_hide == 1 ) ?> value="1" name="wc_share_buttons_show_hide" id="wc_share_buttons_show_hide" />
-                    </label>
+                <td>
+                    <?php
+                    $shareButtons = $this->shareButtons;
+                    foreach ($shareButtons as $btn) {
+                        $checked = in_array($btn, $this->optionsSerialized->shareButtons) ? 'checked="checked"' : '';
+                        ?>
+                        <label class="wpdiscuz-share-buttons share-button-<?php echo $btn; ?>" for="wc_share_button_<?php echo $btn; ?>">
+                            <input type="checkbox" <?php echo $checked ?> value="<?php echo $btn; ?>" name="wpdiscuz_share_buttons[]" id="wc_share_button_<?php echo $btn; ?>" class="wc_share_button" />
+                        </label>
+                        <?php
+                    }
+                    ?>
                 </td>
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Hide the  CAPTCHA field', 'wpdiscuz'); ?>
+                    <?php _e('Hide the  CAPTCHA field for guests', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_captcha_show_hide">
-                        <input type="checkbox" <?php checked($this->wc_options_serialized->wc_captcha_show_hide == 1) ?> value="1" name="wc_captcha_show_hide" id="wc_captcha_show_hide" />
-                            </label>
-                        </td>
-                    </tr>
-                    <tr valign="top">
-                        <th scope="row">
-                    <?php _e('Hide the Website URL field', 'wpdiscuz'); ?>
-                </th>
-                <td>                                
-                    <label for="wc_weburl_show_hide">
-                        <input type="checkbox" <?php checked($this->wc_options_serialized->wc_weburl_show_hide == 1) ?> value="1" name="wc_weburl_show_hide" id="wc_weburl_show_hide" />
+                        <input type="checkbox" <?php checked($this->optionsSerialized->captchaShowHide == 1) ?> value="1" name="wc_captcha_show_hide" id="wc_captcha_show_hide" />
                     </label>
                 </td>
             </tr>
-                    <tr valign="top">
-                        <th scope="row">
+            <?php if (!$this->optionsSerialized->captchaShowHide) { ?>
+                <tr valign="top">
+                    <th scope="row">
+                        <?php _e('Show the  CAPTCHA field for logged in users', 'wpdiscuz'); ?>
+                    </th>
+                    <td>
+                        <label for="wc_captcha_show_hide_for_members">
+                            <input type="checkbox" <?php checked($this->optionsSerialized->captchaShowHideForMembers == 1) ?> value="1" name="wc_captcha_show_hide_for_members" id="wc_captcha_show_hide_for_members" />
+                        </label>
+                    </td>
+                </tr>
+            <?php } ?>
+            <tr valign="top">
+                <th scope="row">
+                    <?php _e('Show the Website URL field', 'wpdiscuz'); ?>
+                </th>
+                <td>                                
+                    <label for="wc_weburl_show_hide">
+                        <input type="checkbox" <?php checked($this->optionsSerialized->weburlShowHide == 1) ?> value="1" name="wc_weburl_show_hide" id="wc_weburl_show_hide" />
+                    </label>
+                </td>
+            </tr>
+            <tr valign="top">
+                <th scope="row">
                     <?php _e('Hide header text', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_header_text_show_hide">
-                        <input type="checkbox" <?php checked($this->wc_options_serialized->wc_header_text_show_hide == 1) ?> value="1" name="wc_header_text_show_hide" id="wc_header_text_show_hide" />
+                        <input type="checkbox" <?php checked($this->optionsSerialized->headerTextShowHide == 1) ?> value="1" name="wc_header_text_show_hide" id="wc_header_text_show_hide" />
                     </label>
                 </td>
             </tr>
-                    <tr valign="top">
-                        <th scope="row">
-                    <?php _e('Hide user avatar', 'wpdiscuz'); ?>
+            <tr valign="top">
+                <th scope="row">
+                    <?php _e('Show sorting buttons', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
-                    <label for="wc_avatar_show_hide">
-                        <input type="checkbox" <?php checked($this->wc_options_serialized->wc_avatar_show_hide == 1) ?> value="1" name="wc_avatar_show_hide" id="wc_avatar_show_hide" />
+                    <label for="show_sorting_buttons">
+                        <input type="checkbox" <?php checked($this->optionsSerialized->showSortingButtons == 1) ?> value="1" name="show_sorting_buttons" id="show_sorting_buttons" />
                     </label>
                 </td>
             </tr>
