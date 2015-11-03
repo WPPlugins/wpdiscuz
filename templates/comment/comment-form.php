@@ -128,7 +128,7 @@ if (comments_open($post->ID)) {
                 <?php
                 if ($subscriptionType != WpdiscuzCore::SUBSCRIPTION_POST) {
                     ?>
-                    <form action="<?php echo admin_url('admin-post.php') . '?action=addSubscription'; ?>" method="post" id="wpdiscuz-subscribe-form">
+                    <form action="<?php echo admin_url('admin-ajax.php') . '?action=addSubscription'; ?>" method="post" id="wpdiscuz-subscribe-form">
                         <div class="wpdiscuz-subscribe-form-intro"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_notify_of']; ?> </div>
                         <div class="wpdiscuz-subscribe-form-option" style="width:<?php echo (!is_user_logged_in()) ? '40%' : '65%'; ?>;">
                             <select class="wpdiscuz_select" name="wpdiscuzSubscriptionType" >

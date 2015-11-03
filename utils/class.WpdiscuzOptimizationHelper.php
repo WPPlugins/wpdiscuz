@@ -208,7 +208,7 @@ class WpdiscuzOptimizationHelper {
     public function wpdiscuzRequirements() {
         $realLastCommentId = $this->dbManager->getLastCommentId();
         if ($realLastCommentId) {
-            $savedLastCommentId = get_option(WpdiscuzCore::OPTION_SLUG_OPTIMIZED_LAST_COMMENT_ID);
+            $savedLastCommentId = intval(get_option(WpdiscuzCore::OPTION_SLUG_OPTIMIZED_LAST_COMMENT_ID));
             $synchronizeTabLink = '<a class="button button-primary" style="margin: 10px 0;" href="' . admin_url() . 'edit-comments.php?page=wpdiscuz_options_page#optionsTab7">' . __('Go to comment optimization page', 'wpdiscuz') . '</a>';
             if (!$savedLastCommentId) {
                 echo "<div class='error'><p style='font-size: 14px;line-height: 20px;'>" . __('To start using wpDiscuz 3 you should do one-time data optimization of existing comments. All new comments will be automatically optimized. Just click on [Supercharge my comments] button and wait for 100% result &nbsp;&nbsp;&gt;&nbsp;&nbsp; ', 'wpdiscuz') . $synchronizeTabLink . "</p></div>";

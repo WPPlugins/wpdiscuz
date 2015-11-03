@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
 Requires at least: 3.1
 Tested up to: 4.3.1
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -140,10 +140,19 @@ wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
 
 == Changelog ==
 
-= 3.0.0 Supercharged Comments =
+= 3.0.1 Supercharged Comments =
 
-IMPORTANT: If your're updating from wpDiscuz 1.x or from 2.x you should do one-time data optimization of existing comments. It doesn't load comments if those are not optimized. Please Go to Dashboard > Comments > wpDiscuz Settings > Comments Optimization Tab and click on [Supercharge my comments] button and wait for 100% result. All new comments will be automatically optimized. This process doesn't affect any data, it doesn't re-store comments in different tables, it just collects comments thread hierarchy and relationship information.
+
+IMPORTANT: If your're updating from wpDiscuz 1.x or from 2.x you should do one-time data optimization of existing comments. Please go to Comments > wpDiscuz Settings > Comments Optimization Tab and click on [Supercharge my comments] button and wait for 100% result. 
+
 IMPORTANT: If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
+
+* Tip: [Supercharge my comments] button doesn't work
+* Tip: "There are new comments for optimization [--button--]" message can't get away
+* Fixed Bug: CAPTCHA image doesn't work (on websites where post ajax php file is secured)
+
+
+= 3.0.0 Supercharged Comments =
 
 * Boosted: Supports dozens of thousands comments per post (tested with 50k/per post)
 * Аccelerated: First page load x10 faster (for >100 comments)

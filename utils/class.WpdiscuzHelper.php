@@ -364,7 +364,7 @@ class WpdiscuzHelper {
                                         <input type="text" maxlength="5" value="" required="required" name="wc_captcha"  class="wc_field_input wc_field_captcha">
                                         <span class="wc-label wc-captcha-label">
                                             <a class="wpdiscuz-nofollow" href="#" rel="nofollow">
-                                                <?php $wc_captcha_img_url = admin_url('admin-post.php') . '?action=generateCaptcha&wpdiscuz_captcha_id=' . $unique_id; ?>
+                                                <?php $wc_captcha_img_url = admin_url('admin-ajax.php') . '?action=generateCaptcha&wpdiscuz_captcha_id=' . $unique_id; ?>
                                                 <img class="wc_captcha_img" src="<?php echo wp_nonce_url($wc_captcha_img_url, 'wc_captcha_img'); ?>&wpdiscuz-rand=<?php echo md5($unique_id); ?>">
                                             </a>
                                             <a class="wpdiscuz-nofollow wc_captcha_refresh_img" href="#" rel="nofollow">
