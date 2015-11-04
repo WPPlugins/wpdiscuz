@@ -3,7 +3,7 @@
 /*
  * Plugin Name: wpDiscuz - Supercharged native comments
  * Description: Better comment system. Wordpress post comments and discussion plugin. Allows your visitors discuss, vote for comments and share.
- * Version: 3.0.1
+ * Version: 3.0.2
  * Author: gVectors Team (A. Chakhoyan, G. Zakaryan, H. Martirosyan)
  * Author URI: http://www.gvectors.com/
  * Plugin URI: http://www.gvectors.com/wpdiscuz/
@@ -72,7 +72,7 @@ class WpdiscuzCore implements WpDiscuzConstants {
         add_action('wp_ajax_nopriv_addComment', array(&$this, 'addComment'));
         add_action('wp_ajax_getSingleComment', array(&$this, 'getSingleComment'));
         add_action('wp_ajax_nopriv_getSingleComment', array(&$this, 'getSingleComment'));
-        add_action('wp_ajax_post_addSubscription', array(&$this->emailHelper, 'addSubscription'));
+        add_action('wp_ajax_addSubscription', array(&$this->emailHelper, 'addSubscription'));
         add_action('wp_ajax_nopriv_addSubscription', array(&$this->emailHelper, 'addSubscription'));
         add_action('wp_ajax_checkNotificationType', array(&$this->emailHelper, 'checkNotificationType'));
         add_action('wp_ajax_nopriv_checkNotificationType', array(&$this->emailHelper, 'checkNotificationType'));

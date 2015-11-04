@@ -2,9 +2,9 @@
 Contributors: gVectors Team
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UC44WQM5XJFPA
 Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
-Requires at least: 3.1
+Requires at least: 4.3
 Tested up to: 4.3.1
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -140,12 +140,19 @@ wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
 
 == Changelog ==
 
-= 3.0.1 Supercharged Comments =
 
+= 3.0.2 Supercharged Comments =
 
-IMPORTANT: If your're updating from wpDiscuz 1.x or from 2.x you should do one-time data optimization of existing comments. Please go to Comments > wpDiscuz Settings > Comments Optimization Tab and click on [Supercharge my comments] button and wait for 100% result. 
+wpDiscuz 3 requires at least WordPress 4.3 version.
+We're currently working on core functions to make it compatible on lower versions (>3.1)
+For now if your wordpress version is lower than 4.3 you can use wpDiscuz 2.1.10 . Download here: https://downloads.wordpress.org/plugin/wpdiscuz.2.2.10.zip 
 
 IMPORTANT: If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
+
+* Fixed Bug: Subscribe to comments bar doesn't woks (redirects to admin-ajax.php)
+
+
+= 3.0.1 Supercharged Comments =
 
 * Tip: [Supercharge my comments] button doesn't work
 * Tip: "There are new comments for optimization [--button--]" message can't get away
@@ -153,6 +160,8 @@ IMPORTANT: If you have a Cache Plugin and CDN, please delete all caches and purg
 
 
 = 3.0.0 Supercharged Comments =
+
+IMPORTANT: If your're updating from wpDiscuz 1.x or from 2.x you should do one-time data optimization of existing comments. Please go to Comments > wpDiscuz Settings > Comments Optimization Tab and click on [Supercharge my comments] button and wait for 100% result. 
 
 * Boosted: Supports dozens of thousands comments per post (tested with 50k/per post)
 * Аccelerated: First page load x10 faster (for >100 comments)
