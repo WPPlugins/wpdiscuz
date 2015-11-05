@@ -3,7 +3,7 @@
 /*
  * Plugin Name: wpDiscuz - Supercharged native comments
  * Description: Better comment system. Wordpress post comments and discussion plugin. Allows your visitors discuss, vote for comments and share.
- * Version: 3.0.2
+ * Version: 3.0.3
  * Author: gVectors Team (A. Chakhoyan, G. Zakaryan, H. Martirosyan)
  * Author URI: http://www.gvectors.com/
  * Plugin URI: http://www.gvectors.com/wpdiscuz/
@@ -46,7 +46,6 @@ class WpdiscuzCore implements WpDiscuzConstants {
         $this->optimizationHelper = new WpdiscuzOptimizationHelper($this->optionsSerialized, $this->dbManager, $this->emailHelper);
         $this->css = new WpdiscuzCss($this->optionsSerialized);
         $this->templateBuilder = new WpdiscuzTemplateBuilder($this->helper, $this->optimizationHelper, $this->dbManager, $this->options, $this->optionsSerialized);
-        add_action('admin_notices', array(&$this->optimizationHelper, 'wpdiscuzRequirements'));
         add_action('wp_head', array(&$this, 'initCurrentPostType'));
         add_action('wp_head', array(&$this->css, 'initCustomCss'));
         add_action('plugins_loaded', array(&$this, 'wpdiscuzTextDomain'));
@@ -60,8 +59,6 @@ class WpdiscuzCore implements WpDiscuzConstants {
         }
         add_action('wp_ajax_generateCaptcha', array(&$this->helper, 'generateCaptcha'));
         add_action('wp_ajax_nopriv_generateCaptcha', array(&$this->helper, 'generateCaptcha'));
-        add_action('wp_ajax_setCaptchaExpiredd', array(&$this->helper, 'setCaptchaExpired'));
-        add_action('wp_ajax_nopriv_setCaptchaExpired', array(&$this->helper, 'setCaptchaExpired'));
         add_action('wp_ajax_loadMoreComments', array(&$this, 'loadMoreComments'));
         add_action('wp_ajax_nopriv_loadMoreComments', array(&$this, 'loadMoreComments'));
         add_action('wp_ajax_voteOnComment', array(&$this, 'voteOnComment'));
@@ -78,7 +75,7 @@ class WpdiscuzCore implements WpDiscuzConstants {
         add_action('wp_ajax_nopriv_checkNotificationType', array(&$this->emailHelper, 'checkNotificationType'));
         add_action('wp_ajax_redirect', array(&$this, 'redirect'));
         add_action('wp_ajax_nopriv_redirect', array(&$this, 'redirect'));
-        add_action('wp_ajax_synchronizeComments', array(&$this->optimizationHelper, 'synchronizeComments'));
+        add_action('admin_post_clearChildrenData', array(&$this->optimizationHelper, 'clearChildrenData'));
         add_action('wp_insert_comment', array(&$this->optimizationHelper, 'addCommentToTree'), 2689, 2);
         add_action('transition_comment_status', array(&$this->optimizationHelper, 'statusEventHandler'), 265, 3);
         add_action('delete_comment', array(&$this->optimizationHelper, 'initSubComments'), 266);
@@ -135,7 +132,7 @@ class WpdiscuzCore implements WpDiscuzConstants {
                 foreach ($newCommentIds as $newCommentId) {
                     $comment = get_comment($newCommentId);
                     if (($comment->comment_parent && (in_array($comment->comment_parent, $visibleCommentIds) || in_array($comment->comment_parent, $newCommentIds))) || !$comment->comment_parent) {
-                        $comments = get_comments(array('comment__in' => $newCommentId, 'meta_key' => self::META_KEY_VOTES));
+                        $comments = get_comments(array('comment__in' => $newCommentId));
                         $commentHtml = wp_list_comments($commentListArgs, $comments);
                         $messageArray['message'][] = array('comment_parent' => $comment->comment_parent, 'comment_html' => $commentHtml);
                     }
@@ -161,7 +158,7 @@ class WpdiscuzCore implements WpDiscuzConstants {
             $commentListArgs['new_loaded_class'] = 'wc-new-loaded-comment';
             foreach ($newCommentIds as $newCommentId) {
                 $comment = get_comment($newCommentId);
-                $comments = get_comments(array('comment__in' => $newCommentId, 'meta_key' => self::META_KEY_VOTES));
+                $comments = get_comments(array('comment__in' => $newCommentId));
                 $commentHtml = wp_list_comments($commentListArgs, $comments);
                 $messageArray['message'][] = array('comment_parent' => $comment->comment_parent, 'comment_html' => $commentHtml);
             }
@@ -382,7 +379,7 @@ class WpdiscuzCore implements WpDiscuzConstants {
             parse_str($commentData);
             $commentId = intval(trim($commentId));
             if ($commentId) {
-                $comments = get_comments(array('comment__in' => $commentId, 'meta_key' => self::META_KEY_VOTES));
+                $comments = get_comments(array('comment__in' => $commentId));
                 $commentListArgs = $this->getCommentListArgs();
                 $commentListArgs['isSingle'] = true;
                 $commentListArgs['new_loaded_class'] = 'wc-new-loaded-comment';
@@ -416,12 +413,17 @@ class WpdiscuzCore implements WpDiscuzConstants {
 
     public function loadMoreComments() {
         if (isset($_POST['wpdiscuzAjaxData'])) {
+            global $wp_version;
             parse_str($_POST['wpdiscuzAjaxData']);
             $postId = intval(trim($postId));
             $limit = intval(trim($loadAllCommnts)) ? 0 : $this->optionsSerialized->wordpressCommentPerPage;
             $args = array('limit' => $limit);
             $orderBy = trim($orderBy);
             if ($orderBy == 'vote') {
+                if (version_compare($wp_version, '4.3.0', '>=')) {
+                    $args['meta_key'] = self::META_KEY_VOTES;
+                }
+                $args['order'] = 'desc';
                 $args['orderby'] = 'meta_value_num';
                 $args['offset'] = intval($offset) * $limit;
             } else {
@@ -522,7 +524,7 @@ class WpdiscuzCore implements WpDiscuzConstants {
      * get comments by comment type
      */
     public function getWPComments($args = array()) {
-        global $post;
+        global $post, $wp_version;
         $this->optionsSerialized->initPhrasesOnLoad();
         $defaults = array(
             'last_parent_id' => 0,
@@ -532,10 +534,12 @@ class WpdiscuzCore implements WpDiscuzConstants {
             'order' => $this->optionsSerialized->wordpressCommentOrder,
             'date_order' => $this->optionsSerialized->wordpressCommentOrder,
             'limit' => $this->optionsSerialized->wordpressCommentPerPage,
-            'meta_key' => self::META_KEY_VOTES,
             'is_threaded' => 1,
             'status' => 'approve'
         );
+        if (version_compare($wp_version, '4.3.0', '>=')) {
+            $defaults['meta_key'] = WpdiscuzCore::META_KEY_VOTES;
+        }
         $parsedArgs = wp_parse_args($args, $defaults);
         $commentData = array();
         $commentListArgs = $this->getCommentListArgs();
@@ -571,10 +575,12 @@ class WpdiscuzCore implements WpDiscuzConstants {
 
             if ($args['comment__in']) {
                 $parentIds = $args['comment__in'];
-                if ($args['orderby'] == 'meta_value_num' && $this->optionsSerialized->wordpressCommentOrder == 'asc') {
-                    add_filter('comments_clauses', array(&$this, 'filterVoteSortingOrderBY'));
+                if ($args['orderby'] == 'meta_value_num') {
+                    $rootComments = $this->getTopVotedComments($args);
                 }
-                $rootComments = get_comments($args);
+                if (!$rootComments) {
+                    $rootComments = get_comments($args);
+                }
             }
             if ($args['is_threaded']) {
                 $commentmetaIds = $this->optimizationHelper->getCommentListByParentIds($parentIds);
@@ -597,9 +603,23 @@ class WpdiscuzCore implements WpDiscuzConstants {
             if ($this->optionsSerialized->wordpressCommentOrder == 'desc') {
                 $commentListArgs['reverse_top_level'] = false;
             }
-            $commentList = get_comments(array('post_id' => $args['post_id'], 'status' => 'approve', 'order' => $this->optionsSerialized->wordpressCommentOrder, 'meta_key' => self::META_KEY_VOTES));
+            $commentList = get_comments(array('post_id' => $args['post_id'], 'status' => 'approve', 'order' => $this->optionsSerialized->wordpressCommentOrder));
         }
         return $commentList;
+    }
+
+    private function getTopVotedComments(&$args) {
+        global $wp_version;
+        $rootComments = array();
+        if (version_compare($wp_version, '4.3.0', '<')) {
+            foreach ($args['comment__in'] as $commentId) {
+                $rootComments[] = get_comment($commentId);
+            }
+            $args['order'] = 'desc';
+        } elseif ($this->optionsSerialized->wordpressCommentOrder == 'asc') {
+            add_filter('comments_clauses', array(&$this, 'filterVoteSortingOrderBY'));
+        }
+        return $rootComments;
     }
 
     /**
@@ -637,8 +657,6 @@ class WpdiscuzCore implements WpDiscuzConstants {
         wp_localize_script('wpdiscuz-options-js', 'admin_options_obj', array('lastCommentId' => $realLastCommentId));
         wp_enqueue_script('wpdiscuz-options-js');
         wp_enqueue_script('thickbox');
-        wp_register_script('wpdiscuz-synchronize-comments', plugins_url(self::$PLUGIN_DIRECTORY . '/assets/js/wpdiscuz-synch-comments.min.js'), array('jquery'));
-        wp_enqueue_script('wpdiscuz-synchronize-comments');
         wp_register_script('wpdiscuz-jquery-cookie', plugins_url(self::$PLUGIN_DIRECTORY . '/assets/js/jquery.cookie.min.js'), array('jquery'), '1.0.0', true);
         wp_enqueue_script('wpdiscuz-jquery-cookie');
     }

@@ -187,7 +187,6 @@ class WpdiscuzOptions {
                         <li><?php _e('Email Subscription', 'wpdiscuz'); ?> <?php if (class_exists('Prompt_Comment_Form_Handling')): ?> <?php _e('and Postmatic', 'wpdiscuz'); ?> <?php endif; ?></li>
                         <li><?php _e('Background and Colors', 'wpdiscuz'); ?></li>
                         <li><?php _e('Social Login', 'wpdiscuz'); ?></li>
-                        <li><?php _e('Comments Optimization', 'wpdiscuz'); ?></li>
                     </ul>
                     <div class="resp-tabs-container options_tab_id">
                         <?php
@@ -197,7 +196,6 @@ class WpdiscuzOptions {
                         include 'options-layouts/settings-subscription.php';
                         include 'options-layouts/settings-style.php';
                         include 'options-layouts/settings-social.php';
-                        include 'options-layouts/settings-synch-comments.php';
                         ?>
                     </div>
                 </div>
@@ -238,15 +236,13 @@ class WpdiscuzOptions {
                             var activeTabIndex = $('.resp-tabs-list.options_tab_id li.resp-tab-active').index();
                             $.cookie('optionsActiveTabIndex', activeTabIndex, {expires: 30});
                         });
-                        if (location.href.indexOf('#optionsTab7') === -1) {
-                            var savedIndex = $.cookie('optionsActiveTabIndex') >= 0 ? $.cookie('optionsActiveTabIndex') : 0;
-                            $('.resp-tabs-list.options_tab_id li').removeClass('resp-tab-active');
-                            $('.resp-tabs-container.options_tab_id > div').removeClass('resp-tab-content-active');
-                            $('.resp-tabs-container.options_tab_id > div').css('display', 'none');
-                            $('.resp-tabs-list.options_tab_id li').eq(savedIndex).addClass('resp-tab-active');
-                            $('.resp-tabs-container.options_tab_id > div').eq(savedIndex).addClass('resp-tab-content-active');
-                            $('.resp-tabs-container.options_tab_id > div').eq(savedIndex).css('display', 'block');
-                        }
+                        var savedIndex = $.cookie('optionsActiveTabIndex') >= 0 ? $.cookie('optionsActiveTabIndex') : 0;
+                        $('.resp-tabs-list.options_tab_id li').removeClass('resp-tab-active');
+                        $('.resp-tabs-container.options_tab_id > div').removeClass('resp-tab-content-active');
+                        $('.resp-tabs-container.options_tab_id > div').css('display', 'none');
+                        $('.resp-tabs-list.options_tab_id li').eq(savedIndex).addClass('resp-tab-active');
+                        $('.resp-tabs-container.options_tab_id > div').eq(savedIndex).addClass('resp-tab-content-active');
+                        $('.resp-tabs-container.options_tab_id > div').eq(savedIndex).css('display', 'block');
                     });
                 </script>
                 <table class="form-table wc-form-table">
@@ -255,6 +251,8 @@ class WpdiscuzOptions {
                             <td colspan="4">
                                 <p class="submit">
                                     <a style="float: left;" class="button button-secondary" href="<?php echo admin_url(); ?>edit-comments.php?page=wpdiscuz_options_page&wpdiscuz_reset_options=1"><?php _e('Reset Options', 'wpdiscuz'); ?></a>
+                                    <?php  $clearChildrenUrl = admin_url('admin-post.php/?action=clearChildrenData&clear=1'); ?>
+                                    <a href="<?php echo wp_nonce_url($clearChildrenUrl, 'clear_children_data'); ?>" class="button button-secondary" title="Use this button if wpDiscuz has been deactivated for a while." style="margin-left: 5px;" id="wpdiscuz_synch_comments"><?php _e('Refresh comment optimization', 'wpdiscuz'); ?></a>
                                     <input style="float: right;" type="submit" class="button button-primary" name="wc_submit_options" value="<?php _e('Save Changes', 'wpdiscuz'); ?>" />                                
                                 </p>
                             </td>

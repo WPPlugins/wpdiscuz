@@ -2,9 +2,9 @@
 Contributors: gVectors Team
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UC44WQM5XJFPA
 Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
-Requires at least: 4.3
+Requires at least: 4.1
 Tested up to: 4.3.1
-Stable tag: 3.0.2
+Stable tag: 3.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,8 +92,6 @@ IMPORTANT: If you have a Cache Plugin, please delete all caches after wpDiscuz u
 1. Upload plugin folder to the '/wp-content/plugins/' directory,
 2. Activate the plugin through the 'Plugins' menu in WordPress.
 
-If your're updating from wpDiscuz 1.x or from 2.x you should do one-time data optimization of existing comments. Go to Dashboard > Comments > wpDiscuz Settings > Comments Optimization Tab and click on [Supercharge my comments] button and wait for 100% result. All new comments will be automatically optimized. This process doesn't affect any data, it doesn't re-store comments in different tables, it just collects comments thread hierarchy and relationship information.
-
 == Frequently Asked Questions ==
 
 **IMPORTANT**
@@ -140,26 +138,33 @@ wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
 
 == Changelog ==
 
+= 3.0.3 =
 
-= 3.0.2 Supercharged Comments =
-
-wpDiscuz 3 requires at least WordPress 4.3 version.
-We're currently working on core functions to make it compatible on lower versions (>3.1)
-For now if your wordpress version is lower than 4.3 you can use wpDiscuz 2.1.10 . Download here: https://downloads.wordpress.org/plugin/wpdiscuz.2.2.10.zip 
+wpDiscuz 3 requires at least WordPress 4.1 version.
+We're currently working on core functions to make it compatible on lower versions (>3.8)
 
 IMPORTANT: If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
 
-* Fixed Bug: Subscribe to comments bar doesn't woks (redirects to admin-ajax.php)
+* Added: Requires at least Wordpress 4.1 
+* Added: Comments auto-optimizer, you don't need to use [Supercharge My Comments] button anymore
+* Optimized: Less ajax requests for CAPTCHA
+* Fixed Bug: RTL issues
+* Fixed Bug: Reversed subscription message on subscribe bar
+* Fixed Bug: Label coloring issue
+
+= 3.0.2 =
+
+* Fixed Bug: Subscribe to comments bar doesn't work (redirects to admin-ajax.php)
 
 
-= 3.0.1 Supercharged Comments =
+= 3.0.1 =
 
 * Tip: [Supercharge my comments] button doesn't work
 * Tip: "There are new comments for optimization [--button--]" message can't get away
 * Fixed Bug: CAPTCHA image doesn't work (on websites where post ajax php file is secured)
 
 
-= 3.0.0 Supercharged Comments =
+= 3.0.0 =
 
 IMPORTANT: If your're updating from wpDiscuz 1.x or from 2.x you should do one-time data optimization of existing comments. Please go to Comments > wpDiscuz Settings > Comments Optimization Tab and click on [Supercharge my comments] button and wait for 100% result. 
 

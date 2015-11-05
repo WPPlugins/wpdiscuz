@@ -14,34 +14,6 @@ class WpdiscuzOptimizationHelper {
         $this->emailHelper = $emailHelper;
     }
 
-    public function synchronizeComments() {
-        if (isset($_POST['commentsCountPerRequest']) && $commentsCountPerRequest = abs(intval($_POST['commentsCountPerRequest']))) {
-            $commentsCountPerRequest = $commentsCountPerRequest > 100 ? 100 : $commentsCountPerRequest;
-            $commentsCountPerRequest = $commentsCountPerRequest < 10 ? 10 : $commentsCountPerRequest;
-        } else {
-            $commentsCountPerRequest = 25;
-        }
-        $synchronizedComments = isset($_POST['synchronizedComments']) ? intval(trim($_POST['synchronizedComments'])) : 0;
-        $offset = isset($_POST['offset']) ? intval(trim($_POST['offset'])) * $commentsCountPerRequest : 0;
-        $comment_ids = $this->dbManager->getAllComments($commentsCountPerRequest, $offset);
-        foreach ($comment_ids as $comment_id) {
-            $comment = get_comment($comment_id);
-            if (!$comment->comment_parent) {
-                $this->setSubComment($comment_id);
-                $synchronizedComments++;
-            }
-            update_comment_meta($comment_id, WpdiscuzCore::META_KEY_VOTES, intval(get_comment_meta($comment_id, WpdiscuzCore::META_KEY_VOTES, true)));
-        }
-        $all_comment_count = count($this->dbManager->getAllParentCommentCount());
-        $progress = intval($synchronizedComments * 100 / $all_comment_count);
-        if ($progress == 100) {
-            $progress = __('Complete', 'wpdiscuz');
-            update_option(WpdiscuzCore::OPTION_SLUG_OPTIMIZED_LAST_COMMENT_ID, $comment_id);
-        }
-        $messageArray = array('wpdiscuz_progress' => $progress, 'synchronizedComments' => $synchronizedComments);
-        wp_die(json_encode($messageArray));
-    }
-
     public function setSubComment($commentId) {
         $childCommentIds = array();
         $this->getCommentsTree(array($commentId), $childCommentIds);
@@ -50,7 +22,7 @@ class WpdiscuzOptimizationHelper {
             $childCommentIdsString .=',';
         }
         update_comment_meta($commentId, WpdiscuzCore::META_KEY_CHILDREN, $childCommentIdsString);
-        return $childCommentIdsString;
+        return $childCommentIds;
     }
 
     /**
@@ -92,9 +64,12 @@ class WpdiscuzOptimizationHelper {
     public function getCommentListByParentIds($comment_ids) {
         $comments = array();
         foreach ($comment_ids as $comment_id) {
-            $children = get_comment_meta($comment_id, WpdiscuzCore::META_KEY_CHILDREN, true);
-            if ($children) {
-                $children = array_filter(explode(',', $children));
+            $children = $this->dbManager->getCommentMeta($comment_id, WpdiscuzCore::META_KEY_CHILDREN);
+            if (!$children) {
+                $children = $this->setSubComment($comment_id);
+                $comments = array_merge($comments, $children);
+            } elseif ($children && $children->meta_value) {
+                $children = array_filter(explode(',', $children->meta_value));
                 $comments = array_merge($comments, $children);
             }
         }
@@ -112,7 +87,9 @@ class WpdiscuzOptimizationHelper {
                 $this->updateCommentTree($comment);
             }
             update_comment_meta($id, WpdiscuzCore::META_KEY_VOTES, 0);
-            update_option(WpdiscuzCore::OPTION_SLUG_OPTIMIZED_LAST_COMMENT_ID, $id);
+            if (!$comment->comment_parent) {
+                update_comment_meta($id, WpdiscuzCore::META_KEY_CHILDREN, '');
+            }
         }
     }
 
@@ -205,21 +182,6 @@ class WpdiscuzOptimizationHelper {
         }
     }
 
-    public function wpdiscuzRequirements() {
-        $realLastCommentId = $this->dbManager->getLastCommentId();
-        if ($realLastCommentId) {
-            $savedLastCommentId = intval(get_option(WpdiscuzCore::OPTION_SLUG_OPTIMIZED_LAST_COMMENT_ID));
-            $synchronizeTabLink = '<a class="button button-primary" style="margin: 10px 0;" href="' . admin_url() . 'edit-comments.php?page=wpdiscuz_options_page#optionsTab7">' . __('Go to comment optimization page', 'wpdiscuz') . '</a>';
-            if (!$savedLastCommentId) {
-                echo "<div class='error'><p style='font-size: 14px;line-height: 20px;'>" . __('To start using wpDiscuz 3 you should do one-time data optimization of existing comments. All new comments will be automatically optimized. Just click on [Supercharge my comments] button and wait for 100% result &nbsp;&nbsp;&gt;&nbsp;&nbsp; ', 'wpdiscuz') . $synchronizeTabLink . "</p></div>";
-            } else {
-                if ($savedLastCommentId && $savedLastCommentId < $realLastCommentId) {
-                    echo "<div class='error'><p style='font-size: 14px;line-height: 20px;'>" . __('There are new comments for optimization! ', 'wpdiscuz') . $synchronizeTabLink . "</p></div>";
-                }
-            }
-        }
-    }
-
     private function notifyOnApprove($comment) {
         $postId = $comment->comment_post_ID;
         $commentId = $comment->comment_ID;
@@ -233,6 +195,13 @@ class WpdiscuzOptimizationHelper {
                 $this->emailHelper->notifyCommentSubscribers($parentComment->comment_ID, $commentId, $email);
             }
         }
+    }
+    
+    public function clearChildrenData(){
+        if (isset($_GET['_wpnonce']) && wp_verify_nonce($_GET['_wpnonce'], 'clear_children_data') && isset($_GET['clear']) && trim($_GET['clear']) && current_user_can('manage_options')) {
+            $this->dbManager->clearChildrenDataFromMeta();
+        }
+        wp_redirect(admin_url('edit-comments.php?page=wpdiscuz_options_page'));
     }
 
 }

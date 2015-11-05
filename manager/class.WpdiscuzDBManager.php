@@ -183,7 +183,7 @@ class WpdiscuzDBManager {
             return $this->db->get_var("SELECT `comment_ID` FROM `" . $this->dbprefix . "comments` ORDER BY `comment_ID` DESC LIMIT 1;");
         }
     }
-    
+
     /**
      * retrives new comment ids from database for current post
      */
@@ -192,8 +192,8 @@ class WpdiscuzDBManager {
         $sqlCommentIds = $this->db->prepare("SELECT `comment_ID` FROM `" . $this->dbprefix . "comments` WHERE `comment_post_ID` = %d AND `comment_ID` > %d AND `comment_author_email` != %s AND `comment_approved` = 1 $notInQuery ORDER BY  `comment_date_gmt` $ordering;", $postId, $loadLastCommentId, $email);
         return $this->matrixToArray($this->db->get_results($sqlCommentIds, ARRAY_N));
     }
-    
-    public function getAuthorNewReplies($visibleComments, $loadLastCommentId, $email){
+
+    public function getAuthorNewReplies($visibleComments, $loadLastCommentId, $email) {
         $sqlCommentIds = $this->db->prepare("SELECT `comment_ID` FROM `" . $this->dbprefix . "comments` WHERE `comment_parent` IN (SELECT `comment_ID` FROM  `" . $this->dbprefix . "comments` WHERE `comment_author_email` = %s  AND `comment_ID` IN ($visibleComments)) AND `comment_approved` = 1 AND `comment_ID` > %d AND `comment_author_email` != %s ", $email, $loadLastCommentId, $email);
         return $this->matrixToArray($this->db->get_results($sqlCommentIds, ARRAY_N));
     }
@@ -249,10 +249,10 @@ class WpdiscuzDBManager {
     public function getPostVotedCommentIds($args) {
         $commentParent = $args['is_threaded'] ? 'AND `c`.`comment_parent` = 0' : '';
         if ($args['limit']) {
-            $sqlPostVotedCommentIds = $this->db->prepare("SELECT `c`.`comment_ID` FROM `" . $this->dbprefix . "comments` AS `c` INNER JOIN `" . $this->dbprefix . "commentmeta` AS `cm` ON `c`.`comment_ID` = `cm`.`comment_id` WHERE `cm`.`meta_key` = 'wpdiscuz_votes' AND `c`.`comment_post_ID` = %d AND `c`.`comment_approved` = 1 $commentParent ORDER BY (`cm`.`meta_value` + 0) {$args['order']}, `c`.`comment_date_gmt` {$args['date_order']} LIMIT %d OFFSET %d", $args['post_id'], $args['limit'], $args['offset']);
+            $sqlPostVotedCommentIds = $this->db->prepare("SELECT `c`.`comment_ID` FROM `" . $this->dbprefix . "comments` AS `c` INNER JOIN `" . $this->dbprefix . "commentmeta` AS `cm` ON `c`.`comment_ID` = `cm`.`comment_id` WHERE `cm`.`meta_key` = 'wpdiscuz_votes' AND `c`.`comment_post_ID` = %d AND `c`.`comment_approved` = 1 $commentParent ORDER BY (`cm`.`meta_value` + 0) desc, `c`.`comment_date_gmt` {$args['date_order']} LIMIT %d OFFSET %d", $args['post_id'], $args['limit'], $args['offset']);
         } else {
             $allParentCounts = count($this->getAllParentCommentCount($args['post_id'], $args['is_threaded']));
-            $sqlPostVotedCommentIds = $this->db->prepare("SELECT `c`.`comment_ID` FROM `" . $this->dbprefix . "comments` AS `c` INNER JOIN `" . $this->dbprefix . "commentmeta` AS `cm` ON `c`.`comment_ID` = `cm`.`comment_id` WHERE `cm`.`meta_key` = 'wpdiscuz_votes' AND `c`.`comment_post_ID` = %d AND `c`.`comment_approved` = 1 $commentParent ORDER BY (`cm`.`meta_value` + 0) {$args['order']}, `c`.`comment_date_gmt` {$args['date_order']} LIMIT %d OFFSET %d", $args['post_id'],$allParentCounts,$args['viewed_comment_count']);
+            $sqlPostVotedCommentIds = $this->db->prepare("SELECT `c`.`comment_ID` FROM `" . $this->dbprefix . "comments` AS `c` INNER JOIN `" . $this->dbprefix . "commentmeta` AS `cm` ON `c`.`comment_ID` = `cm`.`comment_id` WHERE `cm`.`meta_key` = 'wpdiscuz_votes' AND `c`.`comment_post_ID` = %d AND `c`.`comment_approved` = 1 $commentParent ORDER BY (`cm`.`meta_value` + 0) desc, `c`.`comment_date_gmt` {$args['date_order']} LIMIT %d OFFSET %d", $args['post_id'], $allParentCounts, $args['viewed_comment_count']);
         }
         $postVotedCommentIds = $this->db->get_results($sqlPostVotedCommentIds, ARRAY_N);
         return $this->matrixToArray($postVotedCommentIds);
@@ -283,7 +283,7 @@ class WpdiscuzDBManager {
         } else {
             $sql_comments = "SELECT `comment_ID` FROM  `" . $this->dbprefix . "comments` WHERE $commentParent";
         }
-        $parentComments = $this->db->get_results($sql_comments, ARRAY_N);        
+        $parentComments = $this->db->get_results($sql_comments, ARRAY_N);
         return $this->matrixToArray($parentComments);
     }
 
@@ -326,14 +326,35 @@ class WpdiscuzDBManager {
         return $this->db->get_var($sql_comments);
     }
 
+    public function getCommentMeta($commentId, $metaKey) {
+        $sql_meta = $this->db->prepare("SELECT `comment_id`,`meta_value` FROM `" . $this->dbprefix . "commentmeta` WHERE  `comment_id` = %d AND `meta_key` = %s", $commentId, $metaKey);
+        return $this->db->get_row($sql_meta);
+    }
+
+    public function checkVoteData($postId) {
+        $sql_query = $this->db->prepare("INSERT INTO `" . $this->dbprefix . "commentmeta` (`meta_id`,`comment_id`, `meta_key`, `meta_value`)(
+                                                SELECT  cm.`meta_key` AS m_k , c.`comment_ID`, %s, IFNULL(cm.`meta_key`,'0') 
+                                                        FROM `" . $this->dbprefix . "comments` c
+                                                        LEFT JOIN `" . $this->dbprefix . "commentmeta` cm ON cm.`comment_id` = c.`comment_ID` AND cm.`meta_key` = %s
+                                                        WHERE c.`comment_post_ID` = %d
+                                                        HAVING m_k IS NULL
+                                        );", WpdiscuzCore::META_KEY_VOTES, WpdiscuzCore::META_KEY_VOTES, $postId);
+        $this->db->query($sql_query);
+    }
+
+    public function clearChildrenDataFromMeta() {
+        $sql_query = $this->db->prepare("DELETE FROM `" . $this->dbprefix . "commentmeta` WHERE `meta_key` LIKE %s", WpdiscuzCore::META_KEY_CHILDREN);
+        $this->db->query($sql_query);
+    }
+
     public function addEmailNotification($id, $postID, $email, $subscriptionType, $confirm = 0) {
         if ($subscriptionType != WpdiscuzCore::SUBSCRIPTION_COMMENT) {
             $this->deleteCommentNotifications($id, $email);
         }
         $activationKey = md5($email . uniqid() . time());
-        $sql = $this->db->prepare("INSERT INTO `" . $this->emailNotification . "` (`email`, `subscribtion_id`, `post_id`, `subscribtion_type`, `activation_key`,`confirm`) VALUES(%s, %d, %d, %s, %s, %d);", $email, $id, $postID, $subscriptionType, $activationKey,$confirm);
+        $sql = $this->db->prepare("INSERT INTO `" . $this->emailNotification . "` (`email`, `subscribtion_id`, `post_id`, `subscribtion_type`, `activation_key`,`confirm`) VALUES(%s, %d, %d, %s, %s, %d);", $email, $id, $postID, $subscriptionType, $activationKey, $confirm);
         $this->db->query($sql);
-        return $this->db->insert_id ? array('id'=>$this->db->insert_id, 'activation_key' => $activationKey) : false;
+        return $this->db->insert_id ? array('id' => $this->db->insert_id, 'activation_key' => $activationKey) : false;
     }
 
     public function getPostNewCommentNotification($post_id, $email) {
@@ -423,9 +444,9 @@ class WpdiscuzDBManager {
         $sql_alter = "ALTER TABLE `" . $this->users_voted . "` MODIFY `user_id` VARCHAR(255) NOT NULL, ADD COLUMN `is_guest` TINYINT(1) DEFAULT 0, ADD INDEX `is_guest` (`is_guest`);";
         $this->db->query($sql_alter);
     }
-    
+
     public function alterNotificationTable() {
-        $sql_alter = "ALTER TABLE `".$this->emailNotification."` ADD UNIQUE KEY `subscribe_unique_index` (`subscribtion_id`,`email`);";
+        $sql_alter = "ALTER TABLE `" . $this->emailNotification . "` ADD UNIQUE KEY `subscribe_unique_index` (`subscribtion_id`,`email`);";
         $this->db->query($sql_alter);
     }
 

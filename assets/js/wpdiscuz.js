@@ -35,7 +35,6 @@ jQuery(document).ready(function ($) {
 
     if ($('.wc_main_comm_form').length) {
         var mainWrapperUniqueId = getUniqueID($('.wc_main_comm_form'), 1);
-        wpdiscuzTimeoutForCaptcha(mainWrapperUniqueId, mainFormTimeOut * 60 * 1000);
         setCookieInForm();
     }
     $(document).delegate('.wc-reply-link', 'click', function () {
@@ -91,44 +90,6 @@ jQuery(document).ready(function ($) {
         changeCaptchaImage($(this));
     });
 
-    $(document).delegate('.wc_field_captcha', 'focus', function () {
-        if ($(this).hasClass('wpdiscuz-expired')) {
-            addCapthcaExpiredMessage($(this));
-        }
-    });
-
-    function wpdiscuzTimeoutForCaptcha(uniqueId, time) {
-        if ($('#wpcomm .wc-field-captcha').length) {
-            wpdiscuzRemoveExpiredClass(uniqueId);
-            removeCapthcaExpiredMessage(uniqueId);
-            setTimeout(function () {
-                captchaExpiredTime(uniqueId);
-                wpdiscuzAddExpiredClass(uniqueId);
-            }, time);
-        }
-    }
-
-    function wpdiscuzAddExpiredClass(uniqueId) {
-        if ($('#wc-secondary-form-wrapper-' + uniqueId).hasClass('wc-secondary-form-wrapper')) {
-            $('#wc-secondary-form-wrapper-' + uniqueId + ' .wc_field_captcha').addClass('wpdiscuz-expired');
-        } else {
-            $('#wc-main-form-wrapper-' + uniqueId + ' .wc_field_captcha').addClass('wpdiscuz-expired');
-        }
-    }
-
-    function wpdiscuzRemoveExpiredClass(uniqueId) {
-        if ($('#wc-secondary-form-wrapper-' + uniqueId).hasClass('wc-secondary-form-wrapper')) {
-            $('#wc-secondary-form-wrapper-' + uniqueId + ' .wc_field_captcha').removeClass('wpdiscuz-expired');
-        } else {
-            $('#wc-main-form-wrapper-' + uniqueId + ' .wc_field_captcha').removeClass('wpdiscuz-expired');
-        }
-    }
-
-    function captchaExpiredTime(uniqueId) {
-        getAjaxObject('setCaptchaExpired', uniqueId);
-        $('.wpdiscuz-loading-bar').hide();
-    }
-
     function changeCaptchaImage(reloadImage) { 
         if (isShowCaptchaForGuests || isShowCaptchaForMembers) {
             var captchaImg = $(reloadImage).prev().children('.wc_captcha_img');
@@ -137,22 +98,9 @@ jQuery(document).ready(function ($) {
             captchaImg.attr('src', new_src);
             var isMain = reloadImage.parents('.wc-form-wrapper').hasClass('wc-secondary-form-wrapper') ? 0 : 1;
             var uniqueId = getUniqueID(reloadImage, isMain);
-            var time = isMain ? mainFormTimeOut * 60 * 1000 : secondaryFormTimeOut * 60 * 1000;
-            wpdiscuzTimeoutForCaptcha(uniqueId, time);
         }
     }
 
-    function addCapthcaExpiredMessage(field) {
-        field.parent().addClass('bad');
-    }
-
-    function removeCapthcaExpiredMessage(uniqueID) {
-        if ($('#wc-secondary-form-wrapper-' + uniqueID).hasClass('wc-secondary-form-wrapper')) {
-            $('#wc-secondary-form-wrapper-' + uniqueID + ' .wc-field-captcha').removeClass('bad');
-        } else {
-            $('#wc-main-form-wrapper-' + uniqueID + ' .wc-field-captcha').removeClass('bad');
-        }
-    }
 //============================== CAPTCHA ============================== //
 //============================== ADD COMMENT FUNCTION ============================== // 
 
@@ -611,7 +559,6 @@ jQuery(document).ready(function ($) {
         $('#wc-secondary-form-wrapper-' + uniqueId).slideToggle(700, function () {
             field.addClass('wpdiscuz-clonned');
         });
-        wpdiscuzTimeoutForCaptcha(uniqueId, secondaryFormTimeOut * 60 * 1000);
     }
 
     function replaceUniqueId(uniqueId) {

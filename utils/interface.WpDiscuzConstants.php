@@ -4,7 +4,6 @@ interface WpDiscuzConstants {
 
     const OPTION_SLUG_OPTIONS                         = 'wc_options';
     const OPTION_SLUG_VERSION                         = 'wc_plugin_version';
-    const OPTION_SLUG_OPTIMIZED_LAST_COMMENT_ID       = 'wpdiscuz_optimized_last_comment_id';
     const META_KEY_CHILDREN                           = 'wpdiscuz_child_ids';
     const META_KEY_VOTES                              = 'wpdiscuz_votes';
     const JS_MAIN_FORM_TIME_OUT                       = 30;

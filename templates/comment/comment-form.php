@@ -4,9 +4,8 @@ if (!defined('ABSPATH')) {
 }
 global $wpdiscuz, $post, $current_user;
 get_currentuserinfo();
-$wpdiscuz->optionsSerialized->initPhrasesOnLoad();
+$wpdiscuz->dbManager->checkVoteData($post->ID);
 $commentsCount = $wpdiscuz->dbManager->getCommentsCount($post->ID);
-$savedLastCommentId = get_option(WpdiscuzCore::OPTION_SLUG_OPTIMIZED_LAST_COMMENT_ID);
 $header_text = '<span class="wc_header_text_count">' . $commentsCount . '</span> ';
 $header_text .= ($commentsCount > 1) ? $wpdiscuz->optionsSerialized->phrases['wc_header_text_plural'] : $wpdiscuz->optionsSerialized->phrases['wc_header_text'];
 $header_text .= ' ' . $wpdiscuz->optionsSerialized->phrases['wc_header_on_text'];
@@ -97,7 +96,7 @@ if (comments_open($post->ID)) {
     }
     ?>
     <div id="wpcomm" class="<?php echo (is_user_logged_in()) ? 'wpdiscuz_auth' : 'wpdiscuz_unauth'; ?>">
-        <?php if (!$wpdiscuz->optionsSerialized->headerTextShowHide && $savedLastCommentId) { ?>
+        <?php if (!$wpdiscuz->optionsSerialized->headerTextShowHide) { ?>
             <div class="wc-comment-bar">
                 <p class="wc-comment-title">
                     <?php echo ($commentsCount) ? $header_text : $wpdiscuz->optionsSerialized->phrases['wc_be_the_first_text']; ?>
@@ -116,7 +115,7 @@ if (comments_open($post->ID)) {
             ?>
         </div>
         <?php
-        if ($wpdiscuz->optionsSerialized->showSubscriptionBar && $savedLastCommentId) {
+        if ($wpdiscuz->optionsSerialized->showSubscriptionBar) {
             $subscriptionData = $wpdiscuz->dbManager->hasSubscription($post->ID, $current_user->user_email);
             $isConfirmed = $subscriptionData['confirm'];
             $subscriptionType = $subscriptionData['type'];
@@ -153,9 +152,9 @@ if (comments_open($post->ID)) {
                 if (isset($unsubscribeLink)) {
                     $subscribeMessage = $isConfirmed ? $wpdiscuz->optionsSerialized->phrases['wc_unsubscribe'] : $wpdiscuz->optionsSerialized->phrases['wc_ignore_subscription'];
                     if ($subscriptionType == 'all_comment')
-                        $introText = $wpdiscuz->optionsSerialized->phrases['wc_subscribed_to'] . ' ' . $wpdiscuz->optionsSerialized->phrases['wc_notify_on_new_comment'];
-                    elseif ($subscriptionType == 'post')
                         $introText = $wpdiscuz->optionsSerialized->phrases['wc_subscribed_to'] . ' ' . $wpdiscuz->optionsSerialized->phrases['wc_notify_on_all_new_reply'];
+                    elseif ($subscriptionType == 'post')
+                        $introText = $wpdiscuz->optionsSerialized->phrases['wc_subscribed_to'] . ' ' . $wpdiscuz->optionsSerialized->phrases['wc_notify_on_new_comment'];
                     echo '<div class="wpdiscuz_subscribe_status">' . $introText . " | <a href='$unsubscribeLink'>" . $subscribeMessage . "</a></div>";
                 }
                 ?>
@@ -181,25 +180,23 @@ if (comments_open($post->ID)) {
             <div id="wpcomm" class="<?php echo (is_user_logged_in()) ? 'wpdiscuz_auth' : 'wpdiscuz_unauth'; ?>" style="border:none;">
             <?php } ?>
 
-            <?php if ($savedLastCommentId) { ?>
-                <?php if ($commentsCount > 0 && $wpdiscuz->optionsSerialized->showSortingButtons && !$wpdiscuz->optionsSerialized->wordpressIsPaginate) { ?>
-                    <div class="wpdiscuz-front-actions">
-                        <div class="wpdiscuz-sort-buttons" style="font-size:14px;"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_sort_by']; ?>: &nbsp;
-                            <span class="wpdiscuz-sort-button wpdiscuz-date-sort-desc"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_newest']; ?></span> | 
-                            <span class="wpdiscuz-sort-button wpdiscuz-date-sort-asc"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_oldest']; ?></span> | 
-                            <span class="wpdiscuz-sort-button wpdiscuz-vote-sort-up"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_most_voted']; ?></span>
-                        </div>
+            <?php if ($commentsCount > 0 && $wpdiscuz->optionsSerialized->showSortingButtons && !$wpdiscuz->optionsSerialized->wordpressIsPaginate) { ?>
+                <div class="wpdiscuz-front-actions">
+                    <div class="wpdiscuz-sort-buttons" style="font-size:14px;"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_sort_by']; ?>: &nbsp;
+                        <span class="wpdiscuz-sort-button wpdiscuz-date-sort-desc"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_newest']; ?></span> | 
+                        <span class="wpdiscuz-sort-button wpdiscuz-date-sort-asc"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_oldest']; ?></span> | 
+                        <span class="wpdiscuz-sort-button wpdiscuz-vote-sort-up"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_most_voted']; ?></span>
                     </div>
-                <?php } ?>
+                </div>
+            <?php } ?>
 
-                <?php if ($wpdiscuz->optionsSerialized->commentListUpdateType == 2) { ?>
-                    <div class="wc_new_comment_and_replies">
-                        <div class="wc_new_comment wc-update-on-click"></div>
-                        <div class="wc_new_reply wc-update-on-click"></div>
-                        <div style="clear:both"></div>
-                    </div>
+            <?php if ($wpdiscuz->optionsSerialized->commentListUpdateType == 2) { ?>
+                <div class="wc_new_comment_and_replies">
+                    <div class="wc_new_comment wc-update-on-click"></div>
+                    <div class="wc_new_reply wc-update-on-click"></div>
                     <div style="clear:both"></div>
-                <?php } ?>
+                </div>
+                <div style="clear:both"></div>
             <?php } ?>
             <div class="wc-thread-wrapper">
                 <?php
@@ -216,7 +213,7 @@ if (comments_open($post->ID)) {
                 ?>
                 <div class="wpdiscuz-comment-pagination">
                     <?php
-                    if (!$wpdiscuz->optionsSerialized->wordpressIsPaginate && $commentData['is_show_load_more'] && $savedLastCommentId) {
+                    if (!$wpdiscuz->optionsSerialized->wordpressIsPaginate && $commentData['is_show_load_more']) {
                         $loadMoreButtonText = ($wpdiscuz->optionsSerialized->loadAllComments) ? $wpdiscuz->optionsSerialized->phrases['wc_load_rest_comments_submit_text'] : $wpdiscuz->optionsSerialized->phrases['wc_load_more_submit_text'];
                         ?>
                         <div class="wc-load-more-submit-wrap">
@@ -238,7 +235,7 @@ if (comments_open($post->ID)) {
                 <?php if ($wpdiscuz->optionsSerialized->showPluginPoweredByLink) { ?>
                     <div class="by-wpdiscuz">
                         <span id="awpdiscuz" onclick='javascript:document.getElementById("bywpdiscuz").style.display = "inline";
-                                        document.getElementById("awpdiscuz").style.display = "none";'>
+                                document.getElementById("awpdiscuz").style.display = "none";'>
                             <img src="<?php echo plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . '/assets/img/plugin-icon/icon_info.png'); ?>"  align="absmiddle" class="wpdimg"/>
                         </span>&nbsp;
                         <a href="http://wpdiscuz.com/" id="bywpdiscuz" title="wpDiscuz v<?php echo get_option(WpdiscuzCore::OPTION_SLUG_VERSION); ?> - Supercharged native comments">wpDiscuz</a>

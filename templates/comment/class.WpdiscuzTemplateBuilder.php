@@ -84,7 +84,7 @@ class WpdiscuzTemplateBuilder {
             $commentWrapperClass .= ($comment->comment_parent && $this->optionsSerialized->wordpressThreadComments) && !$args['isSingle'] ? 'wc-comment wc-reply' : 'wc-comment';
             $hideReplyHtml = '<span  class="wc-toggle" style="display:block;">' . $this->optionsSerialized->phrases['wc_hide_replies_text'] . ' &and;' . '</span>';
         }
-        $voteCount = isset($comment->meta_value) ? $comment->meta_value : 0;
+        $voteCount = isset($comment->meta_value) ? $comment->meta_value : get_comment_meta($comment->comment_ID, WpdiscuzCore::META_KEY_VOTES, true);
         $unique_id = $comment->comment_ID . '_' . $comment->comment_parent;
 
         $authorName = $this->getAuthorName($comment);

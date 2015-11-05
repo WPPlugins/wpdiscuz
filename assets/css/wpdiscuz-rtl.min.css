@@ -17,6 +17,10 @@
 #wpcomm .wpdiscuz-subscribe-form-option{ float: right; }
 #wpcomm .wpdiscuz-subscribe-form-intro{ float: right; }
 #wpcomm .wpdiscuz-subscribe-form-email{ float: right; }
+#wpcomm .wc-reply{ margin-right: 40px; margin-left: 0px!important; }
+#wpcomm .wc_comment_level-3{ margin-right: 40px!important; margin-left: 0px!important;}
+#wpcomm .wc_comment_level-4 { margin-right: 40px!important; margin-left: 0px!important; }
+#wpcomm .wc_comment_level-5 { margin-right: 40px!important; margin-left: 0px!important; }
 @media screen and (max-width:600px){
 	#wpcomm .wc-field-comment .wc-field-textarea{ margin-right: 30px; }
 	#wpcomm .wc-reply{ margin-right:25px!important }
