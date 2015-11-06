@@ -1,4 +1,4 @@
-<?php 
+<?php
 if (!defined('ABSPATH')) {
     exit();
 }
@@ -126,53 +126,69 @@ if (!defined('ABSPATH')) {
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('Load rest of all comments on clicking the [Load More Comments] button', 'wpdiscuz'); ?>
+                    <?php _e('Comments loading/pagination type', 'wpdiscuz'); ?>
+                    <p style="font-size:13px; color:#999999; width:80%; padding-left:0px; margin-left:0px;">
+                    You can manage the number of comments for [Load more] option in Settings > Discussion page, using "Break comments into pages with [X] top level comments per page" option.
+                    To show the default Wordpress comment pagination you should enable the checkbox on bigining of the same option.
+                    </p>
+                </th>
+                <td>
+                    <fieldset class="commentListLoadType">
+                        <?php $commentListLoadType = isset($this->optionsSerialized->commentListLoadType) ? $this->optionsSerialized->commentListLoadType : 0; ?>
+                        <label title="<?php _e('[Load more] Button', 'wpdiscuz') ?>">
+                            <input type="radio" value="0" <?php checked('0' == $commentListLoadType); ?> name="commentListLoadType" id="commentListLoadDefault" /> 
+                            <span><?php _e('[Load more] Button', 'wpdiscuz') ?></span>
+                        </label> &nbsp;<br/>
+                        <label title="<?php _e('[Load rest of all comments] Button', 'wpdiscuz') ?>">
+                            <input type="radio" value="1" <?php checked('1' == $commentListLoadType); ?> name="commentListLoadType" id="commentListLoadRest" /> 
+                            <span><?php _e('[Load rest of all comments] Button', 'wpdiscuz') ?></span>
+                        </label><br>    
+                        <label title="<?php _e('Lazy load comments on scrolling', 'wpdiscuz') ?>">
+                            <input type="radio" value="2" <?php checked('2' == $commentListLoadType); ?> name="commentListLoadType" id="commentListLoadLazy" /> 
+                            <span><?php _e('Lazy load comments on scrolling', 'wpdiscuz') ?></span>
+                        </label> &nbsp;<br/>          
+                    </fieldset>
+                </td>
+            </tr>            
+            <tr valign="top">
+                <th scope="row">
+                    <?php _e('Use WordPress Date/Time format', 'wpdiscuz'); ?>
+                    <p style="font-size:13px; color:#999999; width:80%; padding-left:0px; margin-left:0px;"><?php _e('wpDiscuz shows Human Readable date format. If you check this option it\'ll show the date/time format set in WordPress General Settings.', 'wpdiscuz'); ?></p>
                 </th>
                 <td>                                
-                    <label for="wc_load_all_comments">
-                        <input type="checkbox" <?php checked($this->optionsSerialized->loadAllComments == 1) ?> value="1" name="wc_load_all_comments" id="wc_load_all_comments" />
+                    <label for="wc_simple_comment_date">
+                        <input type="checkbox" <?php checked($this->optionsSerialized->simpleCommentDate == 1) ?> value="1" name="wc_simple_comment_date" id="wc_simple_comment_date" />&nbsp;
+                        <span style="font-size:13px; color:#999999; padding-left:0px; margin-left:0px; line-height:15px">
+                            <?php echo date(get_option('date_format')); ?> / <?php echo date(get_option('time_format')); ?><br />
+                            <?php _e('Current Wordpress date/time format', 'wpdiscuz'); ?></span>
                     </label>
                 </td>
             </tr>
             <tr valign="top">
-                <th scope="row">
-                    <?php _e('Use WordPress Date/Time format', 'wpdiscuz'); ?>
-        <p style="font-size:13px; color:#999999; width:80%; padding-left:0px; margin-left:0px;"><?php _e('wpDiscuz shows Human Readable date format. If you check this option it\'ll show the date/time format set in WordPress General Settings.', 'wpdiscuz'); ?></p>
-        </th>
-        <td>                                
-            <label for="wc_simple_comment_date">
-                <input type="checkbox" <?php checked($this->optionsSerialized->simpleCommentDate == 1) ?> value="1" name="wc_simple_comment_date" id="wc_simple_comment_date" />&nbsp;
-                <span style="font-size:13px; color:#999999; padding-left:0px; margin-left:0px; line-height:15px">
-                    <?php echo date(get_option('date_format')); ?> / <?php echo date(get_option('time_format')); ?><br />
-                    <?php _e('Current Wordpress date/time format', 'wpdiscuz'); ?></span>
-            </label>
-        </td>
-        </tr>
-        <tr valign="top">
-            <th scope="row" >
-                <?php _e('Use Plugin .PO/.MO files', 'wpdiscuz'); ?>
-                <p style="font-size:13px; color:#999999; width:80%; padding-left:0px; margin-left:0px;"><?php _e('wpDiscuz phrase system allows you to translate all front-end phrases. However if you have a multi-language website it\'ll not allow you to add more than one language translation. The only way to get it is the plugin translation files (.PO / .MO). If wpDiscuz has the languages you need you should check this option to disable phrase system and it\'ll automatically translate all phrases based on language files according to current language.', 'wpdiscuz'); ?></p>
-        	</th>
-            <td colspan="3">                                
-                <label for="wc_is_use_po_mo">
-                    <input type="checkbox" <?php checked($this->optionsSerialized->isUsePoMo == 1) ?> value="1" name="wc_is_use_po_mo" id="wc_is_use_po_mo" />
-                </label>
-            </td>
-        </tr>
-        <tr valign="top">
-            <th scope="row" >
-                <label for="wc_show_plugin_powerid_by">
-                    <?php _e('Help wpDiscuz to grow allowing people to recognize which comment plugin you use', 'wpdiscuz'); ?>
-                </label>
-        <p style="font-size:13px; color:#999999; width:80%; padding-left:0px; margin-left:0px;"><?php _e('Please check this option on to help wpDiscuz get more popularity as your thank to the hard work we do for you totally free. This option adds a very small (16x16px) icon under the comment section which will allow your site visitors recognize the name of comment solution you use.', 'wpdiscuz'); ?></p>
-        </th>
-        <td colspan="3">                                
-            <label for="wc_show_plugin_powerid_by">
-                <input type="checkbox" <?php checked($this->optionsSerialized->showPluginPoweredByLink == 1) ?> value="1" name="wc_show_plugin_powerid_by" id="wc_show_plugin_powerid_by" />
-                <span id="wpdiscuz_thank_you" style="color:#006600; font-size:13px;"><?php _e('Thank you!', 'wpdiscuz'); ?></span>
-            </label>
-        </td>
-        </tr>
+                <th scope="row" >
+                    <?php _e('Use Plugin .PO/.MO files', 'wpdiscuz'); ?>
+                    <p style="font-size:13px; color:#999999; width:80%; padding-left:0px; margin-left:0px;"><?php _e('wpDiscuz phrase system allows you to translate all front-end phrases. However if you have a multi-language website it\'ll not allow you to add more than one language translation. The only way to get it is the plugin translation files (.PO / .MO). If wpDiscuz has the languages you need you should check this option to disable phrase system and it\'ll automatically translate all phrases based on language files according to current language.', 'wpdiscuz'); ?></p>
+                </th>
+                <td colspan="3">                                
+                    <label for="wc_is_use_po_mo">
+                        <input type="checkbox" <?php checked($this->optionsSerialized->isUsePoMo == 1) ?> value="1" name="wc_is_use_po_mo" id="wc_is_use_po_mo" />
+                    </label>
+                </td>
+            </tr>
+            <tr valign="top">
+                <th scope="row" >
+                    <label for="wc_show_plugin_powerid_by">
+                        <?php _e('Help wpDiscuz to grow allowing people to recognize which comment plugin you use', 'wpdiscuz'); ?>
+                    </label>
+                    <p style="font-size:13px; color:#999999; width:80%; padding-left:0px; margin-left:0px;"><?php _e('Please check this option on to help wpDiscuz get more popularity as your thank to the hard work we do for you totally free. This option adds a very small (16x16px) icon under the comment section which will allow your site visitors recognize the name of comment solution you use.', 'wpdiscuz'); ?></p>
+                </th>
+                <td colspan="3">                                
+                    <label for="wc_show_plugin_powerid_by">
+                        <input type="checkbox" <?php checked($this->optionsSerialized->showPluginPoweredByLink == 1) ?> value="1" name="wc_show_plugin_powerid_by" id="wc_show_plugin_powerid_by" />
+                        <span id="wpdiscuz_thank_you" style="color:#006600; font-size:13px;"><?php _e('Thank you!', 'wpdiscuz'); ?></span>
+                    </label>
+                </td>
+            </tr>
         </tbody>
     </table>
 </div>

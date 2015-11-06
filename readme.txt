@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
 Requires at least: 4.1
 Tested up to: 4.3.1
-Stable tag: 3.0.3
+Stable tag: 3.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,7 @@ wpDiscuz 3.0 and all future 3.x versions have been named as Supercharged. It's s
 * | Multi-level (nested) comment threads, with maximum levels depth setting option
 * | Allows to create a new discussion thread and reply to existing comment
 * | Ajax button "Load More Comments" instead of simple comments pagination
+* | Lazy load wpDiscuz comments on scrolling
 * | Different comment date formats, reflects Wordpress date format settings
 * | Users can edit their comments (time-frame can be limited by admin)
 * | Automatic URLs to link conversion in comment texts
@@ -137,6 +138,15 @@ wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
 
 
 == Changelog ==
+
+= 3.0.4 =
+
+Big news! wpDiscuz comes with comments Lazy Loading feature. 
+
+* Added: Lazy load comments on scrolling.
+* Added: Compatible with WordPress Zero Spam plugin
+
+IMPORTANT: If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
 
 = 3.0.3 =
 

@@ -477,7 +477,7 @@ class WpdiscuzHelper {
                 }
                 $showLoadeMore = $showLoadeMore && $this->optionsSerialized->wordpressCommentPerPage && (count($postAllParent) > $this->optionsSerialized->wordpressCommentPerPage);
             } else {
-                if ($this->optionsSerialized->loadAllComments && $args['limit'] == 0) {
+                if ($this->optionsSerialized->commentListLoadType == 1 && $args['limit'] == 0) {
                     $showLoadeMore = false;
                 } else {
                     $showLoadeMore = $args['offset'] + $this->optionsSerialized->wordpressCommentPerPage < count($postAllParent);

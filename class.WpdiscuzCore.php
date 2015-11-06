@@ -3,7 +3,7 @@
 /*
  * Plugin Name: wpDiscuz - Supercharged native comments
  * Description: Better comment system. Wordpress post comments and discussion plugin. Allows your visitors discuss, vote for comments and share.
- * Version: 3.0.3
+ * Version: 3.0.4
  * Author: gVectors Team (A. Chakhoyan, G. Zakaryan, H. Martirosyan)
  * Author URI: http://www.gvectors.com/
  * Plugin URI: http://www.gvectors.com/wpdiscuz/
@@ -172,6 +172,9 @@ class WpdiscuzCore implements WpDiscuzConstants {
         $isAnonymous = false;
         if ($commentData) {
             parse_str($commentData);
+            if(function_exists('zerospam_get_key')&& isset($wpdiscuz_zs)){
+                $_POST['zerospam_key'] = $wpdiscuz_zs;
+            }
             if (wp_verify_nonce($wpdiscuz_comment_form_nonce, 'wpdiscuz_comment_form_nonce_action') && isset($wpdiscuz_unique_id) && $wpdiscuz_unique_id && isset($comment_post_ID) && $comment_post_ID) {
                 $wpdiscuz_unique_id = filter_var($wpdiscuz_unique_id);
                 $wc_comment_depth = isset($wc_comment_depth) && intval($wc_comment_depth) ? $wc_comment_depth : 1;
@@ -416,7 +419,7 @@ class WpdiscuzCore implements WpDiscuzConstants {
             global $wp_version;
             parse_str($_POST['wpdiscuzAjaxData']);
             $postId = intval(trim($postId));
-            $limit = intval(trim($loadAllCommnts)) ? 0 : $this->optionsSerialized->wordpressCommentPerPage;
+            $limit = intval(trim($loadAllCommnts) == 1) ? 0 : $this->optionsSerialized->wordpressCommentPerPage;
             $args = array('limit' => $limit);
             $orderBy = trim($orderBy);
             if ($orderBy == 'vote') {
@@ -719,6 +722,9 @@ class WpdiscuzCore implements WpDiscuzConstants {
             if (isset($oldOptions['wc_comment_count'])) {
                 update_option('comments_per_page', $oldOptions['wc_comment_count']);
             }
+            if (isset($oldOptions['wc_load_all_comments'])) {
+                $this->optionsSerialized->commentListLoadType = 1;
+            }
             $this->addNewOptions();
             $this->addNewPhrases();
             if ($wc_version === '1.0.0') {
@@ -735,6 +741,10 @@ class WpdiscuzCore implements WpDiscuzConstants {
             }
 
             if (version_compare($wc_version, '3.0.0', '<=') && version_compare($wc_version, '1.0.0', '!=')) {
+                $this->dbManager->alterNotificationTable();
+            }
+            
+            if (version_compare($wc_version, '3.0.4', '<=')) {
                 $this->dbManager->alterNotificationTable();
             }
         }

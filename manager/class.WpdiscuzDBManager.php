@@ -333,12 +333,12 @@ class WpdiscuzDBManager {
 
     public function checkVoteData($postId) {
         $sql_query = $this->db->prepare("INSERT INTO `" . $this->dbprefix . "commentmeta` (`meta_id`,`comment_id`, `meta_key`, `meta_value`)(
-                                                SELECT  cm.`meta_key` AS m_k , c.`comment_ID`, %s, IFNULL(cm.`meta_key`,'0') 
-                                                        FROM `" . $this->dbprefix . "comments` c
-                                                        LEFT JOIN `" . $this->dbprefix . "commentmeta` cm ON cm.`comment_id` = c.`comment_ID` AND cm.`meta_key` = %s
-                                                        WHERE c.`comment_post_ID` = %d
-                                                        HAVING m_k IS NULL
-                                        );", WpdiscuzCore::META_KEY_VOTES, WpdiscuzCore::META_KEY_VOTES, $postId);
+                                                SELECT  NULL,c.`comment_ID`,%s,'0'  FROM `" . $this->dbprefix . "comments` c 
+                                                    LEFT JOIN `" . $this->dbprefix . "commentmeta` cm 
+                                                      ON cm.`comment_id` = c.`comment_ID` 
+                                                      AND cm.`meta_key` = %s 
+                                                  WHERE cm.`meta_key` IS NULL  AND c.`comment_post_ID` = %d
+                                                );", WpdiscuzCore::META_KEY_VOTES, WpdiscuzCore::META_KEY_VOTES, $postId);
         $this->db->query($sql_query);
     }
 

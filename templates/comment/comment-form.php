@@ -198,7 +198,7 @@ if (comments_open($post->ID)) {
                 </div>
                 <div style="clear:both"></div>
             <?php } ?>
-            <div class="wc-thread-wrapper">
+            <div id="wcThreadWrapper" class="wc-thread-wrapper">
                 <?php
                 $args = array();
                 $showLoadeMore = 1;
@@ -210,11 +210,11 @@ if (comments_open($post->ID)) {
                 }
                 $commentData = $wpdiscuz->getWPComments($args);
                 echo $commentData['comment_list'];
-                ?>
+                ?>                
                 <div class="wpdiscuz-comment-pagination">
                     <?php
                     if (!$wpdiscuz->optionsSerialized->wordpressIsPaginate && $commentData['is_show_load_more']) {
-                        $loadMoreButtonText = ($wpdiscuz->optionsSerialized->loadAllComments) ? $wpdiscuz->optionsSerialized->phrases['wc_load_rest_comments_submit_text'] : $wpdiscuz->optionsSerialized->phrases['wc_load_more_submit_text'];
+                        $loadMoreButtonText = ($wpdiscuz->optionsSerialized->commentListLoadType == 1) ? $wpdiscuz->optionsSerialized->phrases['wc_load_rest_comments_submit_text'] : $wpdiscuz->optionsSerialized->phrases['wc_load_more_submit_text'];
                         ?>
                         <div class="wc-load-more-submit-wrap">
                             <a class="wc-load-more-link" href="<?php echo get_permalink($post->ID) . '#!loadmore&parentId=' . $commentData['last_parent_id']; ?>">
@@ -229,13 +229,14 @@ if (comments_open($post->ID)) {
                     }
                     ?>
                 </div>
+                <input id="wpdiscuzHasMoreComments" type="hidden" value="<?php echo $commentData['is_show_load_more']; ?>" />
             </div>
             <div style="clear:both"></div>
             <?php if (comments_open($post->ID) && $commentsCount > 0) { ?>
                 <?php if ($wpdiscuz->optionsSerialized->showPluginPoweredByLink) { ?>
                     <div class="by-wpdiscuz">
                         <span id="awpdiscuz" onclick='javascript:document.getElementById("bywpdiscuz").style.display = "inline";
-                                document.getElementById("awpdiscuz").style.display = "none";'>
+                                        document.getElementById("awpdiscuz").style.display = "none";'>
                             <img src="<?php echo plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . '/assets/img/plugin-icon/icon_info.png'); ?>"  align="absmiddle" class="wpdimg"/>
                         </span>&nbsp;
                         <a href="http://wpdiscuz.com/" id="bywpdiscuz" title="wpDiscuz v<?php echo get_option(WpdiscuzCore::OPTION_SLUG_VERSION); ?> - Supercharged native comments">wpDiscuz</a>

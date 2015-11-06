@@ -1,7 +1,7 @@
 <?php
 
 class WpdiscuzOptionsSerialized {
-    
+
     /**
      * Type - Checkbox array
      * Available Values - Checked/Unchecked
@@ -25,8 +25,8 @@ class WpdiscuzOptionsSerialized {
      * Default Value - Comment list update timer value
      */
     public $commentListUpdateTimer;
-    
-        /**
+
+    /**
      * Type - Checkbox
      * Available Values - Checked/Unchecked
      * Description - Allow guests to vote on comments
@@ -57,14 +57,14 @@ class WpdiscuzOptionsSerialized {
      * Default Value - Checked
      */
     public $isGuestCanVote;
-
-    /**
-     * Type - Checkbox
-     * Available Values - Checked/Unchecked
-     * Description - Load all comments on click load more button
-     * Default Value - Unchecked
+    
+        /**
+     * Type - Radio Button
+     * Available Values - 0 Default (Load More) / 1 Load Rest Of Comments / 2 Lazy Load comments on scrolling
+     * Description - Comment list load type
+     * Default Value - Disabled
      */
-    public $loadAllComments;
+    public $commentListLoadType;
 
     /**
      * Type - Checkbox
@@ -242,14 +242,14 @@ class WpdiscuzOptionsSerialized {
      */
     public $commentTextColor;
 
-        /**
+    /**
      * Type - Input
      * Available Values - color codes
      * Description - Comment Username Color
      * Default Value - #00B38F
      */
     public $primaryColor;
-    
+
     /**
      * Type - Input
      * Available Values - color codes
@@ -318,7 +318,7 @@ class WpdiscuzOptionsSerialized {
      * Default Value - Unchecked
      */
     public $isUsePoMo;
-    
+
     /**
      * Type - Checkbox
      * Available Values - Checked/Unchecked
@@ -334,7 +334,7 @@ class WpdiscuzOptionsSerialized {
      * Default Value - 1 characters
      */
     public $commentTextMinLength;
-    
+
     /**
      * Type - Input
      * Available Values - Integer (comment text length)
@@ -351,7 +351,7 @@ class WpdiscuzOptionsSerialized {
     public $wordpressCommentOrder;
     public $wordpressDefaultCommentsPage;
     public $wordpressCommentPerPage;
-    public $wordpressShowAvatars;    
+    public $wordpressShowAvatars;
 
     function __construct($dbmanager) {
         $this->dbManager = $dbmanager;
@@ -380,7 +380,7 @@ class WpdiscuzOptionsSerialized {
         $this->commentEditableTime = isset($options['wc_comment_editable_time']) ? $options['wc_comment_editable_time'] : 900;
         $this->redirectPage = isset($options['wpdiscuz_redirect_page']) ? $options['wpdiscuz_redirect_page'] : 0;
         $this->isGuestCanVote = isset($options['wc_is_guest_can_vote']) ? $options['wc_is_guest_can_vote'] : 0;
-        $this->loadAllComments = isset($options['wc_load_all_comments']) ? $options['wc_load_all_comments'] : 0;
+        $this->commentListLoadType = isset($options['commentListLoadType']) ? $options['commentListLoadType'] : 0;
         $this->votingButtonsShowHide = isset($options['wc_voting_buttons_show_hide']) ? $options['wc_voting_buttons_show_hide'] : 0;
         $this->shareButtons = isset($options['wpdiscuz_share_buttons']) ? $options['wpdiscuz_share_buttons'] : array('fb', 'twitter', 'google');
         $this->captchaShowHide = isset($options['wc_captcha_show_hide']) ? $options['wc_captcha_show_hide'] : 0;
@@ -534,7 +534,7 @@ class WpdiscuzOptionsSerialized {
             'wc_comment_editable_time' => $this->commentEditableTime,
             'wpdiscuz_redirect_page' => $this->redirectPage,
             'wc_is_guest_can_vote' => $this->isGuestCanVote,
-            'wc_load_all_comments' => $this->loadAllComments,
+            'commentListLoadType' => $this->commentListLoadType,
             'wc_voting_buttons_show_hide' => $this->votingButtonsShowHide,
             'wpdiscuz_share_buttons' => $this->shareButtons,
             'wc_captcha_show_hide' => $this->captchaShowHide,
@@ -585,7 +585,8 @@ class WpdiscuzOptionsSerialized {
             'wc_comment_editable_time' => '900',
             'wpdiscuz_redirect_page' => '0',
             'wc_is_guest_can_vote' => '1',
-            'wc_load_all_comments' => '0',
+            'commentsLoadType' => '0',
+            'commentListLoadType' => '0',
             'wc_voting_buttons_show_hide' => '0',
             'wpdiscuz_share_buttons' => $this->shareButtons,
             'wc_captcha_show_hide' => '0',
@@ -663,7 +664,7 @@ class WpdiscuzOptionsSerialized {
         $js_options['is_user_logged_in'] = is_user_logged_in();
         $js_options['main_form_time_out'] = WpdiscuzCore::JS_MAIN_FORM_TIME_OUT;
         $js_options['secondary_form_time_out'] = WpdiscuzCore::JS_SECONDARY_FORM_TIME_OUT;
-        $js_options['wc_load_all_comments'] = $this->loadAllComments;
+        $js_options['commentListLoadType'] = $this->commentListLoadType;
         $js_options['commentListUpdateType'] = $this->commentListUpdateType;
         $js_options['commentListUpdateTimer'] = $this->commentListUpdateTimer;
         $js_options['liveUpdateGuests'] = $this->liveUpdateGuests;
@@ -671,6 +672,10 @@ class WpdiscuzOptionsSerialized {
         $js_options['wc_reply_bg_color'] = $this->replyBGColor;
         $js_options['wordpress_comment_order'] = $this->wordpressCommentOrder;
         $js_options['wordpressThreadCommentsDepth'] = $this->wordpressThreadCommentsDepth;
+        $js_options['wordpressIsPaginate'] = $this->wordpressIsPaginate;
+        if (function_exists('zerospam_get_key')) {
+            $js_options['wpdiscuz_zs'] = urlencode(zerospam_get_key());
+        }
         return $js_options;
     }
 
