@@ -57,8 +57,8 @@ class WpdiscuzOptionsSerialized {
      * Default Value - Checked
      */
     public $isGuestCanVote;
-    
-        /**
+
+    /**
      * Type - Radio Button
      * Available Values - 0 Default (Load More) / 1 Load Rest Of Comments / 2 Lazy Load comments on scrolling
      * Description - Comment list load type
@@ -193,6 +193,14 @@ class WpdiscuzOptionsSerialized {
      * Default Value - Unchecked
      */
     public $showSortingButtons;
+
+    /**
+     * Type - Checkbox
+     * Available Values - Checked/Unchecked
+     * Description - Show/Hide comment sorting by votes on front-end
+     * Default Value - Unchecked
+     */
+    public $mostVotedByDefault;
 
     /**
      * Type - Checkbox
@@ -342,6 +350,14 @@ class WpdiscuzOptionsSerialized {
      * Default Value - Unlimit
      */
     public $commentTextMaxLength;
+
+    /**
+     * Type - Checkbox
+     * Available Values - Checked/Unchecked
+     * Description - Hide comment link if checked
+     * Default Value - Unchecked
+     */
+    public $showHideCommentLink;
     public $wordpressCommentRegistration;
     public $wordpressDateFormat;
     public $wordpressTimeFormat;
@@ -397,6 +413,7 @@ class WpdiscuzOptionsSerialized {
         $this->showSubscriptionBar = isset($options['show_subscription_bar']) ? $options['show_subscription_bar'] : 1;
         $this->showHideReplyCheckbox = isset($options['wc_show_hide_reply_checkbox']) ? $options['wc_show_hide_reply_checkbox'] : 0;
         $this->showSortingButtons = isset($options['show_sorting_buttons']) ? $options['show_sorting_buttons'] : 1;
+        $this->mostVotedByDefault = isset($options['mostVotedByDefault']) ? $options['mostVotedByDefault'] : 0;
         $this->usePostmaticForCommentNotification = isset($options['wc_use_postmatic_for_comment_notification']) ? $options['wc_use_postmatic_for_comment_notification'] : 0;
         $this->commentTextSize = isset($options['wc_comment_text_size']) ? $options['wc_comment_text_size'] : '14px';
         $this->formBGColor = isset($options['wc_form_bg_color']) ? $options['wc_form_bg_color'] : '#F9F9F9';
@@ -414,6 +431,7 @@ class WpdiscuzOptionsSerialized {
         $this->disableMemberConfirm = isset($options['wc_disable_member_confirm']) ? $options['wc_disable_member_confirm'] : 1;
         $this->commentTextMinLength = isset($options['wc_comment_text_min_length']) ? $options['wc_comment_text_min_length'] : 1;
         $this->commentTextMaxLength = isset($options['wc_comment_text_max_length']) ? $options['wc_comment_text_max_length'] : '';
+        $this->showHideCommentLink = isset($options['showHideCommentLink']) ? $options['showHideCommentLink'] : 0;
     }
 
     /**
@@ -518,7 +536,6 @@ class WpdiscuzOptionsSerialized {
             'wc_comment_edit_cancel_button' => __('Cancel', 'wpdiscuz'),
             'wc_msg_comment_text_min_length' => __('Comment text is too short (minimum %d% characters)', 'wpdiscuz'),
             'wc_msg_comment_text_max_length' => __('Comment text is too long (maximum %d% characters allowed)', 'wpdiscuz'),
-            'wc_msg_captcha_expired' => __('The captcha expired', 'wpdiscuz'),
             'wc_msg_required_fields' => __('Please fill out required fields', 'wpdiscuz'),
             'wc_connect_with' => __('Connect with', 'wpdiscuz'),
             'wc_subscribed_to' => __('You\'re subscribed to', 'wpdiscuz'),
@@ -551,6 +568,7 @@ class WpdiscuzOptionsSerialized {
             'show_subscription_bar' => $this->showSubscriptionBar,
             'wc_show_hide_reply_checkbox' => $this->showHideReplyCheckbox,
             'show_sorting_buttons' => $this->showSortingButtons,
+            'mostVotedByDefault' => $this->mostVotedByDefault,
             'wc_use_postmatic_for_comment_notification' => $this->usePostmaticForCommentNotification,
             'wc_comment_text_size' => $this->commentTextSize,
             'wc_form_bg_color' => $this->formBGColor,
@@ -567,7 +585,8 @@ class WpdiscuzOptionsSerialized {
             'wc_is_use_po_mo' => $this->isUsePoMo,
             'wc_disable_member_confirm' => $this->disableMemberConfirm,
             'wc_comment_text_min_length' => $this->commentTextMinLength,
-            'wc_comment_text_max_length' => $this->commentTextMaxLength
+            'wc_comment_text_max_length' => $this->commentTextMaxLength,
+            'showHideCommentLink' => $this->showHideCommentLink,
         );
         return $options;
     }
@@ -603,6 +622,7 @@ class WpdiscuzOptionsSerialized {
             'wc_simple_comment_date' => '0',
             'show_subscription_bar' => '1',
             'show_sorting_buttons' => '1',
+            'mostVotedByDefault' => '0',
             'wc_show_hide_reply_checkbox' => '1',
             'wc_use_postmatic_for_comment_notification' => '0',
             'wc_comment_text_size' => '14px',
@@ -619,8 +639,9 @@ class WpdiscuzOptionsSerialized {
             'wc_show_plugin_powerid_by' => '0',
             'wc_is_use_po_mo' => '0',
             'wc_disable_member_confirm' => '1',
-            'wc_comment_text_min_length' => 1,
-            'wc_comment_text_max_length' => ''
+            'wc_comment_text_min_length' => '1',
+            'wc_comment_text_max_length' => '',
+            'showHideCommentLink' => '0'
         );
         add_option(WpdiscuzCore::OPTION_SLUG_OPTIONS, serialize($options));
     }
@@ -662,8 +683,6 @@ class WpdiscuzOptionsSerialized {
         $js_options['wc_captcha_show_hide_for_members'] = $this->captchaShowHideForMembers;
         $js_options['is_email_field_required'] = $this->isEmailFieldRequired;
         $js_options['is_user_logged_in'] = is_user_logged_in();
-        $js_options['main_form_time_out'] = WpdiscuzCore::JS_MAIN_FORM_TIME_OUT;
-        $js_options['secondary_form_time_out'] = WpdiscuzCore::JS_SECONDARY_FORM_TIME_OUT;
         $js_options['commentListLoadType'] = $this->commentListLoadType;
         $js_options['commentListUpdateType'] = $this->commentListUpdateType;
         $js_options['commentListUpdateTimer'] = $this->commentListUpdateTimer;
@@ -671,10 +690,11 @@ class WpdiscuzOptionsSerialized {
         $js_options['wc_comment_bg_color'] = $this->commentBGColor;
         $js_options['wc_reply_bg_color'] = $this->replyBGColor;
         $js_options['wordpress_comment_order'] = $this->wordpressCommentOrder;
+        $js_options['commentsVoteOrder'] = $this->showSortingButtons && $this->mostVotedByDefault;
         $js_options['wordpressThreadCommentsDepth'] = $this->wordpressThreadCommentsDepth;
         $js_options['wordpressIsPaginate'] = $this->wordpressIsPaginate;
         if (function_exists('zerospam_get_key')) {
-            $js_options['wpdiscuz_zs'] = urlencode(zerospam_get_key());
+            $js_options['wpdiscuz_zs'] = md5(zerospam_get_key());
         }
         return $js_options;
     }

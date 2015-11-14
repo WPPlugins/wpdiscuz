@@ -11,14 +11,13 @@ class WpdiscuzEmailHelper {
     }
 
     public function addSubscription() {
-        global $wp_rewrite;
+        global $wp_rewrite,$current_user;
+        get_currentuserinfo();
         $subscribeFormNonce = filter_input(INPUT_POST, 'wpdiscuz_subscribe_form_nonce');
         $httpReferer = filter_input(INPUT_POST, '_wp_http_referer');
         $subscriptionType = filter_input(INPUT_POST, 'wpdiscuzSubscriptionType');
         $postId = filter_input(INPUT_POST, 'wpdiscuzSubscriptionPostId');
-        if (is_user_logged_in()) {
-            global $current_user;
-            get_currentuserinfo();
+        if ($current_user->ID) {
             $email = $current_user->user_email;
         } else {
             $email = filter_input(INPUT_POST, 'wpdiscuzSubscriptionEmail');
@@ -26,7 +25,7 @@ class WpdiscuzEmailHelper {
 
         $success = 0;
         if (wp_verify_nonce($subscribeFormNonce, 'wpdiscuz_subscribe_form_nonce_action') && $email && filter_var($email, FILTER_VALIDATE_EMAIL) !== false && in_array($subscriptionType, array(WpdiscuzCore::SUBSCRIPTION_POST, WpdiscuzCore::SUBSCRIPTION_ALL_COMMENT)) && $postId) {
-            if (is_user_logged_in() && $this->optionsSerialized->disableMemberConfirm) {
+            if ($current_user->ID && $this->optionsSerialized->disableMemberConfirm) {
                 $confirmData = $this->dbManager->addEmailNotification($postId, $postId, $email, $subscriptionType, 1);
                 $success = 1;
             } else {

@@ -41,10 +41,13 @@ class WpdiscuzHelper {
         'strike' => array(),
         'del' => array('datetime' => array()),
     );
+    public $captchaDir;
+    public $captchaString;
 
     function __construct($wpdiscuzOptionsSerialized, $dbManager) {
         $this->optionsSerialized = $wpdiscuzOptionsSerialized;
         $this->dbManager = $dbManager;
+        $this->captchaDir = DIR_PATH . WPD_DS . 'utils' . WPD_DS . 'temp';
     }
 
 // Set timezone
@@ -125,10 +128,7 @@ class WpdiscuzHelper {
     /**
      * get comment author avatar if exists otherwise default avatar
      */
-    public function getCommentAuthorAvatar($comment = null) {
-        global $current_user;
-        get_currentuserinfo();
-        $comm_auth_user_email = $current_user->user_email;
+    public function getCommentAuthorAvatar($comment = null, $current_user = null) {
         if (function_exists('the_champ_init') && get_user_meta($current_user->ID, 'thechamp_avatar') && is_null($comment)) {
             $comment = (object) array('user_id' => $current_user->ID, 'comment_author_email' => $current_user->user_email, 'comment_type' => '');
         } elseif (!$comment) {
@@ -221,7 +221,7 @@ class WpdiscuzHelper {
 
         if (empty($url))
             return $matches[0];
-        // removed trailing [.,;:] from URL
+// removed trailing [.,;:] from URL
         if (in_array(substr($url, -1), array('.', ',', ';', ':')) === true) {
             $ret = substr($url, -1);
             $url = substr($url, 0, strlen($url) - 1);
@@ -252,11 +252,11 @@ class WpdiscuzHelper {
     public function makeClickable($ret) {
         $ret = ' ' . $ret;
         $ret = preg_replace('#[^\"|\'](https?:\/\/[^\s]+(\.jpe?g|\.png|\.gif|\.bmp))#i', '<a href="$1"><img src="$1" /></a>', $ret);
-        // in testing, using arrays here was found to be faster
+// in testing, using arrays here was found to be faster
         $ret = preg_replace_callback('#([\s>])([\w]+?://[\w\\x80-\\xff\#$%&~/.\-;:=,?@\[\]+]*)#is', array(&$this, 'makeUrlClickable'), $ret);
         $ret = preg_replace_callback('#([\s>])((www|ftp)\.[\w\\x80-\\xff\#$%&~/.\-;:=,?@\[\]+]*)#is', array(&$this, 'makeWebFtpClickable'), $ret);
         $ret = preg_replace_callback('#([\s>])([.0-9a-z_+-]+)@(([0-9a-z-]+\.)+[0-9a-z]{2,})#i', array(&$this, 'makeEmailClickable'), $ret);
-        // this one is not in an array because we need it to run last, for cleanup of accidental links within links
+// this one is not in an array because we need it to run last, for cleanup of accidental links within links
         $ret = preg_replace("#(<a( [^>]+?>|>))<a [^>]+?>([^>]+?)</a></a>#i", "$1$3</a>", $ret);
         $ret = trim($ret);
         return $ret;
@@ -293,44 +293,43 @@ class WpdiscuzHelper {
         return $ip;
     }
 
-    public static function isGuestCanComment() {
+    private function isGuestCanComment($isUserLoggedIn) {
         $user_can_comment = TRUE;
         if (get_option('comment_registration')) {
-            if (!is_user_logged_in()) {
+            if (!$isUserLoggedIn) {
                 $user_can_comment = FALSE;
             }
         }
         return $user_can_comment;
     }
 
-    public function formBuilder($is_main, $unique_id, $commentsCount) {
-        global $post, $current_user;
-        get_currentuserinfo();
+    public function formBuilder($isMain, $uniqueId, $commentsCount, $current_user) {
+        global $post;
 
         $wc_is_name_field_required = ($this->optionsSerialized->isNameFieldRequired) ? 'required="required"' : '';
         $wc_is_email_field_required = ($this->optionsSerialized->isEmailFieldRequired) ? 'required="required"' : '';
 
-        if (!$is_main || $commentsCount) {
+        if (!$isMain || $commentsCount) {
             $textarea_placeholder = $this->optionsSerialized->phrases['wc_comment_join_text'];
         } else {
             $textarea_placeholder = $this->optionsSerialized->phrases['wc_comment_start_text'];
         }
         $validateCommentlength = (intval($this->optionsSerialized->commentTextMinLength) && intval($this->optionsSerialized->commentTextMaxLength)) ? 'data-validate-length-range="' . $this->optionsSerialized->commentTextMinLength . ',' . $this->optionsSerialized->commentTextMaxLength . '"' : '';
         ?>
-        <div class="wc-form-wrapper <?php echo!$is_main ? 'wc-secondary-form-wrapper' : 'wc-main-form-wrapper'; ?>"  <?php echo!$is_main ? "id='wc-secondary-form-wrapper-$unique_id'  style='display: none;'" : "id='wc-main-form-wrapper-$unique_id'"; ?> >
+        <div class="wc-form-wrapper <?php echo!$isMain ? 'wc-secondary-form-wrapper' : 'wc-main-form-wrapper'; ?>"  <?php echo!$isMain ? "id='wc-secondary-form-wrapper-$uniqueId'  style='display: none;'" : "id='wc-main-form-wrapper-$uniqueId'"; ?> >
             <div class="wpdiscuz-comment-message" style="display: block;"></div>
-            <?php if (!$is_main) { ?>
+            <?php if (!$isMain) { ?>
                 <div class="wc-secondary-forms-social-content"></div>
             <?php } ?>
             <?php
-            if (WpdiscuzHelper::isGuestCanComment()) {
+            if ($this->isGuestCanComment($current_user->ID)) {
                 ?>
-                <form class="wc_comm_form <?php echo!$is_main ? 'wc-secondary-form-wrapper' : 'wc_main_comm_form'; ?>" method="post" action="">
+                <form class="wc_comm_form <?php echo!$isMain ? 'wc-secondary-form-wrapper' : 'wc_main_comm_form'; ?>" method="post" action="">
                     <div class="wc-field-comment">
 
                         <?php if ($this->optionsSerialized->wordpressShowAvatars) { ?>
                             <div class="wc-field-avatararea">
-                                <?php echo $this->getCommentAuthorAvatar(); ?>
+                                <?php echo $this->getCommentAuthorAvatar(null, $current_user); ?>
                             </div>
                         <?php } ?>
                         <div class="wpdiscuz-item wc-field-textarea" <?php
@@ -343,7 +342,7 @@ class WpdiscuzHelper {
                         <div style="clear:both"></div>
                     </div>
                     <div class="wc-form-footer"  style="display: none;">
-                        <?php if (!is_user_logged_in()) { ?>
+                        <?php if (!$current_user->ID) { ?>
                             <div class="wc-author-data">
                                 <div class="wc-field-name wpdiscuz-item">
                                     <input type="text" placeholder="<?php echo $this->optionsSerialized->phrases['wc_name_text']; ?>" value=""  <?php echo $wc_is_name_field_required; ?> name="wc_name" class="wc_name wc_field_input" >
@@ -356,30 +355,33 @@ class WpdiscuzHelper {
                         <?php } ?>
                         <div class="wc-form-submit">
                             <?php
-                            $wpdiscuz_is_captcha_members = $this->optionsSerialized->captchaShowHideForMembers && is_user_logged_in();
-                            if (!$this->optionsSerialized->captchaShowHide) {
-                                if ($wpdiscuz_is_captcha_members || !is_user_logged_in()) {
-                                    ?>
-                                    <div class="wc-field-captcha wpdiscuz-item">
-                                        <input type="text" maxlength="5" value="" required="required" name="wc_captcha"  class="wc_field_input wc_field_captcha">
-                                        <span class="wc-label wc-captcha-label">
-                                            <a class="wpdiscuz-nofollow" href="#" rel="nofollow">
-                                                <?php $wc_captcha_img_url = admin_url('admin-ajax.php') . '?action=generateCaptcha&wpdiscuz_captcha_id=' . $unique_id; ?>
-                                                <img class="wc_captcha_img" src="<?php echo wp_nonce_url($wc_captcha_img_url, 'wc_captcha_img'); ?>&wpdiscuz-rand=<?php echo md5($unique_id); ?>">
-                                            </a>
-                                            <a class="wpdiscuz-nofollow wc_captcha_refresh_img" href="#" rel="nofollow">
-                                                <img  class=""   src="<?php echo plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . '/assets/img/captcha-loading.png') ?>">
-                                            </a>
-                                        </span>
-                                        <span class="captcha_msg"><?php echo $this->optionsSerialized->phrases['wc_captcha_text']; ?></span>
-                                        <div class="alert"><?php echo $this->optionsSerialized->phrases['wc_msg_captcha_expired']; ?></div>
-                                    </div>
-                                    <?php
-                                }
+                            // generate captcha for secondary form on clone if img path not exists
+                            if ($this->isShowCaptcha($current_user->ID)) {
+                                ?>
+                                <div class="wc-field-captcha wpdiscuz-item">
+                                    <input type="text" maxlength="5" value="" required="required" name="wc_captcha"  class="wc_field_input wc_field_captcha">
+                                    <span class="wc-label wc-captcha-label">
+                                        <?php
+                                        $captchaData = $this->createCaptchaImage();
+                                        $captchaFile = $captchaData['captcha'];
+                                        $key = $captchaData['key'];
+                                        $captchaFile = $captchaFile ? plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . WPD_DS . 'utils' . WPD_DS . 'temp' . WPD_DS . $captchaFile) : '';
+                                        ?>
+                                        <a class="wpdiscuz-nofollow" href="#" rel="nofollow">                                            
+                                            <img class="wc_captcha_img" src="<?php echo $captchaFile; ?>">
+                                        </a>
+                                        <a class="wpdiscuz-nofollow wc_captcha_refresh_img" href="#" rel="nofollow">
+                                            <img class="" alt="<?php _e('Error', 'wpdiscuz'); ?>" src="<?php echo plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . WPD_DS . 'assets' . WPD_DS . 'img' . WPD_DS . 'captcha-loading.png'); ?>">
+                                        </a>
+                                        <input type="hidden" id="<?php echo $key; ?>" class="wpdiscuz-cnonce" name="cnonce" value="<?php echo $key; ?>" />
+                                    </span>
+                                    <span class="captcha_msg"><?php echo $this->optionsSerialized->phrases['wc_captcha_text']; ?></span>
+                                </div>
+                                <?php
                             }
                             ?>
                             <div class="wc-field-submit">
-                                <?php if (!is_user_logged_in() && $this->optionsSerialized->weburlShowHide) { ?>
+                                <?php if (!$current_user->ID && $this->optionsSerialized->weburlShowHide) { ?>
                                     <div class="wc-field-website wpdiscuz-item">
                                         <input type="url" placeholder="<?php echo $this->optionsSerialized->phrases['wc_website_text']; ?>" value="" name="wc_website" class="wc_website wc_field_input">
                                     </div>
@@ -389,7 +391,7 @@ class WpdiscuzHelper {
                                         <?php
                                         if (class_exists('Prompt_Comment_Form_Handling') && $this->optionsSerialized->usePostmaticForCommentNotification) {
                                             ?>
-                                            <input id="wc_notification_new_comment-<?php echo $unique_id; ?>" class="wc_notification_new_comment-<?php echo $unique_id; ?>" value="post"  type="checkbox" name="wpdiscuz_notification_type"/> <label class="wc-label-comment-notify" for="wc_notification_new_comment-<?php echo $unique_id; ?>"><?php _e('Participate in this discussion via email', 'wpdiscuz'); ?></label><br />
+                                            <input id="wc_notification_new_comment-<?php echo $uniqueId; ?>" class="wc_notification_new_comment-<?php echo $uniqueId; ?>" value="post"  type="checkbox" name="wpdiscuz_notification_type"/> <label class="wc-label-comment-notify" for="wc_notification_new_comment-<?php echo $uniqueId; ?>"><?php _e('Participate in this discussion via email', 'wpdiscuz'); ?></label><br />
                                             <?php
                                         } elseif ($this->optionsSerialized->showHideReplyCheckbox) {
                                             $wpdiscuz_subscription_type = '';
@@ -398,7 +400,7 @@ class WpdiscuzHelper {
                                             }
                                             if (!$wpdiscuz_subscription_type) {
                                                 ?>
-                                                <input id="wc_notification_new_comment-<?php echo $unique_id; ?>" class="wc_notification_new_comment-<?php echo $unique_id; ?>" value="comment"  type="checkbox" name="wpdiscuz_notification_type"/> <label class="wc-label-comment-notify" for="wc_notification_new_comment-<?php echo $unique_id; ?>"><?php echo $this->optionsSerialized->phrases['wc_notify_on_new_reply']; ?></label><br />
+                                                <input id="wc_notification_new_comment-<?php echo $uniqueId; ?>" class="wc_notification_new_comment-<?php echo $uniqueId; ?>" value="comment"  type="checkbox" name="wpdiscuz_notification_type"/> <label class="wc-label-comment-notify" for="wc_notification_new_comment-<?php echo $uniqueId; ?>"><?php echo $this->optionsSerialized->phrases['wc_notify_on_new_reply']; ?></label><br />
                                                 <?php
                                             }
                                         }
@@ -409,10 +411,9 @@ class WpdiscuzHelper {
                             </div>
                             <div style="clear:both"></div>
                         </div>
-
                     </div>
-                    <?php wp_nonce_field('wpdiscuz_comment_form_nonce_action', 'wpdiscuz_comment_form_nonce'); ?>
-                    <input type="hidden"  value="<?php echo $unique_id; ?>" name="wpdiscuz_unique_id">
+                    <?php wp_nonce_field(WpDiscuzConstants::ACTION_FORM_NONCE, 'wpdiscuz_comment_form_nonce'); ?>
+                    <input type="hidden"  value="<?php echo $uniqueId; ?>" name="wpdiscuz_unique_id">
                 </form>
             <?php } else { ?>
                 <p class="wc-must-login">
@@ -433,33 +434,6 @@ class WpdiscuzHelper {
     public function getUIDData($uid) {
         $id_strings = explode('_', $uid);
         return $id_strings;
-    }
-
-    /*
-     * register new session
-     */
-
-    public function registerSession() {
-        if (!session_id() && !$this->optionsSerialized->captchaShowHide) {
-            if ((is_user_logged_in() && $this->optionsSerialized->captchaShowHideForMembers) || !is_user_logged_in()) {
-                @session_start();
-            }
-        }
-    }
-
-    public function generateCaptcha() {
-        if (isset($_GET['_wpnonce']) && wp_verify_nonce($_GET['_wpnonce'], 'wc_captcha_img') && isset($_GET['wpdiscuz_captcha_id']) && trim($_GET['wpdiscuz_captcha_id'])) {
-            $comm_id = trim($_GET['wpdiscuz_captcha_id']);
-            include_once 'captcha/captcha.php';
-        }
-    }
-
-    public function setCaptchaExpired() {
-        if (isset($_SESSION['wc_captcha']) && isset($_POST['wpdiscuzAjaxData']) && trim($_POST['wpdiscuzAjaxData'])) {
-            $comm_id = trim($_POST['wpdiscuzAjaxData']);
-            $_SESSION['wc_captcha'][$comm_id] = md5(uniqid());
-        }
-        wp_die();
     }
 
     public function isShowLoadMore($parentId, $args) {
@@ -497,6 +471,166 @@ class WpdiscuzHelper {
                     <div id="respond" style="width: 0;height: 0;clear: both;margin: 0;padding: 0;"></div>
                     <?php
                 }
+            }
+
+            public function generateCaptcha() {
+                $messageArray = array();
+                if (isset($_POST['wpdiscuzAjaxData'])) {
+                    parse_str($_POST['wpdiscuzAjaxData']);
+                    $uniqueId = trim($uniqueId);
+                    $captchaData = $this->createCaptchaImage();
+                    $messageArray['code'] = 1;
+                    $messageArray['message'] = $captchaData['captcha'];
+                    $messageArray['key'] = $captchaData['key'];
+                    wp_die(json_encode($messageArray));
+                }
+            }
+
+            private function getMicrotime() {
+                list($usec, $sec) = explode(" ", microtime());
+                return ((float) $usec + (float) $sec);
+            }
+
+            public function createCaptchaImage() {
+                if (!$this->createTempDir()) {
+                    return '';
+                }
+
+                if (defined('DISABLE_WP_CRON') && DISABLE_WP_CRON == true) {
+                    $this->removeOldFiles();
+                }
+
+                $t = time();
+                $captchaData = array();
+                $chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                $randomString = '';
+                $prefix = '';
+                for ($i = 0; $i < WpdiscuzCore::CAPTCHA_LENGTH; $i++) {
+                    $randomString .= $chars[rand(0, strlen($chars) - 1)];
+                    $prefix .= $chars[rand(0, strlen($chars) - 1)];
+                }
+                $this->captchaString = $randomString;
+                $filesPath = plugin_dir_path(__FILE__) . WPD_DS . 'captcha' . WPD_DS;
+                $im = @imagecreatefrompng($filesPath . 'captcha_bg_easy.png');
+                $fontPath = $filesPath . 'consolai.ttf';
+
+                $size = 16;
+                $angle = 0;
+                $x = 5;
+                $y = 20;
+                for ($i = 0; $i < strlen($randomString); $i++) {
+                    $color = imagecolorallocate($im, rand(0, 255), 0, rand(0, 255));
+                    $letter = substr($randomString, $i, 1);
+                    imagettftext($im, $size, $angle, $x, $y, $color, $fontPath, $letter);
+                    $x += 13;
+                }
+
+                for ($i = 0; $i < 5; $i++) {
+                    $color = imagecolorallocate($im, rand(0, 255), rand(0, 200), rand(0, 255));
+                    imageline($im, rand(0, 20), rand(1, 50), rand(150, 180), rand(1, 50), $color);
+                }
+                $fileName = $prefix . '-' . $t . '.png';
+                $filePath = $this->captchaDir . WPD_DS . $fileName;
+                imagepng($im, $filePath, 0);
+                imagedestroy($im);
+                @chmod($filePath, 0444);
+                $key = $this->createAnswer($prefix, $t);
+                $captchaData['captcha'] = $fileName;
+                $captchaData['key'] = $prefix . $key;
+                return $captchaData;
+            }
+
+            private function createAnswer($prefix, $t) {
+                $key = '';
+                $dir = trailingslashit($this->captchaDir);
+                $answerFileName = $prefix . '-' . $t . '.txt';
+                $answerFile = $dir . WPD_DS . $answerFileName;
+
+                if ($fh = @fopen($answerFile, 'w')) {
+                    $loweredString = strtolower($this->captchaString);
+                    $key = hash_hmac('sha256', $loweredString, time() . '');
+                    $hash = hash_hmac('sha256', $loweredString, $key);
+                    fwrite($fh, $key . '=' . $hash);
+                    fclose($fh);
+                }
+                @chmod($answerFile, 0440);
+                return $key;
+            }
+
+            public function checkCaptcha($key, $fileName, $captcha) {
+                if (!$key || !$fileName || !$captcha) {
+                    return false;
+                }
+                $captcha = strtolower($captcha);
+                $file = $fileName . '.txt';
+                $filePath = $this->captchaDir . WPD_DS . $file;
+                $parts = explode('=', file_get_contents($filePath));
+                $tKey = $parts[0];
+                $tAnswer = $parts[1];
+                return is_readable($filePath) && $tKey == $key && hash_hmac('sha256', $captcha, $key) == $tAnswer;
+            }
+
+            public function scheduleTask() {
+                $timestamp = wp_next_scheduled('wpdiscuzRemoveOldFiles');
+                if ($timestamp == false) {
+                    wp_schedule_event(time(), 'hourly', 'wpdiscuzRemoveOldFiles');
+                }
+            }
+
+            public function unScheduleTask() {
+                wp_clear_scheduled_hook('wpdiscuzRemoveOldFiles');
+                if ($this->captchaDir && @chmod($this->captchaDir, 0777)) {
+                    if (!unlink($this->captchaDir)) {
+                        $this->removeOldFiles();
+                    }
+                }
+            }
+
+            public function removeOldFiles() {
+                $files = scandir($this->captchaDir);
+                foreach ($files as $file) {
+                    if ($file != '.' && $file != '..' && $file != '.htaccess') {
+                        $fileName = $this->captchaDir . WPD_DS . $file;
+                        $fData = stat($fileName);
+                        if (is_file($fileName) && $fData) {
+                            $expired = $fData['mtime'] + (60 * 60 + 1000);
+                            if ($expired < time() && @chmod($fileName, 0777)) {
+                                if (!unlink($fileName)) {
+                                    @chmod($fileName, 0440);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            public function createTempDir() {
+                if (!wp_mkdir_p($this->captchaDir)) {
+                    return false;
+                }
+
+                $htaccessFile = $this->captchaDir . WPD_DS . '.htaccess';
+                if (file_exists($htaccessFile)) {
+                    return true;
+                }
+
+                if ($handle = @fopen($htaccessFile, 'w')) {
+                    fwrite($handle, 'Order deny,allow' . "\n");
+                    fwrite($handle, 'Deny from all' . "\n");
+                    fwrite($handle, '<Files ~ "^[0-9A-Za-z_\\-]+\\.(png)$">' . "\n");
+                    fwrite($handle, '    Allow from all' . "\n");
+                    fwrite($handle, '</Files>' . "\n");
+                    fclose($handle);
+                }
+                return true;
+            }
+
+            /**
+             * check if the captcha field show or not
+             * @return type boolean 
+             */
+            public function isShowCaptcha($isUserLoggedIn) {
+                return ($isUserLoggedIn && $this->optionsSerialized->captchaShowHideForMembers) || (!$isUserLoggedIn && !$this->optionsSerialized->captchaShowHide);
             }
 
         }

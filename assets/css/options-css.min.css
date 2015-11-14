@@ -3,3 +3,4 @@
 .wc-form input.wc_share_button {display: none;}
 .wc-form input[type="text"].regular-text{ width:160px; }
 .wc-form .wpdiscuz-option-title {vertical-align: middle;}
+.wc-form .wc-hidden {display: none;}

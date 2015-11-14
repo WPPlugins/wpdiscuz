@@ -23,8 +23,8 @@ class WpdiscuzTemplateBuilder {
      * @return single comment template
      */
     public function getCommentTemplate($comment, $args, $depth) {
-        global $current_user;
-        get_currentuserinfo();
+        $current_user = $args['current_user'];
+        $depth = isset($args['addComment']) ? $args['addComment'] : $depth;
         $commentContent = wp_kses($comment->comment_content, $this->helper->wc_allowed_tags);
         $commentContent = $this->helper->makeClickable($commentContent);
         $commentContent = apply_filters('comment_text', $commentContent, $comment, $args);
@@ -106,7 +106,7 @@ class WpdiscuzTemplateBuilder {
 
         $childCommentsCount = $this->dbManager->getCommentsCountByParentId($comment->comment_ID);
 
-        if (!$this->optionsSerialized->isGuestCanVote && !is_user_logged_in()) {
+        if (!$this->optionsSerialized->isGuestCanVote && !$current_user->ID) {
             $voteClass = ' wc_tooltipster';
             $voteTitleText = $this->optionsSerialized->phrases['wc_login_to_vote'];
             $voteUp = $voteTitleText;
@@ -127,11 +127,18 @@ class WpdiscuzTemplateBuilder {
             if (class_exists('userpro_api') && $comment->user_id) {
                 $output .= userpro_show_badges($comment->user_id, $inline = true);
             }
+            $wpdiscuzAfterLabelHtml ='';
+            $wpdiscuzAfterLabelData = apply_filters('wpdiscuz_after_label',array($wpdiscuzAfterLabelHtml,$comment));
+            $output .= $wpdiscuzAfterLabelData[0];
             $output .= '</div>';
         }
         $commentLink = get_comment_link($comment);
         $output .= '<div id="comment-' . $comment->comment_ID . '" class="wc-comment-right ' . $commentContentClass . '" ' . $hideAvatarStyle . '>';
-        $output .= '<div class="wc-comment-header"><div class="wc-comment-author">' . $authorName . '</div><div class="wc-comment-link"><img src="' . plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . '/assets/img/icon-link.gif') . '" class="wc-comment-img-link" title="&lt;input type=&quot;text&quot; class=&quot;wc-comment-link-input&quot; value=&quot;' . $commentLink . '&quot; /&gt;" /></div><div class="wc-comment-date">' . $posted_date . '</div><div style="clear:right"></div></div>';
+        $output .= '<div class="wc-comment-header"><div class="wc-comment-author">' . $authorName . '</div>';
+        if (!$this->optionsSerialized->showHideCommentLink) {
+            $output .= '<div class="wc-comment-link"><img src="' . plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . '/assets/img/icon-link.gif') . '" class="wc-comment-img-link" title="&lt;input type=&quot;text&quot; class=&quot;wc-comment-link-input&quot; value=&quot;' . $commentLink . '&quot; /&gt;" /></div>';
+        }
+        $output .= '<div class="wc-comment-date">' . $posted_date . '</div><div style="clear:right"></div></div>';
         $output .= '<div class="wc-comment-text">' . $commentContent . '</div>';
         if ($comment->comment_approved == '1') {
             $output .= '<div class="wc-comment-footer">';
@@ -142,7 +149,7 @@ class WpdiscuzTemplateBuilder {
 
             if (comments_open($comment->comment_post_ID) && $this->optionsSerialized->wordpressThreadComments) {
                 if ($this->optionsSerialized->wordpressCommentRegistration) {
-                    if (!$this->optionsSerialized->replyButtonMembersShowHide && is_user_logged_in()) {
+                    if (!$this->optionsSerialized->replyButtonMembersShowHide && $current_user->ID) {
                         $output .= '&nbsp;&nbsp;<span  class="wc-reply-link" title="' . $replyText . '">' . $replyText . '</span> &nbsp;&nbsp;';
                     } else if (in_array('administrator', $current_user->roles)) {
                         $output .= '&nbsp;&nbsp;<span  class="wc-reply-link" title="' . $replyText . '">' . $replyText . '</span> &nbsp;&nbsp;';
@@ -150,9 +157,9 @@ class WpdiscuzTemplateBuilder {
                 } else {
                     if (!$this->optionsSerialized->replyButtonMembersShowHide && !$this->optionsSerialized->replyButtonGuestsShowHide) {
                         $output .= '&nbsp;&nbsp;<span  class="wc-reply-link" title="' . $replyText . '">' . $replyText . '</span> &nbsp;&nbsp;';
-                    } else if (!$this->optionsSerialized->replyButtonMembersShowHide && is_user_logged_in()) {
+                    } else if (!$this->optionsSerialized->replyButtonMembersShowHide && $current_user->ID) {
                         $output .= '&nbsp;&nbsp;<span  class="wc-reply-link" title="' . $replyText . '">' . $replyText . '</span> &nbsp;&nbsp;';
-                    } else if (!$this->optionsSerialized->replyButtonGuestsShowHide && !is_user_logged_in()) {
+                    } else if (!$this->optionsSerialized->replyButtonGuestsShowHide && !$current_user->ID) {
                         $output .= '&nbsp;&nbsp;<span  class="wc-reply-link" title="' . $replyText . '">' . $replyText . '</span> &nbsp;&nbsp;';
                     } else if (in_array('administrator', $current_user->roles)) {
                         $output .= '&nbsp;&nbsp;<span  class="wc-reply-link" title="' . $replyText . '">' . $replyText . '</span> &nbsp;&nbsp;';
@@ -242,4 +249,5 @@ class WpdiscuzTemplateBuilder {
         }
         return $author_name;
     }
+
 }

@@ -75,28 +75,39 @@ if (!defined('ABSPATH')) {
                     ?>
                 </td>
             </tr>
+            <?php
+            $pathToDir = DIR_PATH . WPD_DS . 'utils';
+            $isWritable = is_writable($pathToDir);
+            if ($isWritable) {
+                $disableCaptcha = '';
+                $msg = '';
+            } else {
+                $disableCaptcha = 'disabled="disabled"';
+                $msg = '<p style="display: inline;">' . __('The plugin directory is not writable! Please set writable permissions to plugin directory in order to use the captcha feature', 'wpdiscuz') . '</p>';
+            }
+            ?>
             <tr valign="top">
                 <th scope="row">
                     <?php _e('Hide the  CAPTCHA field for guests', 'wpdiscuz'); ?>
                 </th>
                 <td>                                
                     <label for="wc_captcha_show_hide">
-                        <input type="checkbox" <?php checked($this->optionsSerialized->captchaShowHide == 1) ?> value="1" name="wc_captcha_show_hide" id="wc_captcha_show_hide" />
+                        <input <?php echo $disableCaptcha; ?> type="checkbox" <?php checked($this->optionsSerialized->captchaShowHide == 1) ?> value="1" name="wc_captcha_show_hide" id="wc_captcha_show_hide" />
                     </label>
+                    <?php echo $msg; ?>
                 </td>
             </tr>
-            <?php if (!$this->optionsSerialized->captchaShowHide) { ?>
-                <tr valign="top">
-                    <th scope="row">
-                        <?php _e('Show the  CAPTCHA field for logged in users', 'wpdiscuz'); ?>
-                    </th>
-                    <td>
-                        <label for="wc_captcha_show_hide_for_members">
-                            <input type="checkbox" <?php checked($this->optionsSerialized->captchaShowHideForMembers == 1) ?> value="1" name="wc_captcha_show_hide_for_members" id="wc_captcha_show_hide_for_members" />
-                        </label>
-                    </td>
-                </tr>
-            <?php } ?>
+            <tr valign="top">
+                <th scope="row">
+                    <?php _e('Show the  CAPTCHA field for logged in users', 'wpdiscuz'); ?>
+                </th>
+                <td>
+                    <label for="wc_captcha_show_hide_for_members">
+                        <input <?php echo $disableCaptcha; ?> type="checkbox" <?php checked($this->optionsSerialized->captchaShowHideForMembers == 1) ?> value="1" name="wc_captcha_show_hide_for_members" id="wc_captcha_show_hide_for_members" />
+                    </label>
+                    <?php echo $msg; ?>
+                </td>
+            </tr>
             <tr valign="top">
                 <th scope="row">
                     <?php _e('Show the Website URL field', 'wpdiscuz'); ?>
@@ -124,6 +135,26 @@ if (!defined('ABSPATH')) {
                 <td>                                
                     <label for="show_sorting_buttons">
                         <input type="checkbox" <?php checked($this->optionsSerialized->showSortingButtons == 1) ?> value="1" name="show_sorting_buttons" id="show_sorting_buttons" />
+                    </label>
+                </td>
+            </tr>
+            <tr valign="top" id="row_mostVotedByDefault">
+                <th scope="row">
+                    <?php _e('Set comments ordering to "Most voted" by default ', 'wpdiscuz'); ?>
+                </th>
+                <td>                                
+                    <label for="mostVotedByDefault">
+                        <input type="checkbox" <?php checked($this->optionsSerialized->mostVotedByDefault == 1) ?> value="1" name="mostVotedByDefault" id="mostVotedByDefault" />
+                    </label>
+                </td>
+            </tr>
+            <tr valign="top">
+                <th scope="row">
+                    <?php _e('Hide comment link', 'wpdiscuz'); ?>
+                </th>
+                <td>                                
+                    <label for="showHideCommentLink">
+                        <input type="checkbox" <?php checked($this->optionsSerialized->showHideCommentLink == 1) ?> value="1" name="showHideCommentLink" id="showHideCommentLink" />
                     </label>
                 </td>
             </tr>

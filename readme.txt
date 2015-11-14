@@ -1,14 +1,14 @@
 === wpDiscuz - Supercharged native comments ===
 Contributors: gVectors Team
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UC44WQM5XJFPA
-Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
+Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, Lazy load, Lazy load comments, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
 Requires at least: 4.1
 Tested up to: 4.3.1
-Stable tag: 3.0.4
+Stable tag: 3.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-New interactive, AJAX realtime comment system. Designed to supercharge Wordpress native comments. Super fast and responsive with dozens features. 
+New interactive, AJAX realtime comment system. Designed to supercharge Wordpress native comments. Super fast and responsive with dozens of features. 
 
 == Description ==
 
@@ -122,7 +122,7 @@ wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
 = Please Check the Following wpDiscuz Resources =
 
 * Support Forum: <http://gvectors.com/questions/>
-* Plugin Page: <http://gvectors.com/wpdiscuz/>
+* Plugin Page: <http://wpdiscuz.com/wpdiscuz-3-0-0/>
 
 == Screenshots ==
 
@@ -139,14 +139,24 @@ wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
 
 == Changelog ==
 
-= 3.0.4 =
+= 3.0.5 =
 
-Big news! wpDiscuz comes with comments Lazy Loading feature. 
+* Added: Filter hook to allow display MyCred badges under comment author avatar
+- please read this topic: https://wordpress.org/support/topic/how-to-show-mycred-badges-under-comment-author-avatar
+
+* Added: Option to hide/show comment link icon
+* Added: More secure CAPTCHA, two level protection (image and key validation)
+* Added: Option to set "Most Voted" sorting type by default
+* Added: Polish (pl_PL) translation, thanks to Radosław Rak
+
+IMPORTANT: If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
+
+
+= 3.0.4 =
 
 * Added: Lazy load comments on scrolling.
 * Added: Compatible with WordPress Zero Spam plugin
 
-IMPORTANT: If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
 
 = 3.0.3 =
 

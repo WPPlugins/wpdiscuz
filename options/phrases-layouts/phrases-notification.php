@@ -259,16 +259,6 @@ if (!defined('ABSPATH')) {
             </tr>
             <tr valign="top">
                 <th scope="row">
-                    <?php _e('The captcha expired', 'wpdiscuz'); ?>
-                </th>
-                <td colspan="3">                                
-                    <label for="wc_msg_captcha_expired">
-                        <input type="text" value="<?php echo isset($this->optionsSerialized->phrases['wc_msg_captcha_expired']) ? $this->optionsSerialized->phrases['wc_msg_captcha_expired'] : __('The captcha expired', 'wpdisucz'); ?>" name="wc_msg_captcha_expired" id="wc_msg_captcha_expired" />
-                    </label>
-                </td>
-            </tr>
-            <tr valign="top">
-                <th scope="row">
                     <?php _e('Please fill out required fields', 'wpdiscuz'); ?>
                 </th>
                 <td colspan="3">                                

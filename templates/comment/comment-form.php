@@ -52,7 +52,7 @@ if (isset($_GET['subscriptionSuccess'])) {
     } elseif (!$_GET['subscriptionSuccess']) {
         $subscriptionMsg = __('Subscription not successed', 'wpdiscuz');
     } else {
-        if (is_user_logged_in() && $wpdiscuz->optionsSerialized->disableMemberConfirm) {
+        if ($current_user->ID && $wpdiscuz->optionsSerialized->disableMemberConfirm) {
             $subscriptionMsg = $wpdiscuz->optionsSerialized->phrases['wc_subscribe_message'];
         } else {
             $subscriptionMsg = $wpdiscuz->optionsSerialized->phrases['wc_confirm_email'];
@@ -77,9 +77,7 @@ if (comments_open($post->ID)) {
     <?php } ?>
     <?php
     if ($wpdiscuz->optionsSerialized->showHideLoggedInUsername) {
-        if (is_user_logged_in()) {
-            global $current_user;
-            get_currentuserinfo();
+        if ($current_user->ID) {
             $user_url = get_author_posts_url($current_user->ID);
             ?>
             <div id="wc_show_hide_loggedin_username">
@@ -95,7 +93,7 @@ if (comments_open($post->ID)) {
         }
     }
     ?>
-    <div id="wpcomm" class="<?php echo (is_user_logged_in()) ? 'wpdiscuz_auth' : 'wpdiscuz_unauth'; ?>">
+    <div id="wpcomm" class="<?php echo ($current_user->ID) ? 'wpdiscuz_auth' : 'wpdiscuz_unauth'; ?>">
         <?php if (!$wpdiscuz->optionsSerialized->headerTextShowHide) { ?>
             <div class="wc-comment-bar">
                 <p class="wc-comment-title">
@@ -129,13 +127,13 @@ if (comments_open($post->ID)) {
                     ?>
                     <form action="<?php echo admin_url('admin-ajax.php') . '?action=addSubscription'; ?>" method="post" id="wpdiscuz-subscribe-form">
                         <div class="wpdiscuz-subscribe-form-intro"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_notify_of']; ?> </div>
-                        <div class="wpdiscuz-subscribe-form-option" style="width:<?php echo (!is_user_logged_in()) ? '40%' : '65%'; ?>;">
+                        <div class="wpdiscuz-subscribe-form-option" style="width:<?php echo (!$current_user->ID) ? '40%' : '65%'; ?>;">
                             <select class="wpdiscuz_select" name="wpdiscuzSubscriptionType" >
                                 <option value="<?php echo WpdiscuzCore::SUBSCRIPTION_POST; ?>"><?php echo $wpdiscuz->optionsSerialized->phrases['wc_notify_on_new_comment']; ?></option>
                                 <option value="<?php echo WpdiscuzCore::SUBSCRIPTION_ALL_COMMENT; ?>" <?php echo (isset($unsubscribeLink) || !$wpdiscuz->optionsSerialized->wordpressThreadComments) ? 'disabled' : ''; ?>><?php echo $wpdiscuz->optionsSerialized->phrases['wc_notify_on_all_new_reply']; ?></option>
                             </select>
                         </div>
-                        <?php if (!is_user_logged_in()) { ?>
+                        <?php if (!$current_user->ID) { ?>
                             <div class="wpdiscuz-item wpdiscuz-subscribe-form-email">
                                 <input id="" class="email" type="email" name="wpdiscuzSubscriptionEmail" required="required" value="" placeholder="<?php echo $wpdiscuz->optionsSerialized->phrases['wc_email_text']; ?>"/>
                             </div>
@@ -160,9 +158,9 @@ if (comments_open($post->ID)) {
                 ?>
             </div>
         <?php } ?>
-        <?php $wpdiscuz->helper->formBuilder('main', '0_0', $commentsCount); ?>
+        <?php $wpdiscuz->helper->formBuilder('main', '0_0', $commentsCount, $current_user); ?>
         <div id="wpdiscuz_hidden_secondary_form" style="display: none;">
-            <?php $wpdiscuz->helper->formBuilder(0, 'wpdiscuzuniqueid', $commentsCount); ?>
+            <?php $wpdiscuz->helper->formBuilder(0, 'wpdiscuzuniqueid', $commentsCount, $current_user); ?>
         </div>
         <?php do_action('comment_form_after'); ?>
         <hr>
@@ -177,7 +175,7 @@ if (comments_open($post->ID)) {
                 <div id="respond"></div>
             <?php } ?>
             <?php do_action('comment_form_closed'); ?>
-            <div id="wpcomm" class="<?php echo (is_user_logged_in()) ? 'wpdiscuz_auth' : 'wpdiscuz_unauth'; ?>" style="border:none;">
+            <div id="wpcomm" class="<?php echo ($current_user->ID) ? 'wpdiscuz_auth' : 'wpdiscuz_unauth'; ?>" style="border:none;">
             <?php } ?>
 
             <?php if ($commentsCount > 0 && $wpdiscuz->optionsSerialized->showSortingButtons && !$wpdiscuz->optionsSerialized->wordpressIsPaginate) { ?>
@@ -202,12 +200,19 @@ if (comments_open($post->ID)) {
                 <?php
                 $args = array();
                 $showLoadeMore = 1;
-                if (isset($_GET['_escaped_fragment_']) && ($_GET['_escaped_fragment_'] == 'loadmore')) {
-                    $lastParentId = isset($_GET['parentId']) ? intval($_GET['parentId']) : 0;
+                if (isset($_GET['_escaped_fragment_'])) {
+                    parse_str($_GET['_escaped_fragment_'], $query_array);
+                    $lastParentId = isset($query_array['parentId']) ? intval($query_array['parentId']) : 0;
                     if ($lastParentId) {
                         $args['last_parent_id'] = $lastParentId--;
                     }
                 }
+
+                if ($wpdiscuz->optionsSerialized->showSortingButtons && $wpdiscuz->optionsSerialized->mostVotedByDefault) {
+                    $args['orderby'] = 'meta_value_num';
+                    $args['order'] = 'desc';
+                }
+
                 $commentData = $wpdiscuz->getWPComments($args);
                 echo $commentData['comment_list'];
                 ?>                
@@ -217,26 +222,26 @@ if (comments_open($post->ID)) {
                         $loadMoreButtonText = ($wpdiscuz->optionsSerialized->commentListLoadType == 1) ? $wpdiscuz->optionsSerialized->phrases['wc_load_rest_comments_submit_text'] : $wpdiscuz->optionsSerialized->phrases['wc_load_more_submit_text'];
                         ?>
                         <div class="wc-load-more-submit-wrap">
-                            <a class="wc-load-more-link" href="<?php echo get_permalink($post->ID) . '#!loadmore&parentId=' . $commentData['last_parent_id']; ?>">
+                            <a class="wc-load-more-link" href="<?php echo get_permalink($post->ID) . '#!parentId=' . $commentData['last_parent_id']; ?>">
                                 <button name="submit"  class="wc-load-more-submit button">
                                     <?php echo $loadMoreButtonText; ?>
                                 </button>
                             </a>
                         </div>
+                        <input id="wpdiscuzHasMoreComments" type="hidden" value="<?php echo $commentData['is_show_load_more']; ?>" />
                         <?php
                     } else {
                         paginate_comments_links();
                     }
                     ?>
                 </div>
-                <input id="wpdiscuzHasMoreComments" type="hidden" value="<?php echo $commentData['is_show_load_more']; ?>" />
             </div>
             <div style="clear:both"></div>
             <?php if (comments_open($post->ID) && $commentsCount > 0) { ?>
                 <?php if ($wpdiscuz->optionsSerialized->showPluginPoweredByLink) { ?>
                     <div class="by-wpdiscuz">
                         <span id="awpdiscuz" onclick='javascript:document.getElementById("bywpdiscuz").style.display = "inline";
-                                        document.getElementById("awpdiscuz").style.display = "none";'>
+                                document.getElementById("awpdiscuz").style.display = "none";'>
                             <img src="<?php echo plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . '/assets/img/plugin-icon/icon_info.png'); ?>"  align="absmiddle" class="wpdimg"/>
                         </span>&nbsp;
                         <a href="http://wpdiscuz.com/" id="bywpdiscuz" title="wpDiscuz v<?php echo get_option(WpdiscuzCore::OPTION_SLUG_VERSION); ?> - Supercharged native comments">wpDiscuz</a>
@@ -245,7 +250,7 @@ if (comments_open($post->ID)) {
             <?php } ?>
         </div>
     </div>
-    <div class="wpdiscuz-loading-bar <?php echo (is_user_logged_in()) ? 'wpdiscuz-loading-bar-auth' : 'wpdiscuz-loading-bar-unauth'; ?>"><img src="<?php echo plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . '/assets/img/loading.gif'); ?>" /></div>    
+    <div class="wpdiscuz-loading-bar <?php echo ($current_user->ID) ? 'wpdiscuz-loading-bar-auth' : 'wpdiscuz-loading-bar-unauth'; ?>"><img src="<?php echo plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . '/assets/img/loading.gif'); ?>" /></div>    
     <?php
 
     function wpdiscuz_close_divs($html) {

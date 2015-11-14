@@ -8,9 +8,7 @@ jQuery(document).ready(function ($) {
 
     var isUserLoggedIn = wpdiscuz_ajax_obj.wpdiscuz_options.is_user_logged_in;
     var isShowCaptchaForGuests = wpdiscuz_ajax_obj.wpdiscuz_options.wc_captcha_show_hide == 0 && !isUserLoggedIn;
-    var isShowCaptchaForMembers = parseInt(wpdiscuz_ajax_obj.wpdiscuz_options.wc_captcha_show_hide_for_members) > 0 && wpdiscuz_ajax_obj.wpdiscuz_options.is_user_logged_in;
-    var mainFormTimeOut = wpdiscuz_ajax_obj.wpdiscuz_options.main_form_time_out;
-    var secondaryFormTimeOut = wpdiscuz_ajax_obj.wpdiscuz_options.secondary_form_time_out;
+    var isShowCaptchaForMembers = wpdiscuz_ajax_obj.wpdiscuz_options.wc_captcha_show_hide_for_members > 0 && isUserLoggedIn;
     var commentListLoadType = wpdiscuz_ajax_obj.wpdiscuz_options.commentListLoadType;
     var wordpressIsPaginate = wpdiscuz_ajax_obj.wpdiscuz_options.wordpressIsPaginate;
     var wpdiscuzPostId = wpdiscuz_ajax_obj.wpdiscuz_options.wc_post_id;
@@ -19,23 +17,27 @@ jQuery(document).ready(function ($) {
     var liveUpdateGuests = wpdiscuz_ajax_obj.wpdiscuz_options.liveUpdateGuests;
     var loadLastCommentId = wpdiscuz_ajax_obj.wpdiscuz_options.loadLastCommentId;
     var wpdiscuzCommentOrder = wpdiscuz_ajax_obj.wpdiscuz_options.wordpress_comment_order;
-    var wpdiscuzLoadCount;
-    var wpdiscuzCommentOrderBy = 'date';
+    var commentsVoteOrder = wpdiscuz_ajax_obj.wpdiscuz_options.commentsVoteOrder;
+    var wpdiscuzLoadCount = 0;
+    var wpdiscuzCommentOrderBy = 'comment_date_gmt';
     var wpdiscuzReplyArray = [];
     var wpdiscuzCommentArray = [];
 
     addTooltipster();
     loginButtonsClone();
-
-    $('.wpdiscuz-date-sort-' + wpdiscuzCommentOrder).addClass('wpdiscuz-sort-button-active');
-
+    if (commentsVoteOrder) {
+        $('.wpdiscuz-vote-sort-up').addClass('wpdiscuz-sort-button-active');
+        wpdiscuzCommentOrderBy = 'meta_value_num';
+        wpdiscuzLoadCount = 1;
+    } else {
+        $('.wpdiscuz-date-sort-' + wpdiscuzCommentOrder).addClass('wpdiscuz-sort-button-active');
+    }
     $('#wc_unsubscribe_message').delay(7000).fadeOut(1500, function () {
         $(this).remove();
         location.href = location.href.substring(0, location.href.indexOf('subscribeAnchor') - 1);
     });
 
     if ($('.wc_main_comm_form').length) {
-        var mainWrapperUniqueId = getUniqueID($('.wc_main_comm_form'), 1);
         setCookieInForm();
     }
     $(document).delegate('.wc-reply-link', 'click', function () {
@@ -93,12 +95,29 @@ jQuery(document).ready(function ($) {
 
     function changeCaptchaImage(reloadImage) {
         if (isShowCaptchaForGuests || isShowCaptchaForMembers) {
-            var captchaImg = $(reloadImage).prev().children('.wc_captcha_img');
-            var src = captchaImg.attr('src');
-            var new_src = src.substring(0, src.lastIndexOf('=')) + '=' + Math.random();
-            captchaImg.attr('src', new_src);
-            var isMain = reloadImage.parents('.wc-form-wrapper').hasClass('wc-secondary-form-wrapper') ? 0 : 1;
+            var form = reloadImage.parents('.wc-form-wrapper');
+            var isMain = form.hasClass('wc-secondary-form-wrapper') ? 0 : 1;
             var uniqueId = getUniqueID(reloadImage, isMain);
+            var data = 'uniqueId=' + uniqueId;
+            var ajaxObject = getAjaxObject('generateCaptcha', data);
+            ajaxObject.done(function (response) {
+                try {
+                    var obj = $.parseJSON(response);
+                    if (obj.code == 1) {
+                        var captchaImg = $(reloadImage).prev().children('.wc_captcha_img');
+                        var src = captchaImg.attr('src');
+                        var lastSlashIndex = src.lastIndexOf('/') + 1;
+                        var newSrc = src.substring(0, lastSlashIndex) + obj.message;
+                        captchaImg.attr('src', newSrc);
+                        var keyField = $('.wpdiscuz-cnonce', form);
+                        keyField.attr('id', obj.key);
+                        keyField.attr('value', obj.key);
+                    }
+                } catch (e) {
+                    console.log(e);
+                }
+//                $('.wpdiscuz-loading-bar').hide();
+            });
         }
     }
 
@@ -106,7 +125,6 @@ jQuery(document).ready(function ($) {
 //============================== ADD COMMENT FUNCTION ============================== // 
 
     $(document).delegate('.wc_comm_submit', 'click', function () {
-        var submit = true;
         var depth = 1;
         var wcForm = $(this).parents('form');
         if (!wcForm.hasClass('wc_main_comm_form')) {
@@ -121,16 +139,21 @@ jQuery(document).ready(function ($) {
             $('.wc_email', wcForm).next('.alert').html('');
         }
 
-        if (!wpdiscuzValidator.checkAll(wcForm)) {
-            submit = false;
-        } else {
-            var messageKey = '';
-            var message = '';
+        if (wpdiscuzValidator.checkAll(wcForm)) {
             var data = wcForm.serialize() + '&wc_comment_depth=' + depth + '&comment_post_ID=' + wpdiscuzPostId;
-            if(wpdiscuz_ajax_obj.wpdiscuz_options.wpdiscuz_zs){
-                data += '&wpdiscuz_zs=' + wpdiscuz_ajax_obj.wpdiscuz_options.wpdiscuz_zs; 
+            if (isShowCaptchaForGuests || isShowCaptchaForMembers) {
+                var image = $('.wc_captcha_img', wcForm);
+                var src = image.attr('src');
+                var lastIndex = src.lastIndexOf('/') + 1;
+                var fileName = src.substring(lastIndex);
+                data += '&fileName=' + fileName;
+            }
+            if (wpdiscuz_ajax_obj.wpdiscuz_options.wpdiscuz_zs) {
+                data += '&wpdiscuz_zs=' + wpdiscuz_ajax_obj.wpdiscuz_options.wpdiscuz_zs;
             }
             getAjaxObject('addComment', data).done(function (response) {
+                var messageKey = '';
+                var message = '';
                 try {
                     var obj = $.parseJSON(response);
                     messageKey = obj.code;
@@ -145,7 +168,6 @@ jQuery(document).ready(function ($) {
                             if (obj.is_in_same_container == 1) {
                                 $('#wc-secondary-form-wrapper-' + messageKey).after(message);
                             } else {
-//                                $('#wc-comm-' + messageKey).after(message.replace('wc-reply', 'wc-reply wc-no-left-margin'));
                                 $('#wc-secondary-form-wrapper-' + messageKey).after(message.replace('wc-reply', 'wc-reply wc-no-left-margin'));
                             }
                         }
@@ -167,11 +189,11 @@ jQuery(document).ready(function ($) {
                     }
                     wpdiscuzSetCommentMsg(wcForm, 'wc_invalid_field', message, true);
                 }
-                changeCaptchaImage($('.wc_captcha_refresh_img', wcForm));
                 addTooltipster();
                 $('.wpdiscuz-loading-bar').hide();
             });
         }
+        changeCaptchaImage($('.wc_captcha_refresh_img', wcForm));
     });
 
     function notifySubscribers(obj) {
@@ -330,7 +352,7 @@ jQuery(document).ready(function ($) {
 
     function wpdiscuzLoadComments() {
         var data;
-        if (wpdiscuzCommentOrderBy == 'vote') {
+        if (wpdiscuzCommentOrderBy == 'meta_value_num') {
             data = 'offset=' + wpdiscuzLoadCount + '&orderBy=' + wpdiscuzCommentOrderBy + '&order=' + wpdiscuzCommentOrder;
             wpdiscuzLoadCount++;
         } else {
@@ -402,10 +424,10 @@ jQuery(document).ready(function ($) {
         if (!($(this).hasClass('wpdiscuz-sort-button-active'))) {
             var clickedBtn = $(this);
             if ($(this).hasClass('wpdiscuz-vote-sort-up')) {
-                wpdiscuzCommentOrderBy = 'vote';
+                wpdiscuzCommentOrderBy = 'meta_value_num';
                 wpdiscuzCommentOrder = 'desc';
             } else {
-                wpdiscuzCommentOrderBy = 'date';
+                wpdiscuzCommentOrderBy = 'comment_date_gmt';
                 wpdiscuzCommentOrder = $(this).hasClass('wpdiscuz-date-sort-desc') ? 'desc' : 'asc';
             }
             var data = 'postId=' + wpdiscuzPostId + '&orderBy=' + wpdiscuzCommentOrderBy + '&order=' + wpdiscuzCommentOrder;
@@ -580,9 +602,11 @@ jQuery(document).ready(function ($) {
     function cloneSecondaryForm(field) {
         var uniqueId = getUniqueID(field, 0);
         $('#wpdiscuz_form_anchor-' + uniqueId).before(replaceUniqueId(uniqueId));
-        $('#wc-secondary-form-wrapper-' + uniqueId).slideToggle(700, function () {
+        var secondaryFormWrapper = $('#wc-secondary-form-wrapper-' + uniqueId);
+        secondaryFormWrapper.slideToggle(700, function () {
             field.addClass('wpdiscuz-clonned');
         });
+        changeCaptchaImage($('.wc_captcha_refresh_img', secondaryFormWrapper));
     }
 
     function replaceUniqueId(uniqueId) {
@@ -645,24 +669,6 @@ jQuery(document).ready(function ($) {
         }
         return depth;
     }
-    /**
-     * @param {type} action the action key 
-     * @param {type} data the request properties
-     * @returns {jqXHR}
-     */
-    function getAjaxObject(action, data) {
-        if (action !== 'liveUpdate') {
-            $('.wpdiscuz-loading-bar').show();
-        }
-        return $.ajax({
-            type: 'POST',
-            url: wpdiscuz_ajax_obj.url,
-            data: {
-                wpdiscuzAjaxData: data,
-                action: action
-            }
-        });
-    }
 
     function addCommentToTree(parentId, comment) {
         if (parentId == 0) {
@@ -705,6 +711,25 @@ jQuery(document).ready(function ($) {
         } else if ($('.wc_social_plugin_wrapper .oneall_social_login_providers').length) {
             $('.wc_social_plugin_wrapper .oneall_social_login .oneall_social_login_providers').clone().prependTo('#wpdiscuz_hidden_secondary_form > .wc-form-wrapper >  .wc-secondary-forms-social-content');
         }
+    }
+
+    /**
+     * @param {type} action the action key 
+     * @param {type} data the request properties
+     * @returns {jqXHR}
+     */
+    function getAjaxObject(action, data) {
+        if (action !== 'liveUpdate' && action !== 'generateCaptcha') {
+            $('.wpdiscuz-loading-bar').show();
+        }
+        return $.ajax({
+            type: 'POST',
+            url: wpdiscuz_ajax_obj.url,
+            data: {
+                wpdiscuzAjaxData: data,
+                action: action
+            }
+        });
     }
     //============================== FUNCTIONS ============================== // 
 });
