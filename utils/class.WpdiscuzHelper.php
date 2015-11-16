@@ -588,20 +588,22 @@ class WpdiscuzHelper {
 
             public function removeOldFiles() {
                 $files = scandir($this->captchaDir);
-                foreach ($files as $file) {
-                    if ($file != '.' && $file != '..' && $file != '.htaccess') {
-                        $fileName = $this->captchaDir . WPD_DS . $file;
-                        $fData = stat($fileName);
-                        if (is_file($fileName) && $fData) {
-                            $expired = $fData['mtime'] + (60 * 60 + 1000);
-                            if ($expired < time() && @chmod($fileName, 0777)) {
-                                if (!unlink($fileName)) {
-                                    @chmod($fileName, 0440);
-                                }
-                            }
-                        }
-                    }
-                }
+				if ($files && is_array($files)) {
+					foreach ($files as $file) {
+						if ($file != '.' && $file != '..' && $file != '.htaccess') {
+							$fileName = $this->captchaDir . WPD_DS . $file;
+							$fData = stat($fileName);
+							if (is_file($fileName) && $fData) {
+								$expired = $fData['mtime'] + (60 * 60 + 1000);
+								if ($expired < time() && @chmod($fileName, 0777)) {
+									if (!unlink($fileName)) {
+										@chmod($fileName, 0440);
+									}
+								}
+							}
+						}
+					}
+				}
             }
 
             public function createTempDir() {

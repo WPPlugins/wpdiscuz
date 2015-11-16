@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, Lazy load, Lazy load comments, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
 Requires at least: 4.1
 Tested up to: 4.3.1
-Stable tag: 3.0.5
+Stable tag: 3.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -138,6 +138,12 @@ wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
 
 
 == Changelog ==
+
+= 3.0.6 =
+
+Please update to 3.0.6, there was some incomplete aspects in 3.0.5
+Also, in 3.0.6 fixed wpdiscuz_after_label hooking script
+* Fixed Bug: Catchable Fetal Error with class.WipidiscuzTemplateBuilder.php on line 130
 
 = 3.0.5 =
 
