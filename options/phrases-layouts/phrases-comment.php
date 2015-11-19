@@ -187,6 +187,16 @@ if (!defined('ABSPATH')) {
                     </label>
                 </td>
             </tr>
+            <tr valign="top">
+                <th scope="row">
+                    <?php _e('Comment read more link text', 'wpdiscuz'); ?>
+                </th>
+                <td colspan="3">                                
+                    <label for="wc_read_more">
+                        <input type="text" value="<?php echo isset($this->optionsSerialized->phrases['wc_read_more']) ? $this->optionsSerialized->phrases['wc_read_more'] : __('Read more &raquo;', 'wpdisucz'); ?>" name="wc_read_more" id="wc_read_more" />
+                    </label>
+                </td>
+            </tr>
         </tbody>
     </table>
 </div>

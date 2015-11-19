@@ -291,7 +291,7 @@ class WpdiscuzDBManager {
      * get first level comments by parent comment id
      */
     public function getCommentsByParentId($comment_id) {
-        $sql_comments = $this->db->prepare("SELECT `comment_ID` FROM `" . $this->dbprefix . "comments` WHERE  `comment_parent` = %d", $comment_id);
+        $sql_comments = $this->db->prepare("SELECT `comment_ID` FROM `" . $this->dbprefix . "comments` WHERE `comment_parent` = %d", $comment_id);
         $comments_id = $this->db->get_results($sql_comments, ARRAY_N);
         return $this->matrixToArray($comments_id);
     }

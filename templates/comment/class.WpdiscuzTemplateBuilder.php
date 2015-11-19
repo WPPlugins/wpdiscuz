@@ -25,13 +25,17 @@ class WpdiscuzTemplateBuilder {
     public function getCommentTemplate($comment, $args, $depth) {
         $current_user = $args['current_user'];
         $depth = isset($args['addComment']) ? $args['addComment'] : $depth;
-        $commentContent = wp_kses($comment->comment_content, $this->helper->wc_allowed_tags);
+        $commentContent = $comment->comment_content;
+        $commentWrapperClass = '';
+        if ($this->optionsSerialized->commentReadMoreLimit) {
+            $commentContent = $this->helper->getCommentExcerpt($commentContent);
+            $commentWrapperClass .= 'wpdiscuz-comment-readmore ';
+        }
+        $commentContent = wp_kses($commentContent, $this->helper->wc_allowed_tags);
         $commentContent = $this->helper->makeClickable($commentContent);
         $commentContent = apply_filters('comment_text', $commentContent, $comment, $args);
         $commentContent .= $comment->comment_approved == 0 ? '<p class="wc_held_for_moderate">' . $this->optionsSerialized->phrases['wc_held_for_moderate'] . '</p>' : '';
         $hideAvatarStyle = $this->optionsSerialized->wordpressShowAvatars ? '' : 'style = "margin-left : 0;"';
-        $hideReplyHtml = '';
-        $commentWrapperClass = '';
         if ($this->optionsSerialized->wordpressIsPaginate && $comment->comment_parent) {
             $rootComment = $this->optimizationHelper->getCommentRoot($comment->comment_parent);
         }
@@ -82,7 +86,6 @@ class WpdiscuzTemplateBuilder {
             $commentWrapperClass .= 'wc-comment';
         } else {
             $commentWrapperClass .= ($comment->comment_parent && $this->optionsSerialized->wordpressThreadComments) && !$args['isSingle'] ? 'wc-comment wc-reply' : 'wc-comment';
-            $hideReplyHtml = '<span  class="wc-toggle" style="display:block;">' . $this->optionsSerialized->phrases['wc_hide_replies_text'] . ' &and;' . '</span>';
         }
         $voteCount = isset($comment->meta_value) ? $comment->meta_value : get_comment_meta($comment->comment_ID, WpdiscuzCore::META_KEY_VOTES, true);
         $unique_id = $comment->comment_ID . '_' . $comment->comment_parent;
@@ -103,8 +106,6 @@ class WpdiscuzTemplateBuilder {
                 $authorName = "<a href='$profileUrl'>" . $authorName . "</a>";
             }
         }
-
-        $childCommentsCount = $this->dbManager->getCommentsCountByParentId($comment->comment_ID);
 
         if (!$this->optionsSerialized->isGuestCanVote && !$current_user->ID) {
             $voteClass = ' wc_tooltipster';
@@ -127,8 +128,8 @@ class WpdiscuzTemplateBuilder {
             if (class_exists('userpro_api') && $comment->user_id) {
                 $output .= userpro_show_badges($comment->user_id, $inline = true);
             }
-            $wpdiscuzAfterLabelHtml ='';
-            $wpdiscuzAfterLabelData = apply_filters('wpdiscuz_after_label',array($wpdiscuzAfterLabelHtml,$comment));
+            $wpdiscuzAfterLabelHtml = '';
+            $wpdiscuzAfterLabelData = apply_filters('wpdiscuz_after_label', array($wpdiscuzAfterLabelHtml, $comment));
             $output .= $wpdiscuzAfterLabelData[0];
             $output .= '</div>';
         }
@@ -184,7 +185,8 @@ class WpdiscuzTemplateBuilder {
             if (current_user_can('edit_comment', $comment->comment_ID)) {
                 $output .= '-&nbsp;&nbsp; <a href="' . get_edit_comment_link($comment->comment_ID) . '">' . __('Edit', 'default') . '</a>';
             } else {
-                $isEditable = $this->optionsSerialized->commentEditableTime == 'unlimit' ? true : $this->helper->isCommentEditable($comment);
+                $isInRange = $this->helper->isContentInRange($commentContent);
+                $isEditable = $this->optionsSerialized->commentEditableTime == 'unlimit' ? true && $isInRange : $this->helper->isCommentEditable($comment) && $isInRange;
                 if ($current_user->ID && $current_user->ID == $comment->user_id && $isEditable) {
                     $output .= '<span class="wc_editable_comment">-&nbsp;&nbsp;' . $this->optionsSerialized->phrases['wc_edit_text'] . '</span>';
                     $output .= '<span  class="wc_cancel_edit">-&nbsp;&nbsp;' . $this->optionsSerialized->phrases['wc_comment_edit_cancel_button'] . '</span>';
@@ -192,8 +194,8 @@ class WpdiscuzTemplateBuilder {
                 }
             }
 
-            if ($childCommentsCount && $depth < $this->optionsSerialized->wordpressThreadCommentsDepth && $this->optionsSerialized->wordpressThreadComments) {
-                $output .= $hideReplyHtml;
+            if ($depth < $this->optionsSerialized->wordpressThreadCommentsDepth && $this->optionsSerialized->wordpressThreadComments) {
+                $output .= '<span class="wc-toggle wpdiscuz-hidden">' . $this->optionsSerialized->phrases['wc_hide_replies_text'] . ' &and;' . '</span>';
             }
             $output .= '</div>';
         }

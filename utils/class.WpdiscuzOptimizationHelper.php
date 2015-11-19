@@ -16,44 +16,29 @@ class WpdiscuzOptimizationHelper {
 
     public function setSubComment($commentId) {
         $childCommentIds = array();
-        $this->getCommentsTree(array($commentId), $childCommentIds);
-        $childCommentIdsString = implode(',', $childCommentIds);
+        $comments = $this->getTree($commentId, $childCommentIds);
+        $childCommentIdsString = implode(',', $comments);
         if ($childCommentIdsString) {
             $childCommentIdsString .=',';
         }
         update_comment_meta($commentId, WpdiscuzCore::META_KEY_CHILDREN, $childCommentIdsString);
-        return $childCommentIds;
+        return $comments;
     }
 
     /**
      * recursively get new comments tree
      */
-    public function getCommentsTree($wc_parent_comments, &$wc_child_comments) {
-        if (!$wc_parent_comments) {
-            return $wc_child_comments;
-        }
-        $child_comments = array();
-        foreach ($wc_parent_comments as $parent_comment) {
-            $child_comments = $this->dbManager->getCommentsByParentId($parent_comment);
-            foreach ($child_comments as $child_comment) {
-                if (!$this->hasComment($wc_child_comments, $child_comment)) {
-                    $wc_child_comments[] = $child_comment;
+    public function getTree($commentId, &$tree) {
+        $children = $this->dbManager->getCommentsByParentId($commentId);
+        if ($children && is_array($children)) {
+            foreach ($children as $child) {
+                if (!in_array($child, $tree)) {
+                    $tree[] = $child;
+                    $this->getTree($child, $tree);
                 }
             }
-            if ($child_comments) {
-                $this->getCommentsTree($child_comments, $wc_child_comments);
-            }
         }
-        return $this->getCommentsTree($child_comments, $wc_child_comments);
-    }
-
-    private function hasComment($comments, $comment) {
-        foreach ($comments as $c) {
-            if ($c == $comment) {
-                return true;
-            }
-        }
-        return false;
+        return $tree;
     }
 
     /**
@@ -196,8 +181,8 @@ class WpdiscuzOptimizationHelper {
             }
         }
     }
-    
-    public function clearChildrenData(){
+
+    public function clearChildrenData() {
         if (isset($_GET['_wpnonce']) && wp_verify_nonce($_GET['_wpnonce'], 'clear_children_data') && isset($_GET['clear']) && trim($_GET['clear']) && current_user_can('manage_options')) {
             $this->dbManager->clearChildrenDataFromMeta();
         }

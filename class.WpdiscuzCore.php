@@ -3,7 +3,7 @@
 /*
  * Plugin Name: wpDiscuz - Supercharged native comments
  * Description: Better comment system. Wordpress post comments and discussion plugin. Allows your visitors discuss, vote for comments and share.
- * Version: 3.0.6
+ * Version: 3.0.7
  * Author: gVectors Team (A. Chakhoyan, G. Zakaryan, H. Martirosyan)
  * Author URI: http://www.gvectors.com/
  * Plugin URI: http://www.gvectors.com/wpdiscuz/
@@ -24,6 +24,7 @@ include_once 'utils/class.WpdiscuzHelper.php';
 include_once 'utils/class.WpdiscuzEmailHelper.php';
 include_once 'utils/class.WpdiscuzOptimizationHelper.php';
 include_once 'manager/class.WpdiscuzDBManager.php';
+include_once 'includes/class.WpdiscuzCss.php';
 include_once 'templates/comment/class.WpdiscuzTemplateBuilder.php';
 
 class WpdiscuzCore implements WpDiscuzConstants {
@@ -45,12 +46,14 @@ class WpdiscuzCore implements WpDiscuzConstants {
         $this->helper = new WpdiscuzHelper($this->optionsSerialized, $this->dbManager);
         $this->emailHelper = new WpdiscuzEmailHelper($this->optionsSerialized, $this->dbManager);
         $this->optimizationHelper = new WpdiscuzOptimizationHelper($this->optionsSerialized, $this->dbManager, $this->emailHelper);
+        $this->css = new WpdiscuzCss($this->optionsSerialized);
         $this->templateBuilder = new WpdiscuzTemplateBuilder($this->helper, $this->optimizationHelper, $this->dbManager, $this->options, $this->optionsSerialized);
         register_activation_hook(__FILE__, array($this->dbManager, 'dbCreateTables'));
         register_activation_hook(__FILE__, array($this->helper, 'scheduleTask'));
         register_deactivation_hook(__FILE__, array($this->helper, 'unScheduleTask'));
         add_action('wpdiscuzRemoveOldFiles', array(&$this->helper, 'removeOldFiles'));
         add_action('wp_head', array(&$this, 'initCurrentPostType'));
+        add_action('wp_head', array(&$this->css, 'initCustomCss'));
 
         add_action('plugins_loaded', array(&$this, 'wpdiscuzTextDomain'));
         add_action('init', array(&$this, 'initPluginDirName'), 1);
@@ -62,8 +65,6 @@ class WpdiscuzCore implements WpDiscuzConstants {
             add_action('wp_ajax_generateCaptcha', array(&$this->helper, 'generateCaptcha'));
             add_action('wp_ajax_nopriv_generateCaptcha', array(&$this->helper, 'generateCaptcha'));
         }
-        add_action('wp_ajax_dynamicCss', array(&$this, 'dynamicCss'));
-        add_action('wp_ajax_nopriv_dynamicCss', array(&$this, 'dynamicCss'));
         add_action('wp_ajax_loadMoreComments', array(&$this, 'loadMoreComments'));
         add_action('wp_ajax_nopriv_loadMoreComments', array(&$this, 'loadMoreComments'));
         add_action('wp_ajax_voteOnComment', array(&$this, 'voteOnComment'));
@@ -98,6 +99,11 @@ class WpdiscuzCore implements WpDiscuzConstants {
             add_action('wp_ajax_nopriv_liveUpdate', array(&$this, 'liveUpdate'));
             add_action('wp_ajax_updateOnClick', array(&$this, 'updateOnClick'));
             add_action('wp_ajax_nopriv_updateOnClick', array(&$this, 'updateOnClick'));
+        }
+
+        if ($this->optionsSerialized->commentReadMoreLimit) {
+            add_action('wp_ajax_readMore', array(&$this, 'readMore'));
+            add_action('wp_ajax_nopriv_readMore', array(&$this, 'readMore'));
         }
     }
 
@@ -247,12 +253,12 @@ class WpdiscuzCore implements WpDiscuzConstants {
                 $commentMinLength = intval($this->optionsSerialized->commentTextMinLength);
                 $commentMaxLength = intval($this->optionsSerialized->commentTextMaxLength);
                 $contentLength = function_exists('mb_strlen') ? mb_strlen($comment_content) : strlen($comment_content);
-                if ($commentMinLength && $commentMinLength > 0 && $contentLength < $commentMinLength) {
+                if ($commentMinLength > 0 && $contentLength < $commentMinLength) {
                     $messageArray['code'] = 'wc_msg_comment_text_min_length';
                     wp_die(json_encode($messageArray));
                 }
 
-                if ($commentMaxLength && $commentMaxLength > 0 && $contentLength > $commentMaxLength) {
+                if ($commentMaxLength > 0 && $contentLength > $commentMaxLength) {
                     $messageArray['code'] = 'wc_msg_comment_text_max_length';
                     wp_die(json_encode($messageArray));
                 }
@@ -329,7 +335,8 @@ class WpdiscuzCore implements WpDiscuzConstants {
             $commentId = intval($commentId);
             if ($commentId) {
                 $comment = get_comment($commentId);
-                $isEditable = $this->optionsSerialized->commentEditableTime == 'unlimit' ? true : $this->helper->isCommentEditable($comment);
+                $isInRange = $this->helper->isContentInRange($comment->comment_content);
+                $isEditable = $this->optionsSerialized->commentEditableTime == 'unlimit' ? true && $isInRange : $this->helper->isCommentEditable($comment) && $isInRange;
                 if (isset($current_user) && $comment->user_id == $current_user->ID && $isEditable) {
                     $message_array['code'] = 1;
                     $message_array['message'] = $comment->comment_content;
@@ -356,9 +363,9 @@ class WpdiscuzCore implements WpDiscuzConstants {
             $commentId = intval($commentId);
             $comment = get_comment($commentId);
             $current_user = wp_get_current_user();
-            $trimmed_comment_content = trim($commentContent);
-            if ($trimmed_comment_content && isset($current_user) && $comment->user_id == $current_user->ID) {
-                if ($trimmed_comment_content != $comment->comment_content) {
+            $trimmedCommentContent = trim($commentContent);
+            if ($trimmedCommentContent && $this->helper->isContentInRange($trimmedCommentContent) && isset($current_user) && $comment->user_id == $current_user->ID) {
+                if ($trimmedCommentContent != $comment->comment_content) {
                     $commentContent = wp_kses($commentContent, $this->helper->wc_allowed_tags);
                     $author_ip = $this->helper->getRealIPAddr();
                     $userAgent = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '';
@@ -371,6 +378,7 @@ class WpdiscuzCore implements WpDiscuzConstants {
                     );
                     if (wp_update_comment($commentarr)) {
                         $message_array['code'] = 1;
+                        $commentContent = ($this->optionsSerialized->commentReadMoreLimit) ? $this->helper->getCommentExcerpt($commentContent) : $commentContent;
                         $message_array['message'] = $this->helper->makeClickable($commentContent);
                     } else {
                         $message_array['code'] = 'wc_comment_not_updated';
@@ -534,6 +542,31 @@ class WpdiscuzCore implements WpDiscuzConstants {
         wp_die();
     }
 
+    /**
+     * loads the comment content on click via ajax
+     */
+    public function readMore() {
+        $messageArray = array();
+        if (isset($_POST['wpdiscuzAjaxData'])) {
+            parse_str($_POST['wpdiscuzAjaxData']);
+            $commentId = intval(trim($commentId));
+            $comment = get_comment($commentId);
+            if ($comment) {
+                $commentReadMorePart = explode(' ', $comment->comment_content, $this->optionsSerialized->commentReadMoreLimit + 1);
+                $commentContent = $commentReadMorePart[count($commentReadMorePart) - 1];
+                $commentContent = wp_kses($commentContent, $this->helper->wc_allowed_tags);
+                $commentContent = apply_filters('comment_text', $commentContent);
+                $commentContent = $this->helper->makeClickable($commentContent);
+                $messageArray['code'] = 1;
+                $messageArray['message'] = $commentContent;
+                wp_die(json_encode($messageArray));
+            }
+        }
+        $messageArray['code'] = 0;
+        $messageArray['message'] = 'error';
+        wp_die(json_encode($messageArray));
+    }
+
     public function commentCallback($comment, $args, $depth) {
         $GLOBALS['comment'] = $comment;
         echo $this->templateBuilder->getCommentTemplate($comment, $args, $depth);
@@ -689,11 +722,11 @@ class WpdiscuzCore implements WpDiscuzConstants {
         if ($post && in_array($post->post_type, $this->optionsSerialized->postTypes) && is_singular() && post_type_supports($post->post_type, 'comments')) {
 
             $u_agent = $_SERVER['HTTP_USER_AGENT'];
-            wp_register_style('wpdiscuz-frontend-css', plugins_url(self::$PLUGIN_DIRECTORY . '/assets/css/wpdiscuz.min.css'));
+            wp_register_style('wpdiscuz-frontend-css', plugins_url(self::$PLUGIN_DIRECTORY . '/assets/css/wpdiscuz.min.css'), null, get_option(WpdiscuzCore::OPTION_SLUG_VERSION));
             wp_enqueue_style('wpdiscuz-frontend-css');
 
             if (is_rtl()) {
-                wp_register_style('wpdiscuz-frontend-rtl-css', plugins_url(self::$PLUGIN_DIRECTORY . '/assets/css/wpdiscuz-rtl.min.css'));
+                wp_register_style('wpdiscuz-frontend-rtl-css', plugins_url(self::$PLUGIN_DIRECTORY . '/assets/css/wpdiscuz-rtl.min.css'), null, get_option(WpdiscuzCore::OPTION_SLUG_VERSION));
                 wp_enqueue_style('wpdiscuz-frontend-rtl-css');
             }
 
@@ -719,8 +752,6 @@ class WpdiscuzCore implements WpDiscuzConstants {
             wp_enqueue_script('wpdiscuz-tooltipster-js');
             wp_register_script('autogrowtextarea-js', plugins_url(self::$PLUGIN_DIRECTORY . '/assets/js/jquery.autogrowtextarea.min.js'), array('jquery'), '3.0', false);
             wp_enqueue_script('autogrowtextarea-js');
-            wp_register_style('wpdiscuz-dynamic-css', admin_url('admin-ajax.php') . '?action=dynamicCss', null, get_option(WpdiscuzCore::OPTION_SLUG_VERSION));
-            wp_enqueue_style('wpdiscuz-dynamic-css');
             $wpdiscuz_js_options = $this->optionsSerialized->getOptionsForJs();
             $wpdiscuz_js_options['wc_post_id'] = $post->ID;
             $wpdiscuz_js_options['loadLastCommentId'] = $this->dbManager->getLastCommentId($post->ID);
@@ -824,11 +855,6 @@ class WpdiscuzCore implements WpDiscuzConstants {
             'echo' => false,
             'isSingle' => false
         );
-    }
-
-    public function dynamicCss() {
-        include __DIR__ . '/includes/dynamic.css.php';
-        exit();
     }
 
 }

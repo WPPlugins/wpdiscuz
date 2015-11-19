@@ -69,6 +69,19 @@ if (!defined('ABSPATH')) {
             </tr>
             <tr valign="top">
                 <th scope="row">
+                    <?php _e('The number of words before breaking comment text and showing "Read more" link', 'wpdiscuz'); ?>
+                    <p style="font-size:13px; color:#999999; width:80%; padding-left:0px; margin-left:0px;">
+                    Set this option value 0, to turn off comment text breaking function.
+                    </p>
+                </th>
+                <td>
+                    <label for="commentWordsLimit">
+                        <input type="number" value="<?php echo isset($this->optionsSerialized->commentReadMoreLimit) ? $this->optionsSerialized->commentReadMoreLimit : 100; ?>" name="commentWordsLimit" id="commentWordsLimit" />
+                    </label><br/>
+                </td>
+            </tr>
+            <tr valign="top">
+                <th scope="row">
                     <label for="wc_comment_text_size"><?php _e('Comment text size in pixels', 'wpdiscuz'); ?></label>
                 </th>
                 <td>
@@ -89,7 +102,7 @@ if (!defined('ABSPATH')) {
                 <td>
                     <select id="wc_comment_editable_time" name="wc_comment_editable_time">
                         <?php $wc_comment_editable_time = isset($this->optionsSerialized->commentEditableTime) ? $this->optionsSerialized->commentEditableTime : 0; ?>
-                        <option value="0" <?php selected($wc_comment_editable_time, '0'); ?>><?php _e('Not Allow', 'wpdiscuz'); ?></option>
+                        <option value="0" <?php selected($wc_comment_editable_time, '0'); ?>><?php _e('Do not allow', 'wpdiscuz'); ?></option>
                         <option value="900" <?php selected($wc_comment_editable_time, '900'); ?>>15 <?php _e('Minutes', 'wpdiscuz'); ?></option>
                         <option value="1800" <?php selected($wc_comment_editable_time, '1800'); ?>>30 <?php _e('Minutes', 'wpdiscuz'); ?></option>
                         <option value="3600" <?php selected($wc_comment_editable_time, '3600'); ?>>1 <?php _e('Hour', 'wpdiscuz'); ?></option>

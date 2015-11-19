@@ -339,7 +339,7 @@ class WpdiscuzOptionsSerialized {
      * Type - Input
      * Available Values - Integer (comment text min length)
      * Description - Define comment text min length
-     * Default Value - 1 characters
+     * Default Value - 1 character
      */
     public $commentTextMinLength;
 
@@ -350,6 +350,15 @@ class WpdiscuzOptionsSerialized {
      * Default Value - Unlimit
      */
     public $commentTextMaxLength;
+    
+    
+    /**
+     * Type - Input
+     * Available Values - Integer (after the limit has been reached show read more link)
+     * Description - Define words max count for read more link
+     * Default Value - 100 words
+     */
+    public $commentReadMoreLimit;
 
     /**
      * Type - Checkbox
@@ -431,6 +440,7 @@ class WpdiscuzOptionsSerialized {
         $this->disableMemberConfirm = isset($options['wc_disable_member_confirm']) ? $options['wc_disable_member_confirm'] : 1;
         $this->commentTextMinLength = isset($options['wc_comment_text_min_length']) ? $options['wc_comment_text_min_length'] : 1;
         $this->commentTextMaxLength = isset($options['wc_comment_text_max_length']) ? $options['wc_comment_text_max_length'] : '';
+        $this->commentReadMoreLimit = isset($options['commentWordsLimit']) ? $options['commentWordsLimit'] : 100;
         $this->showHideCommentLink = isset($options['showHideCommentLink']) ? $options['showHideCommentLink'] : 0;
     }
 
@@ -536,6 +546,7 @@ class WpdiscuzOptionsSerialized {
             'wc_comment_edit_cancel_button' => __('Cancel', 'wpdiscuz'),
             'wc_msg_comment_text_min_length' => __('Comment text is too short (minimum %d% characters)', 'wpdiscuz'),
             'wc_msg_comment_text_max_length' => __('Comment text is too long (maximum %d% characters allowed)', 'wpdiscuz'),
+            'wc_read_more' => __('Read more &raquo;', 'wpdiscuz'),
             'wc_msg_required_fields' => __('Please fill out required fields', 'wpdiscuz'),
             'wc_connect_with' => __('Connect with', 'wpdiscuz'),
             'wc_subscribed_to' => __('You\'re subscribed to', 'wpdiscuz'),
@@ -586,6 +597,7 @@ class WpdiscuzOptionsSerialized {
             'wc_disable_member_confirm' => $this->disableMemberConfirm,
             'wc_comment_text_min_length' => $this->commentTextMinLength,
             'wc_comment_text_max_length' => $this->commentTextMaxLength,
+            'commentWordsLimit' => $this->commentReadMoreLimit,
             'showHideCommentLink' => $this->showHideCommentLink,
         );
         return $options;
@@ -641,6 +653,7 @@ class WpdiscuzOptionsSerialized {
             'wc_disable_member_confirm' => '1',
             'wc_comment_text_min_length' => '1',
             'wc_comment_text_max_length' => '',
+            'commentWordsLimit' => '100',
             'showHideCommentLink' => '0'
         );
         add_option(WpdiscuzCore::OPTION_SLUG_OPTIONS, serialize($options));

@@ -25,6 +25,7 @@ jQuery(document).ready(function ($) {
 
     addTooltipster();
     loginButtonsClone();
+    displayShowHideReplies();
     if (commentsVoteOrder) {
         $('.wpdiscuz-vote-sort-up').addClass('wpdiscuz-sort-button-active');
         wpdiscuzCommentOrderBy = 'meta_value_num';
@@ -176,7 +177,7 @@ jQuery(document).ready(function ($) {
                         addCookie(wcForm, obj);
                         wcForm.get(0).reset();
                         setCookieInForm();
-
+                        displayShowHideReplies();
                     } else {
                         message = wpdiscuz_ajax_obj.wpdiscuz_options[messageKey];
                         wpdiscuzSetCommentMsg(wcForm, messageKey, message, true);
@@ -259,13 +260,14 @@ jQuery(document).ready(function ($) {
         var commentID = getCommentID(uniqueID);
         var editButton = $(this);
         var data = 'commentId=' + commentID;
+        wcCommentTextBeforeEditing = $('#wc-comm-' + uniqueID + ' .wc-comment-text').html();
         getAjaxObject('editComment', data).done(function (response) {
             try {
                 var obj = $.parseJSON(response);
                 var message = '';
                 var messageKey = obj.code;
                 if (parseInt(messageKey) >= 0) {
-                    wcCommentTextBeforeEditing = obj.message;
+//                    wcCommentTextBeforeEditing = obj.message;
                     var editableTextarea = '<textarea required="required" name="wc_comment" class="wc_comment wc_field_input wc_edit_comment" id="wc_edit_comment-' + uniqueID + '" style="min-height: 2em;">' + obj.message + '</textarea>';
                     $('#wc-comm-' + uniqueID + ' > .wc-comment-right .wc-comment-text').replaceWith(editableTextarea);
                     document.getElementById('wc_edit_comment-' + uniqueID).focus();
@@ -367,6 +369,7 @@ jQuery(document).ready(function ($) {
                 $('.wpdiscuz_single').remove();
                 isRun = false;
                 wpdiscuzHasMoreComments = obj.is_show_load_more;
+                displayShowHideReplies();
             } catch (e) {
                 console.log(e);
             }
@@ -547,6 +550,7 @@ jQuery(document).ready(function ($) {
                 commentObject = message[i];
                 addCommentToTree(commentObject.comment_parent, commentObject.comment_html);
             }
+            displayShowHideReplies();
         }
     }
 
@@ -578,6 +582,27 @@ jQuery(document).ready(function ($) {
         });
     });
 //============================== LIVE UPDATE ============================== // 
+//============================== READ MORE ============================== // 
+    $(document).delegate('.wpdiscuz-readmore', 'click', function () {
+        var clickedBtn = $(this);
+        var uniqueId = getUniqueID($(clickedBtn));
+        var commentId = getCommentID(uniqueId);
+        var data = 'commentId=' + commentId;
+        getAjaxObject('readMore', data).done(function (response) {
+            try {
+                var obj = $.parseJSON(response);
+                if (obj.code) {
+                    clickedBtn.after(' ' + obj.message);
+                    $('.wpdiscuz-hellip').remove();
+                    clickedBtn.remove();
+                }
+            } catch (e) {
+                console.log(e);
+            }
+            $('.wpdiscuz-loading-bar').hide();
+        });
+    });
+//============================== READ MORE ============================== // 
 //============================== FUNCTIONS ============================== //
 
     function wpdiscuzSetCommentMsg(field, messageKey, message, isFormError) {
@@ -711,6 +736,14 @@ jQuery(document).ready(function ($) {
         } else if ($('.wc_social_plugin_wrapper .oneall_social_login_providers').length) {
             $('.wc_social_plugin_wrapper .oneall_social_login .oneall_social_login_providers').clone().prependTo('#wpdiscuz_hidden_secondary_form > .wc-form-wrapper >  .wc-secondary-forms-social-content');
         }
+    }
+
+    function displayShowHideReplies() {
+        $('#wcThreadWrapper .wc-comment').each(function (i) {
+            if ($('> .wc-reply', this).length) {
+                $('> .wc-comment-right .wc-comment-footer .wc-toggle', this).removeClass('wpdiscuz-hidden');
+            }
+        });
     }
 
     /**

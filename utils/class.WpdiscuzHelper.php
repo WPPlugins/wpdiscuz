@@ -40,6 +40,7 @@ class WpdiscuzHelper {
         'cite' => array(),
         'strike' => array(),
         'del' => array('datetime' => array()),
+        'span' => array('id' => array(), 'class' => array(), 'title' => array())
     );
     public $captchaDir;
     public $captchaString;
@@ -81,7 +82,6 @@ class WpdiscuzHelper {
             $this->optionsSerialized->phrases['wc_second_text']['datetime'][1]
         );
         $diffs = array();
-//        exit('ddddd');
 // Loop thru all intervals
         foreach ($intervals as $interval) {
 // Create temp time from time1 and interval
@@ -277,6 +277,25 @@ class WpdiscuzHelper {
     public function isCommentEditable($comment) {
         $wc_editable_comment_time = isset($this->optionsSerialized->commentEditableTime) ? $this->optionsSerialized->commentEditableTime : 0;
         return $wc_editable_comment_time && ((time() - strtotime($comment->comment_date_gmt)) < intval($wc_editable_comment_time));
+    }
+
+    /**
+     * checks if the current comment content is in min/max range defined in options
+     */
+    public function isContentInRange($commentContent) {
+        $commentMinLength = intval($this->optionsSerialized->commentTextMinLength);
+        $commentMaxLength = intval($this->optionsSerialized->commentTextMaxLength);
+        $commentContent = trim(strip_tags($commentContent));
+        $contentLength = function_exists('mb_strlen') ? mb_strlen($commentContent) : strlen($commentContent);
+        return ($commentMinLength && $contentLength > $commentMinLength) && ($commentMaxLength == 0 || $contentLength < $commentMaxLength);
+    }
+
+    public function getCommentExcerpt($commentContent) {
+        if (count($commentWordsLimit = explode(' ', $commentContent)) > $this->optionsSerialized->commentReadMoreLimit) {
+            array_splice($commentWordsLimit, $this->optionsSerialized->commentReadMoreLimit);
+            $commentContent = implode(' ', $commentWordsLimit) . '<span id="wpdiscuz-readmore"><span class="wpdiscuz-hellip">&hellip;&nbsp;</span><span class="wpdiscuz-readmore" title="' . $this->optionsSerialized->phrases['wc_read_more'] . '">' . $this->optionsSerialized->phrases['wc_read_more'] . '</span></span>';
+        }
+        return $commentContent;
     }
 
     /**
@@ -512,31 +531,32 @@ class WpdiscuzHelper {
                 $this->captchaString = $randomString;
                 $filesPath = plugin_dir_path(__FILE__) . WPD_DS . 'captcha' . WPD_DS;
                 $im = @imagecreatefrompng($filesPath . 'captcha_bg_easy.png');
-                $fontPath = $filesPath . 'consolai.ttf';
+                if ($im !== false) {
+                    $fontPath = $filesPath . 'consolai.ttf';
+                    $size = 16;
+                    $angle = 0;
+                    $x = 5;
+                    $y = 20;
+                    for ($i = 0; $i < strlen($randomString); $i++) {
+                        $color = imagecolorallocate($im, rand(0, 255), 0, rand(0, 255));
+                        $letter = substr($randomString, $i, 1);
+                        imagettftext($im, $size, $angle, $x, $y, $color, $fontPath, $letter);
+                        $x += 13;
+                    }
 
-                $size = 16;
-                $angle = 0;
-                $x = 5;
-                $y = 20;
-                for ($i = 0; $i < strlen($randomString); $i++) {
-                    $color = imagecolorallocate($im, rand(0, 255), 0, rand(0, 255));
-                    $letter = substr($randomString, $i, 1);
-                    imagettftext($im, $size, $angle, $x, $y, $color, $fontPath, $letter);
-                    $x += 13;
+                    for ($i = 0; $i < 5; $i++) {
+                        $color = imagecolorallocate($im, rand(0, 255), rand(0, 200), rand(0, 255));
+                        imageline($im, rand(0, 20), rand(1, 50), rand(150, 180), rand(1, 50), $color);
+                    }
+                    $fileName = $prefix . '-' . $t . '.png';
+                    $filePath = $this->captchaDir . WPD_DS . $fileName;
+                    imagepng($im, $filePath, 0);
+                    imagedestroy($im);
+                    @chmod($filePath, 0444);
+                    $key = $this->createAnswer($prefix, $t);
+                    $captchaData['captcha'] = $fileName;
+                    $captchaData['key'] = $prefix . $key;
                 }
-
-                for ($i = 0; $i < 5; $i++) {
-                    $color = imagecolorallocate($im, rand(0, 255), rand(0, 200), rand(0, 255));
-                    imageline($im, rand(0, 20), rand(1, 50), rand(150, 180), rand(1, 50), $color);
-                }
-                $fileName = $prefix . '-' . $t . '.png';
-                $filePath = $this->captchaDir . WPD_DS . $fileName;
-                imagepng($im, $filePath, 0);
-                imagedestroy($im);
-                @chmod($filePath, 0444);
-                $key = $this->createAnswer($prefix, $t);
-                $captchaData['captcha'] = $fileName;
-                $captchaData['key'] = $prefix . $key;
                 return $captchaData;
             }
 
@@ -588,22 +608,22 @@ class WpdiscuzHelper {
 
             public function removeOldFiles() {
                 $files = scandir($this->captchaDir);
-				if ($files && is_array($files)) {
-					foreach ($files as $file) {
-						if ($file != '.' && $file != '..' && $file != '.htaccess') {
-							$fileName = $this->captchaDir . WPD_DS . $file;
-							$fData = stat($fileName);
-							if (is_file($fileName) && $fData) {
-								$expired = $fData['mtime'] + (60 * 60 + 1000);
-								if ($expired < time() && @chmod($fileName, 0777)) {
-									if (!unlink($fileName)) {
-										@chmod($fileName, 0440);
-									}
-								}
-							}
-						}
-					}
-				}
+                if ($files && is_array($files)) {
+                    foreach ($files as $file) {
+                        if ($file != '.' && $file != '..' && $file != '.htaccess') {
+                            $fileName = $this->captchaDir . WPD_DS . $file;
+                            $fData = stat($fileName);
+                            if (is_file($fileName) && $fData) {
+                                $expired = $fData['mtime'] + (60 * 60 + 1000);
+                                if ($expired < time() && @chmod($fileName, 0777)) {
+                                    if (!unlink($fileName)) {
+                                        @chmod($fileName, 0440);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
             public function createTempDir() {

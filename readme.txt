@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, Lazy load, Lazy load comments, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
 Requires at least: 4.1
 Tested up to: 4.3.1
-Stable tag: 3.0.6
+Stable tag: 3.0.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,7 @@ wpDiscuz 3.0 and all future 3.x versions have been named as Supercharged. It's s
 * | Users can edit their comments (time-frame can be limited by admin)
 * | Automatic URLs to link conversion in comment texts
 * | Automatic image source URLs to image (HTML) conversion in comment texts
+* | Long comment text breaking function ("Read more" button)
 * | Multiple line-breaks (limited by Wordpress comment filter)
 * | Comment author notification options with special checkboxes on comment form
 * | Subscription activation via additional "Confirm Subscription" email
@@ -139,6 +140,20 @@ wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
 
 == Changelog ==
 
+= 3.0.7 =
+
+* Added: Long comment text breaking function with "Read more" link
+* Added: Option to set maximum number of comment text words before breaking.
+* Added: Turkish (tr_TR) translation, thanks to Enes Emen
+* Optimized: some core functions and reduced database requests (SQL queries)
+* Аaccelerated: new and faster function to recursively get comments (1.5s faster for 100 comments)
+* Fixed Bug: problems related to comment edit/save functions 
+
+IMPORTANT: 
+
+- If you have JatPack installed please deactivate JatPack comments, it affects wpDIscuz
+- If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
+
 = 3.0.6 =
 
 Please update to 3.0.6, there was some incomplete aspects in 3.0.5
@@ -154,9 +169,6 @@ Also, in 3.0.6 fixed wpdiscuz_after_label hooking script
 * Added: More secure CAPTCHA, two level protection (image and key validation)
 * Added: Option to set "Most Voted" sorting type by default
 * Added: Polish (pl_PL) translation, thanks to Radosław Rak
-
-IMPORTANT: If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
-
 
 = 3.0.4 =
 
