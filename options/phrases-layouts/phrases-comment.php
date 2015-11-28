@@ -1,4 +1,4 @@
-<?php 
+<?php
 if (!defined('ABSPATH')) {
     exit();
 }
@@ -107,46 +107,32 @@ if (!defined('ABSPATH')) {
                     </label>
                 </td>
             </tr>
-            <tr valign="top">
-                <th scope="row">
-                    <?php _e('Title For Guests', 'wpdiscuz'); ?>
-                </th>
-                <td colspan="3">                                
-                    <label for="wc_user_title_guest_text">
-                        <input type="text" value="<?php echo $this->optionsSerialized->phrases['wc_user_title_guest_text']; ?>" name="wc_user_title_guest_text" id="wc_user_title_guest_text" />
-                    </label>
-                </td>
-            </tr>
-            <tr valign="top">
-                <th scope="row">
-                    <?php _e('Title For Members', 'wpdiscuz'); ?>
-                </th>
-                <td colspan="3">                                
-                    <label for="wc_user_title_member_text">
-                        <input type="text" value="<?php echo $this->optionsSerialized->phrases['wc_user_title_member_text']; ?>" name="wc_user_title_member_text" id="wc_user_title_member_text" />
-                    </label>
-                </td>
-            </tr>
-            <tr valign="top">
-                <th scope="row">
-                    <?php _e('Title For Authors', 'wpdiscuz'); ?>
-                </th>
-                <td colspan="3">                                
-                    <label for="wc_user_title_author_text">
-                        <input type="text" value="<?php echo $this->optionsSerialized->phrases['wc_user_title_author_text']; ?>" name="wc_user_title_author_text" id="wc_user_title_author_text" />
-                    </label>
-                </td>
-            </tr>
-            <tr valign="top">
-                <th scope="row">
-                    <?php _e('Title For Admins', 'wpdiscuz'); ?>
-                </th>
-                <td colspan="3">                                
-                    <label for="wc_user_title_admin_text">
-                        <input type="text" value="<?php echo $this->optionsSerialized->phrases['wc_user_title_admin_text']; ?>" name="wc_user_title_admin_text" id="wc_user_title_admin_text" />
-                    </label>
-                </td>
-            </tr>
+            <?php
+            $roles = $this->optionsSerialized->blogRoles;
+            foreach ($roles as $roleName => $color) {
+                $phraseRoleLabel = ucfirst(str_replace('_', ' ', $roleName));
+
+                if ($roleName == 'administrator') {
+                    $roleTitle = isset($this->optionsSerialized->phrases['wc_blog_role_' . $roleName]) ? $this->optionsSerialized->phrases['wc_blog_role_' . $roleName] : __('Admin', 'wpdiscuz');
+                } elseif ($roleName == 'post_author') {
+                    $roleTitle = isset($this->optionsSerialized->phrases['wc_blog_role_' . $roleName]) ? $this->optionsSerialized->phrases['wc_blog_role_' . $roleName] : __('Author', 'wpdiscuz');
+                } elseif ($roleName == 'editor') {
+                    $roleTitle = isset($this->optionsSerialized->phrases['wc_blog_role_' . $roleName]) ? $this->optionsSerialized->phrases['wc_blog_role_' . $roleName] : ucfirst(str_replace('_', ' ', $roleName));
+                } elseif ($roleName == 'guest') {
+                    $roleTitle = isset($this->optionsSerialized->phrases['wc_blog_role_' . $roleName]) ? $this->optionsSerialized->phrases['wc_blog_role_' . $roleName] : __('Guest', 'wpdiscuz');
+                } else {
+                    $roleTitle = isset($this->optionsSerialized->phrases['wc_blog_role_' . $roleName]) ? $this->optionsSerialized->phrases['wc_blog_role_' . $roleName] : __('Member', 'wpdiscuz');
+                }
+                ?>
+                <tr valign="top">
+                    <th scope="row"><?php echo $phraseRoleLabel; ?></th>
+                    <td>                        
+                        <input type="text" value="<?php echo isset($this->optionsSerialized->phrases['wc_blog_role_' . $roleName]) ? $this->optionsSerialized->phrases['wc_blog_role_' . $roleName] : $roleTitle; ?>" id="wc_blog_role_<?php echo $roleName; ?>" name="wc_blog_role_<?php echo $roleName; ?>"/>
+                    </td>
+                </tr>
+                <?php
+            }
+            ?>
             <tr valign="top">
                 <th scope="row">
                     <?php _e('Vote Up', 'wpdiscuz'); ?>

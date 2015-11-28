@@ -249,10 +249,10 @@ class WpdiscuzDBManager {
     public function getPostVotedCommentIds($args) {
         $commentParent = $args['is_threaded'] ? 'AND `c`.`comment_parent` = 0' : '';
         if ($args['limit']) {
-            $sqlPostVotedCommentIds = $this->db->prepare("SELECT `c`.`comment_ID` FROM `" . $this->dbprefix . "comments` AS `c` INNER JOIN `" . $this->dbprefix . "commentmeta` AS `cm` ON `c`.`comment_ID` = `cm`.`comment_id` WHERE `cm`.`meta_key` = 'wpdiscuz_votes' AND `c`.`comment_post_ID` = %d AND `c`.`comment_approved` = 1 $commentParent ORDER BY (`cm`.`meta_value` + 0) desc, `c`.`comment_date_gmt` {$args['date_order']} LIMIT %d OFFSET %d", $args['post_id'], $args['limit'], $args['offset']);
+            $sqlPostVotedCommentIds = $this->db->prepare("SELECT `c`.`comment_ID` FROM `" . $this->dbprefix . "comments` AS `c` INNER JOIN `" . $this->dbprefix . "commentmeta` AS `cm` ON `c`.`comment_ID` = `cm`.`comment_id` WHERE `cm`.`meta_key` = 'wpdiscuz_votes' AND `c`.`comment_post_ID` = %d AND `c`.`comment_approved` = 1 $commentParent ORDER BY (`cm`.`meta_value`+0) desc, `c`.`comment_date_gmt` {$args['date_order']} LIMIT %d OFFSET %d", $args['post_id'], $args['limit'], $args['offset']);
         } else {
             $allParentCounts = count($this->getAllParentCommentCount($args['post_id'], $args['is_threaded']));
-            $sqlPostVotedCommentIds = $this->db->prepare("SELECT `c`.`comment_ID` FROM `" . $this->dbprefix . "comments` AS `c` INNER JOIN `" . $this->dbprefix . "commentmeta` AS `cm` ON `c`.`comment_ID` = `cm`.`comment_id` WHERE `cm`.`meta_key` = 'wpdiscuz_votes' AND `c`.`comment_post_ID` = %d AND `c`.`comment_approved` = 1 $commentParent ORDER BY (`cm`.`meta_value` + 0) desc, `c`.`comment_date_gmt` {$args['date_order']} LIMIT %d OFFSET %d", $args['post_id'], $allParentCounts, $args['viewed_comment_count']);
+            $sqlPostVotedCommentIds = $this->db->prepare("SELECT `c`.`comment_ID` FROM `" . $this->dbprefix . "comments` AS `c` INNER JOIN `" . $this->dbprefix . "commentmeta` AS `cm` ON `c`.`comment_ID` = `cm`.`comment_id` WHERE `cm`.`meta_key` = 'wpdiscuz_votes' AND `c`.`comment_post_ID` = %d AND `c`.`comment_approved` = 1 $commentParent ORDER BY (`cm`.`meta_value`+0) desc, `c`.`comment_date_gmt` {$args['date_order']} LIMIT %d OFFSET %d", $args['post_id'], $allParentCounts, $args['viewed_comment_count']);
         }
         $postVotedCommentIds = $this->db->get_results($sqlPostVotedCommentIds, ARRAY_N);
         return $this->matrixToArray($postVotedCommentIds);
@@ -329,6 +329,17 @@ class WpdiscuzDBManager {
     public function getCommentMeta($commentId, $metaKey) {
         $sql_meta = $this->db->prepare("SELECT `comment_id`,`meta_value` FROM `" . $this->dbprefix . "commentmeta` WHERE  `comment_id` = %d AND `meta_key` = %s", $commentId, $metaKey);
         return $this->db->get_row($sql_meta);
+    }
+
+    public function addTrees($trees) {
+        $sql = "INSERT INTO `" . $this->dbprefix . "commentmeta`VALUES";
+        foreach ($trees as $tKey => $tVal) {
+            $tree = implode(',', $tVal);
+            $tree .= $tree ? ',' : '';
+            $sql .= "(NULL, $tKey, '" . WpdiscuzCore::META_KEY_CHILDREN . "', '" . $tree . "'),";
+        }
+        $sql = trim($sql, ',');
+        $this->db->query($sql);
     }
 
     public function checkVoteData($postId) {
@@ -450,12 +461,34 @@ class WpdiscuzDBManager {
         $this->db->query($sql_alter);
     }
 
-    private function matrixToArray($comments_id) {
+    private function matrixToArray($commentIds) {
         $ids = array();
-        foreach ($comments_id as $comment) {
+        foreach ($commentIds as $comment) {
             $ids[] = $comment[0];
         }
         return $ids;
+    }
+
+    /**
+     * return users id who have published posts
+     */
+    public function getPostsAuthors() {
+        $sql = "SELECT `post_author` FROM `" . $this->dbprefix . "posts` WHERE `post_type` = 'post' AND `post_status` IN ('publish', 'private') GROUP BY `post_author`;";
+        $postsAuthors = $this->db->get_results($sql, ARRAY_N);
+        return $this->matrixToArray($postsAuthors);
+    }
+
+    public function getOptimizedCommetnIds($postId) {
+        $sql = $this->db->prepare("SELECT `cm`.`comment_id` FROM `" . $this->dbprefix . "commentmeta` AS `cm` INNER JOIN `" . $this->dbprefix . "comments` AS `c` ON `c`.`comment_ID` = `cm`.`comment_id` WHERE `c`.`comment_post_ID` = %d AND `c`.`comment_approved` = 1 AND `cm`.`meta_key` = '" . WpdiscuzCore::META_KEY_CHILDREN . "';", $postId);
+        $commentIds = $this->db->get_results($sql, ARRAY_N);
+        return $this->matrixToArray($commentIds);
+    }
+
+    public function getIdsInMeta($commentIds) {
+        $this->db->query("SET SESSION group_concat_max_len = 1000000;");
+        $sql = "SELECT GROUP_CONCAT(TRIM(BOTH ',' FROM `meta_value`)) FROM `" . $this->dbprefix . "commentmeta` WHERE `meta_key` = '" . WpdiscuzCore::META_KEY_CHILDREN . "' AND comment_id IN ($commentIds)";
+        $comments = $this->db->get_results($sql, ARRAY_N);
+        return $this->matrixToArray($comments);
     }
 
 }

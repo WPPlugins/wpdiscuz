@@ -51,7 +51,9 @@ jQuery(document).ready(function ($) {
     });
 
     $(document).delegate('textarea.wc_comment', 'focus', function () {
-        $(this).autoGrow();
+        if (!($(this).next('.autogrow-textarea-mirror').length)) {
+            $(this).autoGrow();
+        }
         var parent = $(this).parents('.wc-form-wrapper');
         $('.wc-form-footer', parent).slideDown(700);
     });
@@ -79,11 +81,11 @@ jQuery(document).ready(function ($) {
 
     $(document).delegate('.wc-new-loaded-comment', 'mouseenter', function () {
         if ($(this).hasClass('wc-reply')) {
-            $('>.wc-comment-right', $(this)).animate({
+            $('>.wc-comment-right', this).animate({
                 backgroundColor: wpdiscuz_ajax_obj.wpdiscuz_options.wc_reply_bg_color
             }, 1500);
         } else {
-            $('>.wc-comment-right', $(this)).animate({
+            $('>.wc-comment-right', this).animate({
                 backgroundColor: wpdiscuz_ajax_obj.wpdiscuz_options.wc_comment_bg_color
             }, 1500);
         }
@@ -141,7 +143,7 @@ jQuery(document).ready(function ($) {
         }
 
         if (wpdiscuzValidator.checkAll(wcForm)) {
-            var data = wcForm.serialize() + '&wc_comment_depth=' + depth + '&comment_post_ID=' + wpdiscuzPostId;
+            var data = wcForm.serialize() + '&wc_comment_depth=' + depth;
             if (isShowCaptchaForGuests || isShowCaptchaForMembers) {
                 var image = $('.wc_captcha_img', wcForm);
                 var src = image.attr('src');
@@ -178,6 +180,7 @@ jQuery(document).ready(function ($) {
                         wcForm.get(0).reset();
                         setCookieInForm();
                         displayShowHideReplies();
+                        $('.wc_comment', wcForm).css('height', '45.6px');
                     } else {
                         message = wpdiscuz_ajax_obj.wpdiscuz_options[messageKey];
                         wpdiscuzSetCommentMsg(wcForm, messageKey, message, true);
@@ -199,7 +202,7 @@ jQuery(document).ready(function ($) {
 
     function notifySubscribers(obj) {
         if (!obj.held_moderate) {
-            var data = 'post_id=' + wpdiscuzPostId + '&comment_id=' + obj.new_comment_id + '&email=' + obj.user_email + '&isParent=' + obj.is_main;
+            var data = 'comment_id=' + obj.new_comment_id + '&email=' + obj.user_email + '&isParent=' + obj.is_main;
             var ajaxObject = getAjaxObject('checkNotificationType', data);
             ajaxObject.done(function (response) {
                 try {
@@ -360,7 +363,7 @@ jQuery(document).ready(function ($) {
         } else {
             data = 'orderBy=' + wpdiscuzCommentOrderBy + '&order=' + wpdiscuzCommentOrder + '&lastParentId=' + getLastParentID();
         }
-        data += '&postId=' + wpdiscuzPostId + '&loadAllCommnts=' + commentListLoadType;
+        data += '&loadAllCommnts=' + commentListLoadType;
         getAjaxObject('loadMoreComments', data).done(function (response) {
             try {
                 var obj = $.parseJSON(response);
@@ -433,7 +436,7 @@ jQuery(document).ready(function ($) {
                 wpdiscuzCommentOrderBy = 'comment_date_gmt';
                 wpdiscuzCommentOrder = $(this).hasClass('wpdiscuz-date-sort-desc') ? 'desc' : 'asc';
             }
-            var data = 'postId=' + wpdiscuzPostId + '&orderBy=' + wpdiscuzCommentOrderBy + '&order=' + wpdiscuzCommentOrder;
+            var data = 'orderBy=' + wpdiscuzCommentOrderBy + '&order=' + wpdiscuzCommentOrder;
             var messageKey = '';
             var message = '';
             getAjaxObject('wpdiscuzSorting', data).done(function (response) {
@@ -503,7 +506,7 @@ jQuery(document).ready(function ($) {
     function liveUpdate() {
         var visibleCommentIds = getVisibleCommentIds();
         var email = ($.cookie('wc_author_email') != undefined && $.cookie('wc_author_email') != '') ? $.cookie('wc_author_email') : '';
-        var data = 'postId=' + wpdiscuzPostId + '&loadLastCommentId=' + loadLastCommentId + "&visibleCommentIds=" + visibleCommentIds + '&email=' + email;
+        var data = 'loadLastCommentId=' + loadLastCommentId + "&visibleCommentIds=" + visibleCommentIds + '&email=' + email;
         var ajaxObject = getAjaxObject('liveUpdate', data);
         ajaxObject.done(function (response) {
             try {
@@ -558,9 +561,9 @@ jQuery(document).ready(function ($) {
         var data;
         var clickedButton = $(this);
         if (clickedButton.hasClass('wc_new_comment')) {
-            data = wpdiscuzCommentArray.join();
+            data = 'newCommentIds=' + wpdiscuzCommentArray.join();
         } else {
-            data = wpdiscuzReplyArray.join();
+            data = 'newCommentIds=' + wpdiscuzReplyArray.join();
         }
 
         getAjaxObject('updateOnClick', data).done(function (response) {
@@ -584,17 +587,15 @@ jQuery(document).ready(function ($) {
 //============================== LIVE UPDATE ============================== // 
 //============================== READ MORE ============================== // 
     $(document).delegate('.wpdiscuz-readmore', 'click', function () {
-        var clickedBtn = $(this);
-        var uniqueId = getUniqueID($(clickedBtn));
+        var uniqueId = getUniqueID($(this));
         var commentId = getCommentID(uniqueId);
         var data = 'commentId=' + commentId;
         getAjaxObject('readMore', data).done(function (response) {
             try {
                 var obj = $.parseJSON(response);
                 if (obj.code) {
-                    clickedBtn.after(' ' + obj.message);
-                    $('.wpdiscuz-hellip').remove();
-                    clickedBtn.remove();
+                    $('#wpdiscuz-readmore-' + uniqueId).after(' ' + obj.message);
+                    $('#wpdiscuz-readmore-' + uniqueId).remove();
                 }
             } catch (e) {
                 console.log(e);
@@ -755,6 +756,7 @@ jQuery(document).ready(function ($) {
         if (action !== 'liveUpdate' && action !== 'generateCaptcha') {
             $('.wpdiscuz-loading-bar').show();
         }
+        data += '&postId=' + wpdiscuzPostId;
         return $.ajax({
             type: 'POST',
             url: wpdiscuz_ajax_obj.url,

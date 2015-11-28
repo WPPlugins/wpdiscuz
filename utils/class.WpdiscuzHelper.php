@@ -17,7 +17,6 @@ class WpdiscuzHelper {
     public static $seconds = 'wc_second_text_plural';
     private $optionsSerialized;
     private $dbManager;
-    public $wcFormAvatar;
     public $wc_allowed_tags = array(
         'br' => array(),
         'a' => array('href' => array(), 'title' => array(), 'target' => array(), 'rel' => array(), 'download' => array(), 'hreflang' => array(), 'media' => array(), 'type' => array()),
@@ -42,13 +41,15 @@ class WpdiscuzHelper {
         'del' => array('datetime' => array()),
         'span' => array('id' => array(), 'class' => array(), 'title' => array())
     );
-    public $captchaDir;
-    public $captchaString;
+    private $captchaDir;
+    private $captchaString;
+    private $captchaFonth;
 
     function __construct($wpdiscuzOptionsSerialized, $dbManager) {
         $this->optionsSerialized = $wpdiscuzOptionsSerialized;
         $this->dbManager = $dbManager;
         $this->captchaDir = DIR_PATH . WPD_DS . 'utils' . WPD_DS . 'temp';
+        $this->captchaFonth = DIR_PATH . WPD_DS . 'captcha' . WPD_DS . 'consolai.ttf';
     }
 
 // Set timezone
@@ -123,22 +124,6 @@ class WpdiscuzHelper {
 // Return string with times
         $ago = ($times) ? $this->optionsSerialized->phrases['wc_ago_text'] : $this->optionsSerialized->phrases['wc_right_now_text'];
         return implode(" ", $times) . ' ' . $ago;
-    }
-
-    /**
-     * get comment author avatar if exists otherwise default avatar
-     */
-    public function getCommentAuthorAvatar($comment = null, $current_user = null) {
-        if (function_exists('the_champ_init') && get_user_meta($current_user->ID, 'thechamp_avatar') && is_null($comment)) {
-            $comment = (object) array('user_id' => $current_user->ID, 'comment_author_email' => $current_user->user_email, 'comment_type' => '');
-        } elseif (!$comment) {
-            $comment = $current_user->user_email;
-        }
-        $comm_auth_avatar = get_avatar($comment, 48);
-        if (!$this->wcFormAvatar) {
-            $this->wcFormAvatar = $comm_auth_avatar;
-        }
-        return $comm_auth_avatar;
     }
 
     public static function initPhraseKeyValue($phrase) {
@@ -290,11 +275,9 @@ class WpdiscuzHelper {
         return ($commentMinLength && $contentLength > $commentMinLength) && ($commentMaxLength == 0 || $contentLength < $commentMaxLength);
     }
 
-    public function getCommentExcerpt($commentContent) {
-        if (count($commentWordsLimit = explode(' ', $commentContent)) > $this->optionsSerialized->commentReadMoreLimit) {
-            array_splice($commentWordsLimit, $this->optionsSerialized->commentReadMoreLimit);
-            $commentContent = implode(' ', $commentWordsLimit) . '<span id="wpdiscuz-readmore"><span class="wpdiscuz-hellip">&hellip;&nbsp;</span><span class="wpdiscuz-readmore" title="' . $this->optionsSerialized->phrases['wc_read_more'] . '">' . $this->optionsSerialized->phrases['wc_read_more'] . '</span></span>';
-        }
+    public function getCommentExcerpt($commentWordsLimit, $commentContent, $uniqueId) {
+        array_splice($commentWordsLimit, $this->optionsSerialized->commentReadMoreLimit);
+        $commentContent = implode(' ', $commentWordsLimit) . '<span id="wpdiscuz-readmore-' . $uniqueId . '"><span class="wpdiscuz-hellip">&hellip;&nbsp;</span><span class="wpdiscuz-readmore" title="' . $this->optionsSerialized->phrases['wc_read_more'] . '">' . $this->optionsSerialized->phrases['wc_read_more'] . '</span></span>';
         return $commentContent;
     }
 
@@ -348,7 +331,7 @@ class WpdiscuzHelper {
 
                         <?php if ($this->optionsSerialized->wordpressShowAvatars) { ?>
                             <div class="wc-field-avatararea">
-                                <?php echo $this->getCommentAuthorAvatar(null, $current_user); ?>
+                                <?php echo get_avatar($current_user->ID, 48); ?>
                             </div>
                         <?php } ?>
                         <div class="wpdiscuz-item wc-field-textarea" <?php
@@ -374,7 +357,6 @@ class WpdiscuzHelper {
                         <?php } ?>
                         <div class="wc-form-submit">
                             <?php
-                            // generate captcha for secondary form on clone if img path not exists
                             if ($this->isShowCaptcha($current_user->ID)) {
                                 ?>
                                 <div class="wc-field-captcha wpdiscuz-item">
@@ -406,25 +388,30 @@ class WpdiscuzHelper {
                                     </div>
                                 <?php } ?>
                                 <?php if ($this->optionsSerialized->wordpressThreadComments || class_exists('Prompt_Comment_Form_Handling')) { ?>
-                                    <div class="wc_notification_checkboxes" style="display:block">
-                                        <?php
-                                        if (class_exists('Prompt_Comment_Form_Handling') && $this->optionsSerialized->usePostmaticForCommentNotification) {
-                                            ?>
-                                            <input id="wc_notification_new_comment-<?php echo $uniqueId; ?>" class="wc_notification_new_comment-<?php echo $uniqueId; ?>" value="post"  type="checkbox" name="wpdiscuz_notification_type"/> <label class="wc-label-comment-notify" for="wc_notification_new_comment-<?php echo $uniqueId; ?>"><?php _e('Participate in this discussion via email', 'wpdiscuz'); ?></label><br />
+                                    <?php
+                                    if ($this->optionsSerialized->showHideReplyCheckbox) {
+                                        $wpdiscuz_subscription_type = '';
+                                        if ($current_user->ID) {
+                                            $wpdiscuz_subscription_type = $this->dbManager->hasSubscription($post->ID, $current_user->user_email);
+                                        }
+                                    }
+                                    $isShowSubscribeWrapper = ($wpdiscuz_subscription_type == '' || $wpdiscuz_subscription_type == 'comment') ? true : false;
+                                    if ($isShowSubscribeWrapper) {
+                                        ?>
+                                        <div class="wc_notification_checkboxes" style="display:block">
                                             <?php
-                                        } elseif ($this->optionsSerialized->showHideReplyCheckbox) {
-                                            $wpdiscuz_subscription_type = '';
-                                            if ($current_user->ID) {
-                                                $wpdiscuz_subscription_type = $this->dbManager->hasSubscription($post->ID, $current_user->user_email);
-                                            }
-                                            if (!$wpdiscuz_subscription_type) {
+                                            if (class_exists('Prompt_Comment_Form_Handling') && $this->optionsSerialized->usePostmaticForCommentNotification) {
+                                                ?>
+                                                <input id="wc_notification_new_comment-<?php echo $uniqueId; ?>" class="wc_notification_new_comment-<?php echo $uniqueId; ?>" value="post"  type="checkbox" name="wpdiscuz_notification_type"/> <label class="wc-label-comment-notify" for="wc_notification_new_comment-<?php echo $uniqueId; ?>"><?php _e('Participate in this discussion via email', 'wpdiscuz'); ?></label><br />
+                                                <?php
+                                            } else {
                                                 ?>
                                                 <input id="wc_notification_new_comment-<?php echo $uniqueId; ?>" class="wc_notification_new_comment-<?php echo $uniqueId; ?>" value="comment"  type="checkbox" name="wpdiscuz_notification_type"/> <label class="wc-label-comment-notify" for="wc_notification_new_comment-<?php echo $uniqueId; ?>"><?php echo $this->optionsSerialized->phrases['wc_notify_on_new_reply']; ?></label><br />
                                                 <?php
                                             }
-                                        }
-                                        ?>
-                                    </div>
+                                            ?>
+                                        </div>
+                                    <?php } ?>
                                 <?php } ?>
                                 <input type="button" class="wc_comm_submit button alt"  value="<?php echo $this->optionsSerialized->phrases['wc_submit_text']; ?>" name="submit">
                             </div>
@@ -505,11 +492,6 @@ class WpdiscuzHelper {
                 }
             }
 
-            private function getMicrotime() {
-                list($usec, $sec) = explode(" ", microtime());
-                return ((float) $usec + (float) $sec);
-            }
-
             public function createCaptchaImage() {
                 if (!$this->createTempDir()) {
                     return '';
@@ -532,7 +514,6 @@ class WpdiscuzHelper {
                 $filesPath = plugin_dir_path(__FILE__) . WPD_DS . 'captcha' . WPD_DS;
                 $im = @imagecreatefrompng($filesPath . 'captcha_bg_easy.png');
                 if ($im !== false) {
-                    $fontPath = $filesPath . 'consolai.ttf';
                     $size = 16;
                     $angle = 0;
                     $x = 5;
@@ -540,7 +521,7 @@ class WpdiscuzHelper {
                     for ($i = 0; $i < strlen($randomString); $i++) {
                         $color = imagecolorallocate($im, rand(0, 255), 0, rand(0, 255));
                         $letter = substr($randomString, $i, 1);
-                        imagettftext($im, $size, $angle, $x, $y, $color, $fontPath, $letter);
+                        imagettftext($im, $size, $angle, $x, $y, $color, $this->captchaFonth, $letter);
                         $x += 13;
                     }
 
@@ -599,25 +580,28 @@ class WpdiscuzHelper {
 
             public function unScheduleTask() {
                 wp_clear_scheduled_hook('wpdiscuzRemoveOldFiles');
-                if ($this->captchaDir && @chmod($this->captchaDir, 0777)) {
-                    if (!unlink($this->captchaDir)) {
-                        $this->removeOldFiles();
+                if ($this->captchaDir && file_exists($this->captchaDir) && @chmod($this->captchaDir, 0777)) {
+                    $this->removeOldFiles(true);
+                    $htaccess = $this->captchaDir . WPD_DS . '.htaccess';
+                    if (@chmod($htaccess, 0777) && @chmod($this->captchaDir, 0777)) {
+                        unlink($htaccess);
+                        rmdir($this->captchaDir);
                     }
                 }
             }
 
-            public function removeOldFiles() {
-                $files = scandir($this->captchaDir);
-                if ($files && is_array($files)) {
-                    foreach ($files as $file) {
-                        if ($file != '.' && $file != '..' && $file != '.htaccess') {
-                            $fileName = $this->captchaDir . WPD_DS . $file;
-                            $fData = stat($fileName);
-                            if (is_file($fileName) && $fData) {
-                                $expired = $fData['mtime'] + (60 * 60 + 1000);
-                                if ($expired < time() && @chmod($fileName, 0777)) {
-                                    if (!unlink($fileName)) {
-                                        @chmod($fileName, 0440);
+            public function removeOldFiles($deactivate = false) {
+                if (file_exists($this->captchaDir)) {
+                    $files = scandir($this->captchaDir);
+                    if ($files && is_array($files)) {
+                        foreach ($files as $file) {
+                            if ($file != '.' && $file != '..' && $file != '.htaccess') {
+                                $fileName = $this->captchaDir . WPD_DS . $file;
+                                $fData = stat($fileName);
+                                if (is_file($fileName) && $fData) {
+                                    $expired = $fData['mtime'] + (60 * 60 + 1000);
+                                    if (@chmod($fileName, 0777) && ($expired < time() || $deactivate)) {
+                                        unlink($fileName);
                                     }
                                 }
                             }
@@ -653,6 +637,11 @@ class WpdiscuzHelper {
              */
             public function isShowCaptcha($isUserLoggedIn) {
                 return ($isUserLoggedIn && $this->optionsSerialized->captchaShowHideForMembers) || (!$isUserLoggedIn && !$this->optionsSerialized->captchaShowHide);
+            }
+
+            public function getmicrotime() {
+                list($pfx_usec, $pfx_sec) = explode(" ", microtime());
+                return ((float) $pfx_usec + (float) $pfx_sec);
             }
 
         }

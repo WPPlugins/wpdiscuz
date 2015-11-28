@@ -98,7 +98,7 @@ class WpdiscuzEmailHelper {
     public function checkNotificationType() {
         if (isset($_POST['wpdiscuzAjaxData'])) {
             parse_str($_POST['wpdiscuzAjaxData']);
-            $post_id = intval(trim($post_id));
+            $postId = intval(trim($postId));
             $comment_id = intval(trim($comment_id));
             $email = trim($email);
             $isParent = trim($isParent);
@@ -106,15 +106,15 @@ class WpdiscuzEmailHelper {
             if ($current_user->user_email) {
                 $email = $current_user->user_email;
             }
-            if ($comment_id && $email && $post_id) {
-                $this->notifyPostSubscribers($post_id, $comment_id, $email);
+            if ($comment_id && $email && $postId) {
+                $this->notifyPostSubscribers($postId, $comment_id, $email);
                 if (!$isParent) {
                     $comment = get_comment($comment_id);
                     $parent_comment_id = $comment->comment_parent;
                     $parent_comment = get_comment($parent_comment_id);
                     $parent_comment_email = $parent_comment->comment_author_email;
                     if ($parent_comment_email != $email) {
-                        $this->notifyAllCommentSubscribers($post_id, $comment_id, $email);
+                        $this->notifyAllCommentSubscribers($postId, $comment_id, $email);
                         $this->notifyCommentSubscribers($parent_comment_id, $comment->comment_ID, $email);
                     }
                 }

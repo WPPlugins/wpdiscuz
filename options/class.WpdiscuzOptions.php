@@ -24,12 +24,6 @@ class WpdiscuzOptions {
                 $this->postTypes[] = $postType;
             }
         }
-        $this->blogRoles['post_author'] = '#00B38F';
-        $blogRoles = get_editable_roles();
-        foreach ($blogRoles as $roleName => $roleInfo) {
-            $this->blogRoles[$roleName] = '#00B38F';
-        }
-        $this->blogRoles['guest'] = '#00B38F';
 
         if (isset($_POST['wc_submit_options'])) {
 
@@ -73,7 +67,7 @@ class WpdiscuzOptions {
             $this->optionsSerialized->replyBGColor = isset($_POST['wc_reply_bg_color']) ? $_POST['wc_reply_bg_color'] : '#f8f8f8';
             $this->optionsSerialized->commentTextColor = isset($_POST['wc_comment_text_color']) ? $_POST['wc_comment_text_color'] : '#555';
             $this->optionsSerialized->primaryColor = isset($_POST['wc_comment_username_color']) ? $_POST['wc_comment_username_color'] : '#00B38F';
-            $this->optionsSerialized->blogRoles = isset($_POST['wc_blog_roles']) ? wp_parse_args($_POST['wc_blog_roles'], $this->blogRoles) : $this->blogRoles;
+            $this->optionsSerialized->blogRoles = isset($_POST['wc_blog_roles']) ? wp_parse_args($_POST['wc_blog_roles'], $this->optionsSerialized->blogRoles) : $this->optionsSerialized->blogRoles;
             $this->optionsSerialized->voteReplyColor = isset($_POST['wc_vote_reply_color']) ? $_POST['wc_vote_reply_color'] : '#666666';
             $this->optionsSerialized->inputBorderColor = isset($_POST['wc_input_border_color']) ? $_POST['wc_input_border_color'] : '#d9d9d9';
             $this->optionsSerialized->newLoadedCommentBGColor = isset($_POST['wc_new_loaded_comment_bg_color']) ? $_POST['wc_new_loaded_comment_bg_color'] : '#FFFAD6';
@@ -190,6 +184,7 @@ class WpdiscuzOptions {
                         <li><?php _e('Email Subscription', 'wpdiscuz'); ?> <?php if (class_exists('Prompt_Comment_Form_Handling')): ?> <?php _e('and Postmatic', 'wpdiscuz'); ?> <?php endif; ?></li>
                         <li><?php _e('Background and Colors', 'wpdiscuz'); ?></li>
                         <li><?php _e('Social Login', 'wpdiscuz'); ?></li>
+                        <li><?php _e('Integrations', 'wpdiscuz'); ?></li>
                     </ul>
                     <div class="resp-tabs-container options_tab_id">
                         <?php
@@ -199,6 +194,7 @@ class WpdiscuzOptions {
                         include 'options-layouts/settings-subscription.php';
                         include 'options-layouts/settings-style.php';
                         include 'options-layouts/settings-social.php';
+                        include 'options-layouts/settings-integrations.php';
                         ?>
                     </div>
                 </div>
@@ -235,6 +231,16 @@ class WpdiscuzOptions {
                             fit: true, // 100% fit in a container
                             tabidentify: 'options_tab_id' // The tab groups identifier
                         });
+
+
+                        // Child Tab
+                        $('#integrationsChild').easyResponsiveTabs({
+                            type: 'vertical',
+                            width: 'auto',
+                            fit: true,
+                            tabidentify: 'integrationsChild', // The tab groups identifier
+                        });
+
                         $(document).delegate('.options_tab_id .resp-tab-item', 'click', function () {
                             var activeTabIndex = $('.resp-tabs-list.options_tab_id li.resp-tab-active').index();
                             $.cookie('optionsActiveTabIndex', activeTabIndex, {expires: 30});
@@ -254,7 +260,7 @@ class WpdiscuzOptions {
                             <td colspan="4">
                                 <p class="submit">
                                     <a style="float: left;" class="button button-secondary" href="<?php echo admin_url(); ?>edit-comments.php?page=wpdiscuz_options_page&wpdiscuz_reset_options=1"><?php _e('Reset Options', 'wpdiscuz'); ?></a>
-                                    <?php  $clearChildrenUrl = admin_url('admin-post.php/?action=clearChildrenData&clear=1'); ?>
+                                    <?php $clearChildrenUrl = admin_url('admin-post.php/?action=clearChildrenData&clear=1'); ?>
                                     <a href="<?php echo wp_nonce_url($clearChildrenUrl, 'clear_children_data'); ?>" class="button button-secondary" title="Use this button if wpDiscuz has been deactivated for a while." style="margin-left: 5px;" id="wpdiscuz_synch_comments"><?php _e('Refresh comment optimization', 'wpdiscuz'); ?></a>
                                     <input style="float: right;" type="submit" class="button button-primary" name="wc_submit_options" value="<?php _e('Save Changes', 'wpdiscuz'); ?>" />                                
                                 </p>
@@ -269,6 +275,7 @@ class WpdiscuzOptions {
     }
 
     public function phrasesOptionsForm() {
+
         if (isset($_POST['wc_submit_phrases'])) {
             if (function_exists('current_user_can') && !current_user_can('manage_options')) {
                 die(_e('Hacker?', 'wpdiscuz'));
@@ -308,10 +315,6 @@ class WpdiscuzOptions {
             $this->optionsSerialized->phrases['wc_share_ok'] = $_POST['wc_share_ok'];
             $this->optionsSerialized->phrases['wc_hide_replies_text'] = $_POST['wc_hide_replies_text'];
             $this->optionsSerialized->phrases['wc_show_replies_text'] = $_POST['wc_show_replies_text'];
-            $this->optionsSerialized->phrases['wc_user_title_guest_text'] = $_POST['wc_user_title_guest_text'];
-            $this->optionsSerialized->phrases['wc_user_title_member_text'] = $_POST['wc_user_title_member_text'];
-            $this->optionsSerialized->phrases['wc_user_title_author_text'] = $_POST['wc_user_title_author_text'];
-            $this->optionsSerialized->phrases['wc_user_title_admin_text'] = $_POST['wc_user_title_admin_text'];
             $this->optionsSerialized->phrases['wc_email_subject'] = $_POST['wc_email_subject'];
             $this->optionsSerialized->phrases['wc_email_message'] = $_POST['wc_email_message'];
             $this->optionsSerialized->phrases['wc_new_reply_email_subject'] = $_POST['wc_new_reply_email_subject'];
@@ -377,6 +380,9 @@ class WpdiscuzOptions {
             $this->optionsSerialized->phrases['wc_msg_required_fields'] = $_POST['wc_msg_required_fields'];
             $this->optionsSerialized->phrases['wc_connect_with'] = $_POST['wc_connect_with'];
             $this->optionsSerialized->phrases['wc_subscribed_to'] = $_POST['wc_subscribed_to'];
+            foreach ($this->optionsSerialized->blogRoles as $roleName => $roleVal) {
+                $this->optionsSerialized->phrases['wc_blog_role_' . $roleName] = $_POST['wc_blog_role_' . $roleName];
+            }
             $this->dbManager->updatePhrases($this->optionsSerialized->phrases);
         }
         $this->optionsSerialized->initPhrasesOnLoad();
@@ -423,7 +429,7 @@ class WpdiscuzOptions {
                             phrasesTabsType = 'vertical';
                         }
                         $('#phrasesTab').easyResponsiveTabs({
-                            type: 'default', //Types: default, vertical, accordion
+                            type: phrasesTabsType, //Types: default, vertical, accordion
                             width: 'auto', //auto or any width like 600px
                             fit: true, // 100% fit in a container
                             tabidentify: 'phrases_tab_id' // The tab groups identifier
@@ -458,7 +464,7 @@ class WpdiscuzOptions {
         <?php
     }
 
-    public function initShareButtons() {
+    private function initShareButtons() {
         $this->shareButtons[] = 'fb';
         $this->shareButtons[] = 'twitter';
         $this->shareButtons[] = 'google';

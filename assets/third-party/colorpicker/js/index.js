@@ -494,5 +494,5 @@
 		plugin[type] || plugin.desktop
 	);
 	$('.trigger').colorPicker();
-	$('pre').colorPicker({doRender: false});
+//	$('pre').colorPicker({doRender: false});
 })(window, jQuery);

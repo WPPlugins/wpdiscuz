@@ -350,8 +350,7 @@ class WpdiscuzOptionsSerialized {
      * Default Value - Unlimit
      */
     public $commentTextMaxLength;
-    
-    
+
     /**
      * Type - Input
      * Available Values - Integer (after the limit has been reached show read more link)
@@ -481,10 +480,6 @@ class WpdiscuzOptionsSerialized {
             'wc_share_ok' => __('Share On Odnoklassniki', 'wpdiscuz'),
             'wc_hide_replies_text' => __('Hide Replies', 'wpdiscuz'),
             'wc_show_replies_text' => __('Show Replies', 'wpdiscuz'),
-            'wc_user_title_guest_text' => __('Guest', 'wpdiscuz'),
-            'wc_user_title_member_text' => __('Member', 'wpdiscuz'),
-            'wc_user_title_author_text' => __('Author', 'wpdiscuz'),
-            'wc_user_title_admin_text' => __('Admin', 'wpdiscuz'),
             'wc_email_subject' => __('New Comment', 'wpdiscuz'),
             'wc_email_message' => __('New comment on the discussion section you\'ve been interested in', 'wpdiscuz'),
             'wc_new_reply_email_subject' => __('New Reply', 'wpdiscuz'),

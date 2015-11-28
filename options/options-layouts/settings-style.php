@@ -80,13 +80,13 @@ if (!defined('ABSPATH')) {
                 </td>
             </tr>
             <?php
-            $wpdiscuzRoles = $this->blogRoles;
-            foreach ($wpdiscuzRoles as $roleName => $color) {
+            $blogRoles = $this->optionsSerialized->blogRoles;
+            foreach ($blogRoles as $roleName => $color) {
                 $blogRoleColor = isset($this->optionsSerialized->blogRoles[$roleName]) ? $this->optionsSerialized->blogRoles[$roleName] : '#00B38F';
                 ?>
                 <tr valign="top">
                     <th scope="row">
-                        <span class="wpdiscuz-option-title"><?php echo '<span style="font-weight:bold;color:' . $blogRoleColor . ';">' . ucfirst(str_replace('_',' ',$roleName)) . '</span> ' . __('label color', 'wpdiscuz'); ?></span>
+                        <span class="wpdiscuz-option-title"><?php echo '<span style="font-weight:bold;color:' . $blogRoleColor . ';">' . ucfirst(str_replace('_', ' ', $roleName)) . '</span> ' . __('label color', 'wpdiscuz'); ?></span>
                     </th>
                     <td>                        
                         <input type="text" class="wpdiscuz-color-picker regular-text" value="<?php echo $blogRoleColor; ?>" id="wc_blog_roles_<?php echo $roleName; ?>" name="wc_blog_roles[<?php echo $roleName; ?>]" placeholder="<?php _e('Example: #00FF00', 'wpdiscuz'); ?>"/>

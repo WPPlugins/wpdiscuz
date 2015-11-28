@@ -14,27 +14,29 @@ class WpdiscuzOptimizationHelper {
         $this->emailHelper = $emailHelper;
     }
 
-    public function setSubComment($commentId) {
+    public function setSubComment($commentId, $update = 1) {
         $childCommentIds = array();
-        $comments = $this->getTree($commentId, $childCommentIds);
+        $comments = $this->getTreeByParentId($commentId, $childCommentIds);
         $childCommentIdsString = implode(',', $comments);
         if ($childCommentIdsString) {
             $childCommentIdsString .=',';
         }
-        update_comment_meta($commentId, WpdiscuzCore::META_KEY_CHILDREN, $childCommentIdsString);
+        if ($update) {
+            update_comment_meta($commentId, WpdiscuzCore::META_KEY_CHILDREN, $childCommentIdsString);
+        }
         return $comments;
     }
 
     /**
      * recursively get new comments tree
      */
-    public function getTree($commentId, &$tree) {
+    public function getTreeByParentId($commentId, &$tree) {
         $children = $this->dbManager->getCommentsByParentId($commentId);
         if ($children && is_array($children)) {
             foreach ($children as $child) {
                 if (!in_array($child, $tree)) {
                     $tree[] = $child;
-                    $this->getTree($child, $tree);
+                    $this->getTreeByParentId($child, $tree);
                 }
             }
         }
@@ -43,19 +45,35 @@ class WpdiscuzOptimizationHelper {
 
     /**
      * get list of comments by parent ids
-     * @param type $comment_ids the parent comment ids
+     * @param type $commentIds the parent comment ids
      * @return type list of comments
      */
-    public function getCommentListByParentIds($comment_ids) {
+    public function getCommentListByParentIds($commentIds, $postId) {
+        $update = 1;
+        $commentTree = array();
         $comments = array();
-        foreach ($comment_ids as $comment_id) {
-            $children = $this->dbManager->getCommentMeta($comment_id, WpdiscuzCore::META_KEY_CHILDREN);
-            if (!$children) {
-                $children = $this->setSubComment($comment_id);
-                $comments = array_merge($comments, $children);
-            } elseif ($children && $children->meta_value) {
-                $children = array_filter(explode(',', $children->meta_value));
-                $comments = array_merge($comments, $children);
+        $idsInMeta = $this->dbManager->getOptimizedCommetnIds($postId);
+        $isIdsInMeta = count($commentIds) == count(array_intersect($commentIds, $idsInMeta));
+        if ($isIdsInMeta) {
+            $ids = implode(',', $commentIds);
+            $children = $this->dbManager->getIdsInMeta($ids);
+            $comments = explode(',', trim($children[0] . "", ','));
+        } else {
+            foreach ($commentIds as $commentId) {
+                $children = $this->dbManager->getCommentMeta($commentId, WpdiscuzCore::META_KEY_CHILDREN);
+                if (!$children) {
+                    $update = 0;
+                    $children = $this->setSubComment($commentId, $update);
+                    $commentTree[$commentId] = $children;
+                    $comments = array_merge($comments, $children);
+                } elseif ($children && $children->meta_value) {
+                    $update = 1;
+                    $children = explode(',', trim($children->meta_value, ','));
+                    $comments = array_merge($comments, $children);
+                }
+            }
+            if (!$update) {
+                $this->dbManager->addTrees($commentTree);
             }
         }
         return $comments;

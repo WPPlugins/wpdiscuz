@@ -212,7 +212,6 @@ if (comments_open($post->ID)) {
                     $args['orderby'] = 'meta_value_num';
                     $args['order'] = 'desc';
                 }
-
                 $commentData = $wpdiscuz->getWPComments($args);
                 echo $commentData['comment_list'];
                 ?>                
@@ -241,7 +240,7 @@ if (comments_open($post->ID)) {
                 <?php if ($wpdiscuz->optionsSerialized->showPluginPoweredByLink) { ?>
                     <div class="by-wpdiscuz">
                         <span id="awpdiscuz" onclick='javascript:document.getElementById("bywpdiscuz").style.display = "inline";
-                                document.getElementById("awpdiscuz").style.display = "none";'>
+                                        document.getElementById("awpdiscuz").style.display = "none";'>
                             <img src="<?php echo plugins_url(WpdiscuzCore::$PLUGIN_DIRECTORY . '/assets/img/plugin-icon/icon_info.png'); ?>"  align="absmiddle" class="wpdimg"/>
                         </span>&nbsp;
                         <a href="http://wpdiscuz.com/" id="bywpdiscuz" title="wpDiscuz v<?php echo get_option(WpdiscuzCore::OPTION_SLUG_VERSION); ?> - Supercharged native comments">wpDiscuz</a>

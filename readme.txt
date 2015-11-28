@@ -2,9 +2,9 @@
 Contributors: gVectors Team
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UC44WQM5XJFPA
 Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, Lazy load, Lazy load comments, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
-Requires at least: 4.1
+Requires at least: 4.3
 Tested up to: 4.3.1
-Stable tag: 3.0.7
+Stable tag: 3.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,8 @@ wpDiscuz 3.0 and all future 3.x versions have been named as Supercharged. It's s
 
 
 **Integration with User Profile Plugins**
+
+Please read the [Integrations] Tab in wpDiscuz Settings admin page
 
 * BuddyPress - Avatar, Profile page
 * Users Ultra - Avatar, Profile page
@@ -140,6 +142,28 @@ wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
 
 == Changelog ==
 
+= 3.0.8 =
+
+* Boosted: Super high performance with reduced number of SQL queries. Instead of 2000 SQLs for 1000 comments wpDiscuz 3.0.8 only executes 39 SQLs.
+* Added: Individual phrases for each user role (displayed in comment label)
+* Added: Comment link (example.com/post/#comment-id) displays comment thread
+* Fixed Bug: Issue with administrator label
+* Fixed Bug: Error: No such file or directory in .../class.WpdiscuzHelper.php on line 610
+* Fixed Bug: Losing "Read more" dots after click.
+
+IMPORTANT: 
+
+* If you have installed these plugins, please go to wpDiscuz Settings > Integrations tab and read the instruction:
+
+	* BuddyPress, 
+	* Users Ultra,
+	* Ultimate Member,
+	* UserPro plugins,
+	* MyCRED
+
+- If you have JatPack installed please deactivate JatPack comments, it affects wpDiscuz
+- If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
+
 = 3.0.7 =
 
 * Added: Long comment text breaking function with "Read more" link
@@ -148,11 +172,6 @@ wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
 * Optimized: some core functions and reduced database requests (SQL queries)
 * Аaccelerated: new and faster function to recursively get comments (1.5s faster for 100 comments)
 * Fixed Bug: problems related to comment edit/save functions 
-
-IMPORTANT: 
-
-- If you have JatPack installed please deactivate JatPack comments, it affects wpDIscuz
-- If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
 
 = 3.0.6 =
 
