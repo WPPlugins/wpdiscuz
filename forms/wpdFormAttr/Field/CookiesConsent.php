@@ -1,0 +1,144 @@
+<?php
+
+namespace wpdFormAttr\Field;
+
+use wpdFormAttr\Tools\Sanitizer;
+
+class CookiesConsent extends Field {
+
+    private $cookiesConsent;
+
+    protected function dashboardForm() {
+        ?>
+        <div class="wpd-field-body" style="display: <?php echo esc_attr($this->display); ?>">
+            <div class="wpd-field-option wpdiscuz-item">
+                <input class="wpd-field-type" type="hidden" value="<?php echo esc_attr($this->type); ?>"
+                       name="<?php echo esc_attr($this->fieldInputName); ?>[type]"/>
+                <label for="<?php echo esc_attr($this->fieldInputName); ?>[name]"><?php esc_html_e("Name", "wpdiscuz"); ?>
+                    :</label>
+                <input class="wpd-field-name" type="text" value="<?php echo esc_attr($this->fieldData["name"]); ?>"
+                       name="<?php echo esc_attr($this->fieldInputName); ?>[name]"
+                       id="<?php echo esc_attr($this->fieldInputName); ?>[name]" required/>
+            </div>
+            <div class="wpd-field-option">
+                <label for="<?php echo esc_attr($this->fieldInputName); ?>[desc]"><?php esc_html_e("Description", "wpdiscuz"); ?>
+                    :</label>
+                <input type="text" value="<?php echo esc_attr($this->fieldData["desc"]); ?>"
+                       name="<?php echo esc_attr($this->fieldInputName); ?>[desc]"
+                       id="<?php echo esc_attr($this->fieldInputName); ?>[desc]"/>
+                <p class="wpd-info"><?php esc_html_e("Field specific short description or some rule related to inserted information.", "wpdiscuz"); ?></p>
+            </div>
+            <div class="wpd-field-option">
+                <label for="<?php echo esc_attr($this->fieldInputName); ?>[label]"><?php esc_html_e("Checkbox Label", "wpdiscuz"); ?>
+                    :</label>
+                <textarea required="required" type="text" name="<?php echo esc_attr($this->fieldInputName); ?>[label]"
+                          id="<?php echo esc_attr($this->fieldInputName); ?>[label]"
+                          style="height: 75px;width:100%"><?php echo esc_textarea($this->fieldData["label"]); ?></textarea>
+            </div>
+            <div style="clear:both;"></div>
+        </div>
+        <?php
+    }
+
+    public function editCommentHtml($key, $value, $data, $comment) {
+
+    }
+
+    public function frontFormHtml($name, $args, $options, $currentUser, $uniqueId, $isMainForm) {
+        if ($currentUser->exists()) {
+            return;
+        }
+        $hasDesc   = $args["desc"] ? true : false;
+        $commenter = wp_get_current_commenter();
+        $consent   = empty($commenter["comment_author_email"]) ? "" : " checked='checked'";
+        // Labels saved before v7.6.13 were stored unsanitized, so a stored label can
+        // still contain markup even though sanitizeFieldData() keeps it plain text now.
+        // Render it through a narrow inline allowlist: legacy policy links keep working,
+        // script and structural tags that are invalid inside a <label> are dropped.
+        $allowedLabelTags = [
+            "a"      => ["href" => true, "title" => true, "target" => true, "rel" => true, "class" => true, "id" => true],
+            "b"      => [],
+            "strong" => [],
+            "i"      => [],
+            "em"     => [],
+            "u"      => [],
+            "span"   => ["class" => true, "id" => true, "title" => true],
+            "br"     => []
+        ];
+        // A stored label can also hold "<" as literal text, e.g. "5 < 6 and 7 > 6".
+        // sanitizeFieldData() keeps that, because strip_tags() only starts a tag when
+        // a letter, "/", "!" or "?" follows the "<" - the same rule a browser applies.
+        // wp_kses() is stricter and would drop it, so pre-escape exactly those cases.
+        $label = preg_replace("~<(?![A-Za-z/!?])~", "&lt;", $args["label"]);
+        ?>
+        <div class="wpdiscuz-item wpd-field-group wpd-field-checkbox wpd-field-cookies-consent wpd-field-single <?php echo esc_attr($name) . "-wrapper" . ($hasDesc ? " wpd-has-desc" : ""); ?>">
+            <div class="wpd-field-group-title">
+                <div class="wpd-item">
+                    <input id="<?php echo esc_attr($name) . "-1_" . esc_attr($uniqueId); ?>"
+                           name="<?php echo esc_attr($name); ?>" type="checkbox" value="1" <?php echo $consent; ?>
+                           class="<?php echo esc_attr($name); ?> wpd-field wpd-cookies-checkbox"/>
+                    <label class="wpd-field-label wpd-cursor-pointer"
+                           for="<?php echo esc_attr($name) . "-1_" . esc_attr($uniqueId); ?>"><?php echo wp_kses($label, $allowedLabelTags); ?></label>
+                </div>
+            </div>
+            <?php if ($args["desc"]) { ?>
+                <div class="wpd-field-desc">
+                    <i class="far fa-question-circle"></i><span><?php echo esc_html($args["desc"]); ?></span>
+                </div>
+            <?php } ?>
+        </div>
+        <?php
+    }
+
+    public function frontHtml($value, $args) {
+
+    }
+
+    public function validateFieldData($fieldName, $args, $options, $currentUser) {
+        $this->cookiesConsent = filter_input(INPUT_POST, $fieldName, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE);
+        $action               = Sanitizer::sanitize(INPUT_POST, "action", "FILTER_SANITIZE_STRING");
+        if ($this->cookiesConsent === false && $action !== "wpdSaveEditedComment") {
+            \wpDiscuz()->helper->forgetGuestData();
+            // the comment about to be saved must not hand the browser a new edit secret either
+            add_filter("wpdiscuz_remember_guest_comment", "__return_false");
+        }
+    }
+
+    public function sanitizeFieldData($data) {
+        $cleanData         = [];
+        $cleanData["type"] = sanitize_text_field($data["type"]);
+        if (isset($data["name"])) {
+            $name              = sanitize_text_field(trim(strip_tags($data["name"])));
+            $cleanData["name"] = $name ? $name : $this->fieldDefaultData["name"];
+        }
+        if (isset($data["desc"])) {
+            $cleanData["desc"] = sanitize_text_field(trim($data["desc"]));
+        }
+        if (isset($data["label"])) {
+            $cleanData["label"] = sanitize_text_field(trim($data["label"]));
+        }
+        return wp_parse_args($cleanData, $this->fieldDefaultData);
+    }
+
+    protected function initDefaultData() {
+        $this->fieldDefaultData = [
+            "name"               => "Cookies Consent",
+            "label"              => esc_html__("Save my data for the next time I comment"),
+            "desc"               => "Save my name, email, and website in this browser cookies for the next time I comment.",
+            "required"           => "0",
+            "show_for_guests"    => "1",
+            "show_for_users"     => "0",
+            "is_show_on_comment" => "0",
+            "is_show_sform"      => "1",
+            "no_insert_meta"     => "1"
+        ];
+        //  add_action('wpdiscuz_before_save_commentmeta', [$this, 'beforeSaveCommentmeta']);
+    }
+
+    public function beforeSaveCommentmeta($comment) {
+        if ($this->cookiesConsent === false) {
+            \wpDiscuz()->helper->forgetGuestData();
+        }
+    }
+
+}

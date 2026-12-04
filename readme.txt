@@ -1,470 +1,266 @@
-=== wpDiscuz - Supercharged native comments ===
+=== Comments - wpDiscuz ===
 Contributors: gVectors Team
-Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UC44WQM5XJFPA
-Tags: wordpress comments, ajax comments, ajax, live update, live comments, realtime chat, chat, realtime commenting, Lazy load, Lazy load comments, mobile commenting, post comments, advanced comment, comments box, community, discussion, discuss, disqus, discuz, Disqus alternative, Livefyre alternative, Jatpack comments alternative, Facebook comments alternative, comment form, commenting, reply, comments, better comments, discussions, comment notifications, comment template, activity, comment author, comment system, redirect, comment redirect, first commenter, email commenting, social login, boost comments, native comments
-Requires at least: 4.3
-Tested up to: 4.3.1
-Stable tag: 3.0.8
-License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tags: ajax comments, comment form, live comments, comment system, inline comments
+Requires at least: 6.4
+Tested up to: 7.2
+Stable tag: 7.8.0
+Requires PHP: 8.1
+License: GPLv3
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-New interactive, AJAX realtime comment system. Designed to supercharge Wordpress native comments. Super fast and responsive with dozens of features. 
+WordPress comments plugin with AJAX live comments, comment voting, inline feedback, social login, custom comment forms and WooCommerce reviews.
 
 == Description ==
 
-New interactive, AJAX realtime comment system. Designed to supercharge Wordpress native comments. Super fast and responsive with dozens features. This is the best Disqus alternative, if you want to keep your comments in your database. wpDiscuz also the best alternative to Livefyre, Jatpack and Facebook comments. 
+wpDiscuz transforms the native WordPress comment system into a fast, modern, and interactive discussion experience while keeping your comments and data in your own WordPress database.
 
-wpDiscuz 3.0 and all future 3.x versions have been named as Supercharged. It's super fast and perfectly optimized. wpDiscuz 3 version is dozens of times faster than 1.x and 2.x versions. The Supercharged version supports millions of comments per post, so the number of comments doesn't matter anymore. You can use wpDiscuz for extremely large and active websites without any worry.
+Add AJAX comments, live comments, threaded comments, comment voting and rating, inline comments, comment subscriptions, social login, custom comment forms, lazy loading, and modern engagement features without moving your community to an external commenting service.
 
-**wpDiscuz Features:**
+wpDiscuz is a powerful Disqus alternative for WordPress and is designed for blogs, news websites, magazines, communities, membership sites, and WooCommerce stores.
 
+* wpDiscuz Demo: [https://wpdiscuz.com/](https://wpdiscuz.com/)
+* Documentation: [https://wpdiscuz.com/docs/](https://wpdiscuz.com/docs/)
+* Support Forum: [https://wpdiscuz.com/community/](https://wpdiscuz.com/community/)
+* GDPR Information: [https://wpdiscuz.com/gdpr/](https://wpdiscuz.com/gdpr/)
+* wpDiscuz Add-ons: [https://wpdiscuz.com/addons/](https://wpdiscuz.com/addons/)
 
-**Integration with User Profile Plugins**
+= AJAX Comments =
 
-Please read the [Integrations] Tab in wpDiscuz Settings admin page
+Enable fast AJAX-powered WordPress comments with instant comment posting, smooth interactions, and updates without unnecessary page reloads.
 
-* BuddyPress - Avatar, Profile page
-* Users Ultra - Avatar, Profile page
-* Ultimate Member - Avatar, Profile page
-* UserPro - Avatar, Badges, Profile page
+= Live Comments =
 
+Create a more dynamic discussion experience with live comment updates, live notifications, and real-time comment bubble updates.
 
-**Front-end**
+= Threaded Comments and Replies =
 
-* | Adds interactive comment box on posts and other content types
-* | Responsive comments form and comment threads design
-* | Clean, simple and easy user interface and user experience
-* | Live update of new comments with notifier buttons
-* | Comment list sorting by newest, oldest and most voted comments
-* | Anonymous comments ( name and email can be set as not required )
-* | Full integration with Social Network Login plugins (Facebook, Twitter...)
-* | Multi-level (nested) comment threads, with maximum levels depth setting option
-* | Allows to create a new discussion thread and reply to existing comment
-* | Ajax button "Load More Comments" instead of simple comments pagination
-* | Lazy load wpDiscuz comments on scrolling
-* | Different comment date formats, reflects Wordpress date format settings
-* | Users can edit their comments (time-frame can be limited by admin)
-* | Automatic URLs to link conversion in comment texts
-* | Automatic image source URLs to image (HTML) conversion in comment texts
-* | Long comment text breaking function ("Read more" button)
-* | Multiple line-breaks (limited by Wordpress comment filter)
-* | Comment author notification options with special checkboxes on comment form
-* | Subscription activation via additional "Confirm Subscription" email
-* | Integration with Postmatic for subscriptions and commenting by email
-* | Ability to add comment system on attachment pages if it's allowed by Wordpress
-* | Fast and easy comment form with ajax validation and data submitting 
-* | Fully integrated and compatible with Wordpress 
-* | Uses Wordpress Comment system with all managing functions and features
-* | Secure and Anti-Spam features will not allow spammers to comment
-* | Comment voting with positive and negative result
-* | Smart voting system with tracking by logged-in user and cookies
-* | Post sharing options: Facebook, Twitter and Google+
+Organize discussions with multi-level threaded comments, nested replies, and reply controls that make long conversations easier to follow.
 
+= Comment Voting and Rating =
 
-**Dashboard** 
+Increase community interaction with positive and negative comment voting, comment rating, and post rating features.
 
-* | Option to display comment form for certain post types
-* | Option to show the latest comments on top or bottom of threads
-* | Option to set Live Update mode (auto or notifier buttons) and update period
-* | Options to turn On/Off Comment Voting and Sharing features
-* | Option to allow guests vote for comments
-* | Option to hide/show CAPTCHA field on comment form
-* | Option for "User Must be registered to comment"
-* | Option to held new comments for moderation 
-* | Option to hide user labels/titles
-* | Option to set number of comment threads per page 
-* | Option to set nested comments maximum depth level
-* | Option to manage (hide/show) email notification checkboxes
-* | Option to notify administrators and comment authors on new comment/reply
-* | Option to keep ON the email notification options on comment form by default
-* | Option to manage font color
-* | Option to manage comment/reply background colors
-* | Option to manage author name and label color
-* | Option to manage reply/share/vote link colors
-* | Front-end phrase managing options, you'll be able to translate or change all phrases
+= Inline Comments and Feedback =
 
-wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
+Let visitors comment directly on post content and provide inline feedback without relying only on the main comment form.
 
-This comment system is also available for WooCommerce, Plugin name is WooDiscuz:
-https://wordpress.org/plugins/woodiscuz-woocommerce-comments/
+= Comment Subscriptions and Notifications =
 
+Allow users to subscribe to comments and discussion updates and receive notifications about new activity, replies, and approved comments.
+
+= Custom WordPress Comment Forms =
+
+Create custom comment forms and custom fields for different post types, products, pages, communities, and discussions.
+
+= Social Login and Social Comments =
+
+Allow visitors to comment using supported social login providers for a faster and more convenient commenting experience.
+
+= WooCommerce Comments and Reviews =
+
+Improve WooCommerce product discussions with AJAX-powered product comments, ratings, and engagement features. Advanced WooCommerce review and rating functionality is available with the [wpDiscuz - Reviews](https://gvectors.com/product/wpdiscuz-reviews/) add-on.
+
+= Performance and Lazy Loading =
+
+wpDiscuz is optimized for performance with lazy-loaded comments, built-in caching, AJAX posting, Gravatar caching, and a performance-focused architecture.
+
+= Disqus Alternative for WordPress =
+
+Replace Disqus, Jetpack Comments, and other third-party comment systems while keeping full ownership of your comments and storing them in the native WordPress comment database.
+
+= More wpDiscuz Features =
+
+* Three modern WordPress comment layouts
+* Comment sorting by newest, oldest, and most voted comments
+* Comment editing for logged-in users and guests
+* Automatic URL and image embedding in comments
+* Long comment collapsing with "Read More" button
+* WordPress date format integration
+* Quick Tags support for comments
+* Highlighting new comments since last visit
+* Comment access control by user roles
+* Option to load all comments on first page load
+* Built-in Gravatar caching
+* Sticky comments support
+* Closed comment threads support
+* User follow functionality
+* Built-in comment and author caching system
+* Responsive interface for desktop and mobile devices
+
+= wpDiscuz Add-ons =
+
+Extend wpDiscuz with optional add-ons for advanced reviews and ratings, media uploads, user notifications, front-end moderation, subscriptions, comment search, private comments, BuddyPress integration, GIPHY integration, voice commenting, and more.
+
+* [Browse wpDiscuz Add-ons](https://wpdiscuz.com/addons/)
+* [wpDiscuz Add-ons Bundle](https://gvectors.com/product/wpdiscuz-addons-bundle/)
 
 == Installation ==
 
-IMPORTANT: If you have a Cache Plugin, please delete all caches after wpDiscuz update.
+= Important =
 
-1. Upload plugin folder to the '/wp-content/plugins/' directory,
-2. Activate the plugin through the 'Plugins' menu in WordPress.
+If you use a cache plugin or CDN, clear all caches after installing or updating wpDiscuz so the latest plugin assets are loaded.
+
+= Installation =
+
+1. Upload the plugin folder to the `/wp-content/plugins/` directory.
+2. Activate the plugin through the **Plugins** menu in WordPress.
+3. Open the **wpDiscuz** menu item in your WordPress admin dashboard to configure your comment system.
+
+= Updating to wpDiscuz 7 =
+
+Please read the update documentation:
+[https://wpdiscuz.com/docs/wpdiscuz-7/plugin-installation/update-to-wpdiscuz-7/](https://wpdiscuz.com/docs/wpdiscuz-7/plugin-installation/update-to-wpdiscuz-7/)
 
 == Frequently Asked Questions ==
 
-**IMPORTANT**
+= What is wpDiscuz? =
 
-* If you have a Cache Plugin, please delete all caches after wpDiscuz update.
-* If wpDiscuz comment form is missing please read this support topic: 
-http://www.gvectors.com/questions/wpdiscuz-comment-form-is-missing/
+wpDiscuz is a WordPress comments plugin that enhances the native WordPress comment system with a modern, interactive commenting experience while keeping comments in your own database.
 
+= What is the best WordPress comments plugin? =
 
-= Q&A =
+wpDiscuz is one of the most popular WordPress comments plugins, combining AJAX comments, live commenting, inline comments, comment voting, subscriptions, custom comment forms, social login, and other engagement tools while keeping comments in the native WordPress database.
 
-wpDiscuz Documentation: http://wpdiscuz.com/wpdiscuz-documentation/
+= How do I enable AJAX comments in WordPress? =
 
+Install and activate wpDiscuz to add AJAX-powered comment posting and interactive comment loading without requiring visitors to reload the page after every action.
 
-	* QUESTION: Does it fully replace the current comment system? That in this case what happens to old comments?
-	* ANSWER: wpDiscuz changes default comment system to a new interactive system and shows all old comments, nothing will be lost.
+= How do I replace Disqus with WordPress comments? =
 
+wpDiscuz is a Disqus alternative that uses the native WordPress comment system, allowing you to keep comments stored in your own WordPress database rather than relying on an external commenting service.
 
-	* QUESTION: Where comments are stored?
-	* ANSWER: wpDiscuz uses the default WordPress comment storage system, all comments are on your database and all comments are manageable in Dashboard > Comments admin page. 
+= What happens to my existing WordPress comments? =
 
+Existing comments remain in the WordPress database and are displayed automatically by wpDiscuz. Uninstalling wpDiscuz does not remove your existing WordPress comments.
 
-	* QUESTION: Will my comments be lost if I install this plugin, and then remove it? 
-	* ANSWER: wpDiscuz doesn't affect any data. You can install and uninstall whenever you want without any worries. 
+= Where are wpDiscuz comments stored? =
 
+Comments are stored locally in your own WordPress database using the native WordPress comment system.
 
-= Please Check the Following wpDiscuz Resources =
+= Does wpDiscuz support threaded comments and nested replies? =
 
-* Support Forum: <http://gvectors.com/questions/>
-* Plugin Page: <http://wpdiscuz.com/wpdiscuz-3-0-0/>
+Yes. wpDiscuz supports multi-level threaded comments and nested replies to keep long discussions organized and easier to follow.
+
+= Can users subscribe to comments and replies? =
+
+Yes. wpDiscuz includes comment subscription and notification options so users can follow discussions and receive updates about new activity.
+
+= Can I create a custom WordPress comment form? =
+
+Yes. wpDiscuz supports custom WordPress comment forms and custom fields for different post types, products, pages, communities, and discussions.
+
+= Does wpDiscuz support inline comments? =
+
+Yes. wpDiscuz supports inline commenting and inline feedback, allowing visitors to interact directly with content inside a post.
+
+= Does wpDiscuz work with WooCommerce? =
+
+Yes. wpDiscuz can improve WooCommerce product discussions with AJAX-powered comments, ratings, and engagement features. Advanced WooCommerce review and rating functionality is available through the [wpDiscuz - Reviews](https://gvectors.com/product/wpdiscuz-reviews/) add-on.
+
+= Does wpDiscuz lazy load comments? =
+
+Yes. wpDiscuz can lazy load comments on scroll and also provides AJAX-based loading options to reduce the amount of comment content loaded during the initial page request.
+
+= Is wpDiscuz GDPR compliant? =
+
+wpDiscuz provides GDPR-related tools and guidance for site owners. See the [wpDiscuz GDPR documentation](https://wpdiscuz.com/gdpr/) for configuration details and information relevant to your site.
+
+= What should I do if I use a caching plugin or CDN? =
+
+After installing or updating wpDiscuz, clear your WordPress cache and purge your CDN cache so the latest plugin assets are loaded.
+
+= How do I protect WordPress comments from spam? =
+
+wpDiscuz includes built-in anti-spam features and works with WordPress comment moderation. It can also be used alongside Akismet and compatible CAPTCHA solutions for additional protection.
+
+= Does wpDiscuz affect site performance? =
+
+wpDiscuz includes AJAX comment loading, lazy-loading options, built-in comment and author caching, Gravatar caching, and other performance-focused features. Actual performance depends on factors such as traffic, comment volume, hosting, caching configuration, and enabled features.
+
+= Does wpDiscuz work with Gutenberg and the WordPress block editor? =
+
+Yes. wpDiscuz provides a Comments block for the WordPress block editor, so you can add wpDiscuz comments to Gutenberg-based content.
+
+== Use of 3rd Party Services ==
+
+**gVectors Addons Store** (store.gvectors.com)
+
+wpDiscuz connects to store.gvectors.com only when the site uses the gVectors store, that is when one of the following is true:
+
+* An addon license has been activated on the site, or an addon purchase was started from it
+* A wpDiscuz addon from the gVectors store is installed
+* An administrator is using the wpDiscuz > Addons page (browsing addons, purchasing, managing licenses)
+
+A site that uses none of these sends nothing to the store. In the cases above the plugin verifies addon licenses and delivers addon updates through the WordPress Dashboard. The requests include your site address, an anonymous site identifier (a code created on your site and stored in its database), the WordPress, PHP and wpDiscuz versions, the slugs of the installed gVectors addons and, where a license is involved, the license key.
+
+[Terms of Service](https://gvectors.com/terms-and-conditions/)
+[Privacy Policy](https://gvectors.com/privacy-policy/)
+
+**gVectors Addons News & License Reminders** (store.gvectors.com)
+
+If the site administrator explicitly enables the addon news service (it is disabled by default and requires opt-in), wpDiscuz connects to store.gvectors.com once per day to:
+
+* Fetch news about new addons, new features and announcements (endpoint: /news) — this request sends no site-specific data beyond standard HTTP request information
+* Check for addon licenses that are close to expiration (endpoint: /at-risk-licenses) — this request sends your site address, an anonymous site identifier (a code created on your site and stored in its database), and the slugs and installed versions of your gVectors addons
+
+No personal data, no email addresses, and no comment content is ever sent to this service. News notifications are shown as dismissible messages in the WordPress admin, and summary emails are sent by your own site (via your own mail server) to site administrators. The service can be disabled at any time from the wpDiscuz Addons page, which stops all outbound requests immediately.
+
+[Terms of Service](https://gvectors.com/terms-and-conditions/)
+[Privacy Policy](https://gvectors.com/privacy-policy/)
 
 == Screenshots ==
 
-1. wpDiscuz comment list for non-logged in user Screenshot #1
-2. wpDiscuz comment list for guests and user role label coloring Screenshot #2
-3. wpDiscuz ajax comment form with social login buttons Screenshot #3
-4. Live Update: checks for new comments and shows update buttons #4
-5. Comment editing #5
-6. Super responsive on all kind of devices, different layouts on smartphones, tabs and desktop, #6
-7. wpDiscuz comment form on tab and smartphone #7
-8. wpDiscuz comment list on tab and smartphone #8
-9. wpDiscuz Settings #9
-
+1. Live AJAX WordPress Comments | Screenshot #1
+2. WordPress Comment Form | Screenshot #2
+3. Modern WordPress Comment Layout | Screenshot #3
+4. Responsive Comments on Mobile Devices | Screenshot #4
+5. Inline Comment Form for WordPress | Screenshot #5
+6. Inline Feedback and Commenting | Screenshot #6
+7. Comment Voting and Post Rating | Screenshot #7
+8. Live Comment Notifications | Screenshot #8
+9. Social Login for WordPress Comments | Screenshot #9
+10. WordPress Comment Statistics | Screenshot #10
+11. wpDiscuz Settings Panel | Screenshot #11
+12. Advanced Comment Settings | Screenshot #12
 
 == Changelog ==
 
-= 3.0.8 =
-
-* Boosted: Super high performance with reduced number of SQL queries. Instead of 2000 SQLs for 1000 comments wpDiscuz 3.0.8 only executes 39 SQLs.
-* Added: Individual phrases for each user role (displayed in comment label)
-* Added: Comment link (example.com/post/#comment-id) displays comment thread
-* Fixed Bug: Issue with administrator label
-* Fixed Bug: Error: No such file or directory in .../class.WpdiscuzHelper.php on line 610
-* Fixed Bug: Losing "Read more" dots after click.
-
-IMPORTANT: 
-
-* If you have installed these plugins, please go to wpDiscuz Settings > Integrations tab and read the instruction:
-
-	* BuddyPress, 
-	* Users Ultra,
-	* Ultimate Member,
-	* UserPro plugins,
-	* MyCRED
-
-- If you have JatPack installed please deactivate JatPack comments, it affects wpDiscuz
-- If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
-
-= 3.0.7 =
-
-* Added: Long comment text breaking function with "Read more" link
-* Added: Option to set maximum number of comment text words before breaking.
-* Added: Turkish (tr_TR) translation, thanks to Enes Emen
-* Optimized: some core functions and reduced database requests (SQL queries)
-* Аaccelerated: new and faster function to recursively get comments (1.5s faster for 100 comments)
-* Fixed Bug: problems related to comment edit/save functions 
-
-= 3.0.6 =
-
-Please update to 3.0.6, there was some incomplete aspects in 3.0.5
-Also, in 3.0.6 fixed wpdiscuz_after_label hooking script
-* Fixed Bug: Catchable Fetal Error with class.WipidiscuzTemplateBuilder.php on line 130
-
-= 3.0.5 =
-
-* Added: Filter hook to allow display MyCred badges under comment author avatar
-- please read this topic: https://wordpress.org/support/topic/how-to-show-mycred-badges-under-comment-author-avatar
-
-* Added: Option to hide/show comment link icon
-* Added: More secure CAPTCHA, two level protection (image and key validation)
-* Added: Option to set "Most Voted" sorting type by default
-* Added: Polish (pl_PL) translation, thanks to Radosław Rak
-
-= 3.0.4 =
-
-* Added: Lazy load comments on scrolling.
-* Added: Compatible with WordPress Zero Spam plugin
-
-
-= 3.0.3 =
-
-wpDiscuz 3 requires at least WordPress 4.1 version.
-We're currently working on core functions to make it compatible on lower versions (>3.8)
-
-IMPORTANT: If you have a Cache Plugin and CDN, please delete all caches and purge CDN after wpDiscuz update.
-
-* Added: Requires at least Wordpress 4.1 
-* Added: Comments auto-optimizer, you don't need to use [Supercharge My Comments] button anymore
-* Optimized: Less ajax requests for CAPTCHA
-* Fixed Bug: RTL issues
-* Fixed Bug: Reversed subscription message on subscribe bar
-* Fixed Bug: Label coloring issue
-
-= 3.0.2 =
-
-* Fixed Bug: Subscribe to comments bar doesn't work (redirects to admin-ajax.php)
-
-
-= 3.0.1 =
-
-* Tip: [Supercharge my comments] button doesn't work
-* Tip: "There are new comments for optimization [--button--]" message can't get away
-* Fixed Bug: CAPTCHA image doesn't work (on websites where post ajax php file is secured)
-
-
-= 3.0.0 =
-
-IMPORTANT: If your're updating from wpDiscuz 1.x or from 2.x you should do one-time data optimization of existing comments. Please go to Comments > wpDiscuz Settings > Comments Optimization Tab and click on [Supercharge my comments] button and wait for 100% result. 
-
-* Boosted: Supports dozens of thousands comments per post (tested with 50k/per post)
-* Аccelerated: First page load x10 faster (for >100 comments)
-* Аccelerated: Load more comments (button) x12 faster  (for >100 comments)
-* Аccelerated: Live Update x20 faster (for >100 new comments)
-* Аccelerated: Commenting x2 faster
-* Аccelerated: Voting x2 faster
-* Optimized: SQL queries are x10 less
-* Optimized: Memory usage x6 less
-* Optimized: Better SEO with AJAX crawling technology for Search Engine Bots
-* Added: Fully CDN and cache compatible
-* Added: Super responsive on different screen sizes (intuitive multi-layout design)
-* Added: Comment list sorting buttons (newest, oldest, most voted)
-* Added: Simple pagination [1][2]..[>]
-* Added: Separate subscribe to comments/replies bar
-* Added: Icon to get individual comment URL
-* Added: 100% integrated with WordPress native comments settings
-* Added: Option - Comment text min length 
-* Added: Option - Comment text max length 
-* Added: Option - Comment editing for unlimited time
-* Added: Option - Manage share buttons individually
-* Added: Option - Manage user role label and username colors individually
-* Added: Option - Disable subscription confirmation for registered users
-* Added: Option - Disable live update for guests
-* Fixed: Lots of bugs...
-
-More information here: http://wpdiscuz.com/wpdiscuz-3-0-0/
-
-= 2.2.10 =
-* Fixed Bug : Manage subscriptions issue
-
-= 2.2.9 =
-* Fixed Bug : RTL issues
-* Added : Compatibility with Super Socializer social comments (tabbed comment systems)
-* Added : Option to turn on/off loading of wpDiscuz JS and CSS files on home page
-
-= 2.2.8 =
-* Added : French (fr_FR) translation, thanks to Eric Malalel
-* Fixed Bug : You do not have sufficient permissions to access WP Super Socializer setting page
-* Compatibility : To make "Comments Evolved for WordPress" plugin compatible with wpDiscuz please read this support topic: https://wordpress.org/support/topic/add-compatibility-with-plugin-comments-evolved?replies=7#post-7255442
-
-= 2.2.7 =
-* Fixed Bug : Slashes removing issue
-* Fixed Bug : JavaScript Uncaught TypeError issue
-
-= 2.2.6 =
-* Added: Supports "Social Login" Plugin
-* Added: Redirection to current page after login/logout
-* Fixed Bug: Super Socializer comment author avatar problem
-* Fixed Bug: Author website URL rel="nofollow"
-* Fixed Bug: Other small bugs
-
-= 2.2.5 =
-* Fixed Bug: Comment author profile image issue when using Gravatar
-* Fixed Bug: Conditional php session start (optimized).
-
-= 2.2.4 =
-* Fixed Bug: CSS/Layout issue. Breaks some theme layout.
-
-= 2.2.3 =
-* Added: Option to hide/show user avatars on comment form and list
-* Added: Option to hide/show comment form header text
-* Added: Option to set maximum character limit for comment text
-* Added: Option to enable .po/.mo translation files for mult-language sites
-* Added: Allowed new HTML tags (blockquote, ul, ol, li, code, em, abbr...)
-* Fixed Bug: Avatar duplication on reply form
-* Fixed Bug: Author display name update when it changed on UM profile page
-* Fixed Bug: 404 error on clicking subscription confirmation link
-* Fixed Bug: Email validation issue with .info and other TLD with more than 3 chars
-
-= 2.2.2 =
-* Fixed Bug: Some phrases were not translate-able
-* Fixed Bug: Social Network Avatar display problem
-* Fixed Bug: Issues with site layout, website field and Facebook login button
-* Fixed Bug: Error message "URL is invalid" for Website URLs starting with http://
-* Fixed Bug: Unlimited voting issue for guests
-
-= 2.2.1 =
-* Fixed Bug: Front-end Phrases don't suport Special Characters
-
-= 2.2.0 =
-* Added: Social Network Login:
-Facebook, Google, Twitter, Wordpress, Vkontakte, Mail.ru, Yandex,  Odnoklassniki, 500px, Windows Live, Yahoo!, LinkedIn, Reddit, Disqus, Tumblr, Stackoverflow, GitHub, Dribbble, Instagram, Foursquare, Steam, Twitch.tv, Mixi, Goodreads, Skyrock, Last.fm, AOL and PixelPin.
-Integrated with WordPress Social Login, Super Socializer and Social Connect plugins.
-* Added: New "WebSite" field in comment form
-* Added: Anonymous commenting ( Name and Email can be optional )
-* Added: VK.com and OK.ru social network share buttons
-* Added: New {rel, target, ...} attributes for <a> link tag
-* Added: CSS and JavaScrip file/code optimization and minifying
-* Fixed Bug: Issues with comment editing
-* Fixed Bug: Custom "Phrases" fail to display if apostrophes are used
-
-= 2.1.10 =
-* Fixed Bug: First comment redirection without setting the destination page  
-
-= 2.1.9 =
-* Added: Option to redirect first commenters to "Thank You" page 
-* Fixed Bug: Issues with guest voting (more secure and stable)
-
-= 2.1.8 =
-* Added: Option to allow guests vote for comments
-* Added: Option to load rest of all comments using the Load More Comments button
-* Fixed Bug: Subscription option resetting after inserting wrong CAPTCHA code.
-* Fixed Bug: Header CSS code for dynamic style values ( 90% reduced )
-* Fixed Bug: JS/CSS conflicts with WooDiscuz plugin
-* Fixed Bug: Wrong comment time when Wordpress date format is turned on.
-
-= 2.1.7 =
-* Fixed Bug: Ultimate Member Integration problem on WEB Servers w/o DomObject support
-(SyntaxError: Unexpected token ... )
-
-= 2.1.6 =
-* Added: Integration with Ultimate Member - author profile picture
-* Added: Integration with Ultimate Member - author name is linked to profile page
-* Fixed Bug: CSS overrides some default styles on /wp-admin/
-
-= 2.1.5 =
-* Fixed Bug: Problems with email notifications
-* Fixed Bug: Empty name of anonymous comments
-* Added: RTL Support (for right to left languages)
-* Added: Option to set form fields border color
-* Added: Additional phrases for plural form
-* Added: Tabbed General Settings admin page
-* Added: Tabbed Phrase Manager admin page
-* Added: Better integration with Postmatic
-* Added: Portuguese (pt_PT) language, thanks to Celso Azevedo
-
-= 2.1.4 =
-* Added: CSS classes for blog users titles by rank
-* Fixed Bug: Phrases saving issue
-
-= 2.1.2 =
-* Added : Adapting with wordpress.org plugin repository guidelines
-
-= 2.1.0 =
-* Added : Users can edit their comments (time-frame can be limited by admin)
-* Added : Email notification options with radio selector instead of checkboxes
-* Added : Subscription activation via additional "Confirm Subscription" email
-* Added : Thumb-up and thumb-down voting icons
-* Added : Integration with UserPro - Comment author profile picture
-* Added : Integration with UserPro - Comment author name is linked to profile page
-* Added : Integration with UserPro - User badges under comment author avatar
-* Added : Integration with Postmatic for subscriptions and commenting by email
-* Added : Persian (fa_IR) language, thanks to Vahid (VSG24)
-* Added : Russian (ru_RU) language, thanks to OlafKS and Stanislav
-* Added : Close pop-up messages by clicking outside of message-box
-* Added : Scroll-down to comment are on clicking comments/replies link
-* Added : Filter hooks on email fields
-* Added : Filter hooks on comment form fields
-* Fixed Bug: Image source URL to image conversion in comment content
-
-= 2.0.9 =
-* Fixed Bug: Adapted with some themes ( Fatal error: Cannot redeclare add_user() )
-* Fixed Bug: Incorrect comment date/time if the default Wordpress date format is on
-
-= 2.0.8 =
-* Fixed Bug: Disabled comment issues (missing comment form)
-* If wpDiscuz comment form is missing please read this support topic: 
-http://www.gvectors.com/questions/wpdiscuz-comment-form-is-missing/
-
-= 2.0.7 =
-* Fixed Bug: Comment system hiding problem on posts with disabled discussion option.
-
-= 2.0.6 =
-* Fixed Bug: Problem with saving new pharses (Same text on checboxes)
-
-= 2.0.5 =
-* Added : Manage Subscriptions section on comment forms
-* Added : New subscribe option: Notify of new replies to all my comments
-* Added : Show logged-in user name and logout link on top of the main form 
-* Added : Ability to insert image in comment content using image source URL
-* Added : Language translation support with .mo and .po files
-* Added : Hebrew (he_IL) language, thanks to Ahrale Shrem
-* Added : Options to show/hide new subscription checkbox
-* Fixed Bug: Duplication of "New Comment" email notifications for post authors
-* Fixed Bug: Problem with large space between the paragraphs
-
-= 2.0.4 =
-* Added : Current subscribe status note on comment form (for logged-in users)
-* Added : Unsubscribe link on comment form and in "new comment" notification message.
-* Fixed Bug: Redirection to blank option.php on saving any option page.
-
-= 2.0.3 =
-* Fixed Bug: Problem with email notification options on comment form
-* Added : Option to keep checked-on the email notification checkboxes on comment form by default
-
-= 2.0.2 =
-* Fixed Bug: Problem with saving checkbox options (incorrect logic of values)
-
-= 2.0.1 =
-* Fixed Bug: Problem with new options and phrase saving
-
-= 2.0.0 =
-* Added : Live update of new comments with notifier buttons
-* Added : Multi-level (nested) comment threads, with maximum levels depth setting option
-* Added : Different comment date formats, reflects Wordpress date format settings
-* Added : URLs to link auto-conversion in comment texts
-* Added : Multiple line-breaks (limited by Wordpress comment filter)
-* Added : Comment author notification options with special checkboxes on comment form
-* Added : Ability to add comment system on attachment pages if it's allowed by Wordpress
-* Added : Comments are generated with Wordpress comment-id to link those with anchor(#)
-* Added : Option to set Live Update mode (auto or notifier buttons) and update period
-* Added : Option to set nested comments maximum depth level
-* Added : Option to manage (hide/show) email notification checkboxes
-* Added : Option to manage background color of just loaded new comment (on live update)
-* Fixed Bug: Problem with multiple line-breaks
-
-= 1.0.9 =
-* Added : Option to set comment text font size
-* Added : Option to set form background color
-* Added : Better responsively on mobile devices
-* Added : better CAPTCHA image with colors and lines
-* Fixed Bug: Undefined loader spinner image source.
-
-= 1.0.8 =
-* Fixed Bug: CSS Issues
-* Added : wpDiscuz comment system supports all WordPress template hooks. It's compatible with all plugins which uses comment hooks.
-
-= 1.0.7 =
-* Fixed Bug: wpDiscuz comments ordering conflict with wordpress comments ordering
-
-= 1.0.6 =
-* Added : Option to sort comments by comment date with ascending or descending order
-
-= 1.0.5 =
-* Added : Comment author names are links to their profile page (BuddyPress, Users Ultra)
-* Fixed Bug : CSS Issues
-
-= 1.0.4 =
-* Fixed Bug: Fatal error - Using $this when not in object context in ...
-
-= 1.0.3 =
-* Fixed Bug : Problem with options page redirection on Wordpress multi-sites
-
-= 1.0.2 =
-* Fixed Bug : Translations does not work, they come by default when saving
-
-= 1.0.1 =
-* Changed : Comment Box Header 
-* Fixed Bug : CSS Issues
-* Fixed Bug : Layout Issues with some themes
-
-= 1.0.0 =
-Initial version
+**IMPORTANT!**
+
+Please remember to delete all caches and purge CDN after the update.
+
+= Comments - wpDiscuz v7.8.0 - 04.12.2026 =
+
+* Fixed: The Comment Statistic date filter on the wpDiscuz dashboard now closes when you choose a date range or click outside the menu.
+* Changed: The Addons Store notice now uses wpDiscuz greens for its leading border, storefront icon, and the text and border of the Browse All button.
+* Changed: The wpDiscuz menu now shows » Addons and » News. The gvectors_license_menu_title and gvectors_news_menu_title filters set the submenu labels for wpDiscuz.
+* Added: The Addons Store announcement shows where to buy, install and manage wpDiscuz addons from the WordPress dashboard. Administrators can dismiss it for their own account.
+* Added: A preview of one more addon in wpDiscuz settings. It stays hidden until the addon's release date, so the settings never advertise an addon that can't be bought yet.
+* Added: When wpForo 3.2.0 through 3.2.5 loads its license module first, wpDiscuz pauses its Addons Store and the updates it provides. Administrators see a notice to update wpForo to version 3.2.6 or later.
+* Changed: wpDiscuz now requires PHP 8.1 or newer. If your site runs PHP 8.0, upgrade PHP before you update wpDiscuz.
+* Added: WpdiscuzHelper::isPostParticipant($userId, $postId) tells whether a member took part in a post: an approved comment or a confirmed subscription with their account address. On a password-protected post only those made with its current password count, so these posts start with no participants after the update. BuddyPress Integration, User Comment Mentioning and User Notifications use it to choose whom to notify.
+* Changed: The title of a [spoiler] in a comment is printed as plain text (markup in it is dropped); before, it was printed as HTML.
+* Added: WpdiscuzHelper::getProvenGuestEmail() returns the address a guest browser has proven, a verified mailbox or the comment_author_email cookie confirmed by the guest comment secret, for addons that must not trust the address cookie alone (Online Users).
+* Fixed: Security. Block editor notes (WordPress 6.9+) are meant for editors only, but wpDiscuz showed their text to visitors in live updates, "Read more", single comment links, the hottest thread and the most reacted comment, let visitors vote on them, and e-mailed resolved notes to subscribers. WpdiscuzHelper::getHiddenCommentTypes() and the wpdiscuz_hidden_comment_types filter list the comment types wpDiscuz now leaves out.
+* Fixed: Security. A post author could pin or close a comment on another post.
+* Fixed: Security. wpDiscuz requests and WpdiscuzHelper::canCurrentUserAccessPost() now check the post type: posts of non-public types without a wpDiscuz form, such as reusable blocks and menus, or of unregistered types, are open only to users who can edit them. Types and posts with a wpDiscuz form keep working. The new wpdiscuz_is_post_type_served filter and WpdiscuzHelper::isPostTypeServed() cover sites loading wpDiscuz another way.
+* Fixed: Security. Comment file uploads now refuse HTML, script, SVG, XML, server-script and executable files, including .py, .rb, .pl, .sh and .inc, whatever the allowed file types list says. Older Media Uploader versions added the administrator's own types, HTML and JavaScript included, to that list, which let a guest upload a page served from the site's own address.
+* Fixed: A comment file that could not be moved into the uploads folder (full disk, wrong permissions) was dropped without a trace; the failure is now written to the PHP error log.
+* Changed: New installations keep a guest's name, e-mail and website cookies for 365 days instead of practically for good (-1). Existing sites keep the value they have; the option description now explains what -1 means.
+* Added: An Addons Store for buying, installing and updating addons, plus optional News & Emails. The wpdiscuz_gvectors_admin_menu action passes the parent menu slug to modules registering these pages.
+* Fixed: Security. On WordPress VIP and similar hosts, wpDiscuz could get stuck cleaning up old cache files that may contain emails, IP addresses or password hashes. Cleanup now resumes after interruptions. Ask your host to remove remaining legacy files and purge any cached copies. Reported by an external security researcher.
+* Changed: wpDiscuz turns off its file cache when uploads use a remote PHP stream wrapper.
+* Fixed: Security. A custom Text Area form field could show its value as live HTML and run JavaScript for visitors and moderators viewing the comment, and depending on the field settings a guest could fill it in. Field values are now shown as plain text, and the bundled lightbox opens only inline elements referenced by id. Reported through Wordfence.
+* Fixed: Security. Comment spans no longer accept id, title or contenteditable. Reserved classes are stripped from decoded markup using wpdiscuz_reserved_class_prefixes and wpdiscuz_allowed_content_classes. Comment IDs are validated, and the user-settings window opens directly. Reported through Wordfence.
+* Fixed: Security. With the Media Uploader lightbox on (the default), a guest could add span markup that the lightbox treated as an attachment and whose title it printed as HTML, running JavaScript for anyone who clicked it. The lightbox now opens only wpDiscuz's own attachment images and prints no title. Reported through Wordfence.
+* Fixed: Editing a comment from the comment list, pinning it, or running the closed-comments regeneration tool stripped paragraphs, lists, underlines, code blocks, line breaks and emoji from comments by guests and by users without the unfiltered_html capability. These updates now keep the tags wpDiscuz allows when a comment is saved.
+* Fixed: Saving a comment from the edit form without changing its text marked it as edited when the text contained quotes or a backslash, as every comment with an emoji or a code block does.
+* Fixed: Security. Unrestricted comment shortcodes require a saved revision from a writer and author with permission to post unfiltered HTML. Other comments, including older ones, expand only shortcodes enabled through wpdiscuz_comment_shortcodes, with filtered output. Reported through Wordfence.
+* Fixed: Security. Anyone who knew a guest's email address and shared their IP address, for example on the same office network, could overwrite the guest's comment through the edit form. Editing a guest comment now needs a secret kept in an HttpOnly cookie in the guest's browser, so older guest comments can't be edited by their authors. Reported through Wordfence.
+* Fixed: Security. Guest Activity in My Content and Settings shows only comments saved with the browser's comment token. Guests confirm their email address to view subscriptions or request deletion links. Existing unsubscribe links still work.
+* Fixed: Security. A logged-in user could set a display name that, when another user @mentioned them in a comment containing a link, ran JavaScript for moderators and visitors viewing the comment. User mentions are now escaped and are no longer expanded inside HTML markup. Reported through Patchstack.
+* Fixed: A user mention inside a link's text no longer produces a link inside the link, and @ann no longer breaks a longer mention such as @anna or @annabel.
+* Fixed: A user mention directly followed by a line break, a quotation mark, an apostrophe or another HTML entity (for example "@ann" or @ann at the end of a line) was not linked and the mentioned user was not notified.
+* Fixed: Image URL Conversion now previews bare image URLs containing apostrophes or followed by a literal greater-than sign. A link labeled with an image URL shows the preview inside the original link. For these links, wpdiscuz_source_to_image_conversion receives the updated link as its first argument and the image URL as its second.
+
+[See the changelog for all versions](https://plugins.svn.wordpress.org/wpdiscuz/trunk/changelog.txt)
